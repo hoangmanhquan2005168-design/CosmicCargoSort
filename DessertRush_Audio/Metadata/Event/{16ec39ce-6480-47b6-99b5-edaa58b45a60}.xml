@@ -102,6 +102,9 @@
 	</object>
 	<object class="MixerBusPanner" id="{b3a3eed3-9b26-495a-8d16-9a9dfbd06c5f}" />
 	<object class="SingleSound" id="{23e81aab-3d3e-4d9a-a27d-6b122438192a}">
+		<property name="volume">
+			<value>2.75</value>
+		</property>
 		<relationship name="audioFile">
 			<destination>{15b71048-617c-4130-9cfa-f8d1d251b6aa}</destination>
 		</relationship>

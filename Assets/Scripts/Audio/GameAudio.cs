@@ -361,7 +361,7 @@ namespace CosmicCargo.Audio
             if (!victoryFireworksEnabled || !soundEnabled || suspended || context != AudioContext.Result) return;
             if (Time.unscaledTime < nextVictoryFireworkAt) return;
             if (!PlayCue(AudioCue.VictoryFirework, 1)) return;
-            nextVictoryFireworkAt = Time.unscaledTime + 1.5f + (float)random.NextDouble() * .6f;
+            nextVictoryFireworkAt = Time.unscaledTime + .4f + (float)random.NextDouble() * .3f;
         }
 
         private Voice FindAvailableVoice(int priority)

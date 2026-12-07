@@ -72,7 +72,7 @@ MonoBehaviour:
         Data3: 1761104010
         Data4: 1830216847
       Path: event:/UI/Click_1
-    gain: 0.34
+    gain: 1.0
     basePitch: 1
     pitchVariation: 0.035
     minimumInterval: 0.1
@@ -95,7 +95,7 @@ MonoBehaviour:
         Data3: -364118143
         Data4: 403981968
       Path: event:/UI/Popup_1
-    gain: 0.4
+    gain: 1.0
     basePitch: 1
     pitchVariation: 0.025
     minimumInterval: 0.18
@@ -148,7 +148,7 @@ MonoBehaviour:
         Data3: 1998268325
         Data4: -134242468
       Path: event:/Gameplay/Place_2
-    gain: 0.39
+    gain: 1.0
     basePitch: 1
     pitchVariation: 0.05
     minimumInterval: 0.1
@@ -171,7 +171,7 @@ MonoBehaviour:
         Data3: 1222720697
         Data4: 497514656
       Path: event:/Gameplay/Reject_1
-    gain: 0.25
+    gain: 1.0
     basePitch: 1
     pitchVariation: 0.035
     minimumInterval: 0.15
@@ -201,7 +201,7 @@ MonoBehaviour:
         Data3: -1386289787
         Data4: -1389872752
       Path: event:/Gameplay/Match_2
-    gain: 0.58
+    gain: 1.0
     basePitch: 1
     pitchVariation: 0.015
     minimumInterval: 0.18
@@ -247,7 +247,7 @@ MonoBehaviour:
         Data3: -400828516
         Data4: -270530300
       Path: event:/Gameplay/OrderComplete_1
-    gain: 0.49
+    gain: 1.0
     basePitch: 1
     pitchVariation: 0.015
     minimumInterval: 0.55
@@ -270,7 +270,7 @@ MonoBehaviour:
         Data3: 1092179330
         Data4: 917235341
       Path: event:/Gameplay/Booster_1
-    gain: 0.52
+    gain: 1.0
     basePitch: 1
     pitchVariation: 0.015
     minimumInterval: 0.35
@@ -293,7 +293,7 @@ MonoBehaviour:
         Data3: -986391627
         Data4: 28272753
       Path: event:/Gameplay/Alert_1
-    gain: 0.56
+    gain: 1.0
     basePitch: 1
     pitchVariation: 0
     minimumInterval: 1.12
@@ -431,7 +431,7 @@ MonoBehaviour:
         Data3: 609644955
         Data4: -236030469
       Path: event:/Rewards/Reward_1
-    gain: 0.63
+    gain: 1.0
     basePitch: 1
     pitchVariation: 0
     minimumInterval: 0.45
@@ -454,7 +454,7 @@ MonoBehaviour:
         Data3: 860409785
         Data4: -778507586
       Path: event:/Gameplay/Undo_1
-    gain: 0.51
+    gain: 1.0
     basePitch: 1
     pitchVariation: 0.015
     minimumInterval: 0.35
@@ -477,7 +477,7 @@ MonoBehaviour:
         Data3: 850109058
         Data4: 2114425716
       Path: event:/Gameplay/ExtraSlot_1
-    gain: 0.5
+    gain: 1.0
     basePitch: 1
     pitchVariation: 0.015
     minimumInterval: 0.35
@@ -500,7 +500,7 @@ MonoBehaviour:
         Data3: 2072498594
         Data4: -790976240
       Path: event:/Gameplay/StorageWarning_1
-    gain: 0.32
+    gain: 1.0
     basePitch: 0.9
     pitchVariation: 0.01
     minimumInterval: 0.65
@@ -599,7 +599,7 @@ MonoBehaviour:
         Data3: -839169373
         Data4: 377121659
       Path: event:/Gameplay/BoosterUnavailable_1
-    gain: 0.46
+    gain: 1.0
     basePitch: 1
     pitchVariation: 0.035
     minimumInterval: 0.15
@@ -622,7 +622,7 @@ MonoBehaviour:
         Data3: 1309311160
         Data4: -2068977044
       Path: event:/UI/SettingsToggle_1
-    gain: 0.36
+    gain: 1.0
     basePitch: 1
     pitchVariation: 0.035
     minimumInterval: 0.12
@@ -645,7 +645,7 @@ MonoBehaviour:
         Data3: -1247329642
         Data4: 1847845534
       Path: event:/Gameplay/Slide_1
-    gain: 0.31
+    gain: 1.0
     basePitch: 1
     pitchVariation: 0.045
     minimumInterval: 0.13
@@ -668,7 +668,7 @@ MonoBehaviour:
         Data3: -1427262055
         Data4: 1616557144
       Path: event:/Rewards/VictoryFirework_1
-    gain: 0.68
+    gain: 1.0
     basePitch: 1
     pitchVariation: 0
     minimumInterval: 0.08
