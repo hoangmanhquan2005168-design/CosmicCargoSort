@@ -165,11 +165,6 @@ namespace CosmicCargo.Audio
                 ? MusicLocation.Menu : MusicLocation.None;
         }
 
-        // Kept as a small compatibility predicate for existing editor tests and callers.
-        // The location resolver above is the source of truth for selecting the actual event.
-        internal static bool AllowsBackgroundMusic(string sceneName) =>
-            MusicLocationForScene(sceneName, false) != MusicLocation.None;
-
         public static void BindButtons(GameObject root)
         {
             if (!root || !Application.isPlaying) return;

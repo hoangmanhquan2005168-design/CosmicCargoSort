@@ -98,7 +98,6 @@ namespace CosmicCargo.Audio
             private readonly FmodAudioBackend owner;
             private FMOD.Studio.EventInstance instance;
             internal float Volume { get; private set; }
-            internal float Pitch { get; private set; } = 1;
             internal bool HasInstance => instance.isValid();
 
             internal Voice(FmodAudioBackend owner) => this.owner = owner;
@@ -119,7 +118,6 @@ namespace CosmicCargo.Audio
                 Stop();
                 if (!owner.Check(description.createInstance(out instance), "Create instance") || !HasInstance) return false;
                 Volume = gain;
-                Pitch = pitch;
                 if (!owner.Check(instance.setVolume(gain), "Set volume") ||
                     !owner.Check(instance.setPitch(pitch), "Set pitch") ||
                     !owner.Check(instance.start(), "Start event")) { Stop(); return false; }

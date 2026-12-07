@@ -1,10 +1,9 @@
 using System;
 using UnityEngine;
-using UnityEngine.Audio;
 
 namespace CosmicCargo.Audio
 {
-    // Giữ nguyên thứ tự: AudioCatalog.asset lưu cue theo số. Star không còn dùng (game đã bỏ sao).
+    // Giữ nguyên thứ tự: AudioCatalog.asset lưu cue theo số.
     public enum AudioCue
     {
         Click, Popup, Pickup, Place, Reject, Match, Delivery, OrderComplete,
@@ -41,11 +40,6 @@ namespace CosmicCargo.Audio
             public bool duckMusic;
         }
 
-        public AudioMixer mixer;
-        public AudioMixerGroup musicGroup;
-        public AudioMixerGroup uiGroup;
-        public AudioMixerGroup gameplayGroup;
-        public AudioMixerGroup rewardsGroup;
         public AudioClip homeMusic;
         public FMODUnity.EventReference homeEvent;
         public AudioClip gameplayMusic;
@@ -53,8 +47,6 @@ namespace CosmicCargo.Audio
         [Range(0, 1)] public float musicGain = .26f;
         [Range(0, 1)] public float homeMusicGain = 1;
         [Range(0, 1)] public float gameplayMusicGain = .45f;
-        [HideInInspector, Range(0, 1)] public float pauseMusicGain = .45f;
-        [HideInInspector, Range(0, 1)] public float resultMusicGain = .36f;
         [Range(0, 1)] public float rewardMusicGain = .52f;
         [Min(.01f)] public float musicDuckFadeSeconds = .42f;
         [Range(0, 1)] public float orderFeedbackGain = .45f;
@@ -64,7 +56,6 @@ namespace CosmicCargo.Audio
         [Range(0, 1)] public float timerMusicGain = .34f;
         [Min(.01f)] public float timerAttackSeconds = .06f;
         [Min(.01f)] public float timerReleaseSeconds = .26f;
-        [HideInInspector, Min(.1f)] public float crossfadeSeconds = .8f;
         [Min(.01f)] public float musicVolumeFadeSeconds = 1.1f;
         [Min(0)] public float suppressClickSeconds = .065f;
         [Min(0)] public float cancelRecentClickSeconds = .035f;
@@ -73,9 +64,6 @@ namespace CosmicCargo.Audio
         [Range(0, 3)] public float matchChainSemitones = 1;
         public int[] timerWarningSeconds = { 10, 3 };
         public Cue[] cues;
-
-        public AudioMixerGroup Group(AudioBus bus) =>
-            bus == AudioBus.UI ? uiGroup : bus == AudioBus.Rewards ? rewardsGroup : gameplayGroup;
 
         public Cue FindCue(AudioCue id)
         {
