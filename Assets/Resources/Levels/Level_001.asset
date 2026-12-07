@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 630e0bf8bf8f57f4eb2ad8d651570386, type: 3}
+  m_Name: Level_001
+  m_EditorClassIdentifier: 
+  levelNumber: 1
+  stage: 1
+  purpose: "Giao h\xE0ng \u0111\u1EA7u ti\xEAn: gh\xE9p ba t\xEAn l\u1EEDa, r\u1ED3i
+    b\xECnh oxy, r\u1ED3i robot (c\u1EB7p + m\xF3n l\u1EBB)."
+  targetDifficulty: 1
+  timerSeconds: 60
+  shelfData:
+    rows:
+    - cells:
+      - inactive: 0
+        leftStack:
+          items: 
+        midStack:
+          items: 
+        rightStack:
+          items: 04000000
+      - inactive: 0
+        leftStack:
+          items: 09000000
+        midStack:
+          items: 09000000
+        rightStack:
+          items: 05000000
+    - cells:
+      - inactive: 0
+        leftStack:
+          items: 
+        midStack:
+          items: 05000000
+        rightStack:
+          items: 05000000
+      - inactive: 0
+        leftStack:
+          items: 04000000
+        midStack:
+          items: 04000000
+        rightStack:
+          items: 09000000
+  orders:
+  - requirements:
+    - type: 5
+      quantity: 1
+  - requirements:
+    - type: 9
+      quantity: 1
+  - requirements:
+    - type: 4
+      quantity: 1

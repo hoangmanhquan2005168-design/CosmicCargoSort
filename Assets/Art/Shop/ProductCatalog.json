@@ -1,0 +1,8 @@
+{
+  "products": [
+    {"id":"starter_cargo","title":"STARTER CARGO PACK","price":"$6.99","description":"","quantities":["1,000","5","3"]},
+    {"id":"boosters","title":"BOOSTER PACK","price":"$4.99","description":"","quantities":["×3","×3","×3"]},
+    {"id":"remove_ads","title":"REMOVE ADS","price":"$3.99","description":"No ads\nForever!","quantities":[]},
+    {"id":"credits","title":"CREDIT PACK","price":"$2.99","description":"","quantities":["50","100"]}
+  ]
+}

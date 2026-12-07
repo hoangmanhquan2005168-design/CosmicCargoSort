@@ -1,0 +1,61 @@
+# Unity generated
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]serSettings/
+[Mm]emoryCaptures/
+[Rr]ecordings/
+/.utmp/
+/Artifacts/
+
+# IDE
+.vs/
+.idea/
+.vscode/
+*.csproj
+*.sln
+*.user
+*.suo
+*.pidb
+*.booproj
+*.svd
+/.claude/settings.local.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Unity crash
+sysinfo.txt
+
+# Unity build exports
+*.apk
+*.aab
+*.unitypackage
+/ExportedObj/
+
+# Asset Store tools
+/[Aa]ssets/AssetStoreTools*
+
+# Rider
+*.sln.iml
+
+# Local tooling and FMOD working data
+.mcp.json
+.claude/
+graphify-out/
+_to_delete/
+DessertRush_Audio/.cache/
+DessertRush_Audio/.user/
+*.log
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# FMOD banks are source-controlled deliverables, not Unity player builds
+!DessertRush_Audio/Build/
+!DessertRush_Audio/Build/**

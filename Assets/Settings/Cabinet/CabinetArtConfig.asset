@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8134834645e23947975b2e190a6dc4a, type: 3}
+  m_Name: CabinetArtConfig
+  m_EditorClassIdentifier: 
+  sideColumn: {fileID: 21300000, guid: a6932390f8874d3478fd14b3f6de23b6, type: 3}
+  midColumn: {fileID: 21300000, guid: dd9799de972cc4e4cacd73dd806e105b, type: 3}
+  board: {fileID: 832209429, guid: 26eabd53c4dbc6444bffdff149c67d2d, type: 3}
+  sideWidth: 399
+  sideHeight: 644
+  sideWall: 44
+  sideTopZone: 84
+  sideBottomZone: 78
+  midWidth: 450
+  midHeight: 724
+  midWall: 48
+  midTopZone: 90
+  midBottomZone: 78
+  midExtraHeadroom: 74
+  crownTotalRise: 89.3
+  tuck: 4
+  boardHeight: 86
+  boardTopEdge: 2
+  boardFront: 60
+  boardWallOverlap: 2
+  boardEndOverlap: 3
+  columnBaseTuck: 64
+  bottomBoardLift: 14
+  sideInnerFace: 44
+  midInnerFaceLeft: 47
+  midInnerFaceRight: 403
+  headroom: 0
+  marginDesignUnits: 24
+  minFitScale: 0.85
+  maxColumns: 3
+  sideColumnOrder: -30
+  midColumnOrder: -29
+  boardOrder: -25

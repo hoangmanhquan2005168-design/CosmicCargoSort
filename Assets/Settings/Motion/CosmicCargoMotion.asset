@@ -1,0 +1,255 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5092d715f0220e348b8c32a5c83bc233, type: 3}
+  m_Name: CosmicCargoMotion
+  m_EditorClassIdentifier: 
+  reducedMotion: 0
+  NORMAL_DELIVERY:
+    match: 0.16
+    flightMin: 0.38
+    flightMax: 0.52
+    anticipation: 0.12
+    impact: 0.12
+    count: 0.24
+    partial: 0.14
+    complete: 0.28
+    transition: 0.36
+    recognition: 0.28
+    iconPulse: 0.1
+    numberOffset: 20
+  CHAIN_DELIVERY:
+    match: 0.16
+    flightMin: 0.38
+    flightMax: 0.46
+    anticipation: 0.08
+    impact: 0.1
+    count: 0.22
+    partial: 0.14
+    complete: 0.25
+    transition: 0.36
+    recognition: 0.28
+    iconPulse: 0.1
+    numberOffset: 20
+  button:
+    duration: 0.11
+    delay: 0
+    easing: 0
+    scale: 0.035
+    offset: 0.025
+    rotation: 1.2
+    alpha: 0.4
+    intensity: 1
+  entrance:
+    duration: 0.24
+    delay: 0
+    easing: 0
+    scale: 0.015
+    offset: 0.025
+    rotation: 1.2
+    alpha: 0.4
+    intensity: 1
+  pickup:
+    duration: 0.12
+    delay: 0
+    easing: 0
+    scale: 0.045
+    offset: 0.025
+    rotation: 1.2
+    alpha: 0.4
+    intensity: 1
+  placement:
+    duration: 0.22
+    delay: 0
+    easing: 0
+    scale: 0.035
+    offset: 0.025
+    rotation: 1.2
+    alpha: 0.4
+    intensity: 1
+  undoTravelSeconds: 0.32
+  extraSlotRevealSeconds: 0.55
+  shuffleTravelSeconds: 0.57
+  reveal:
+    duration: 0.16
+    delay: 0
+    easing: 0
+    scale: 0.035
+    offset: 0.025
+    rotation: 1.2
+    alpha: 0.4
+    intensity: 1
+  shelfDepth:
+    maxRenderedLayers: 2
+    frontScale: 1
+    previewScale: 1
+    previewOffsetX: 0.025
+    previewOffsetY: 0.4
+    previewBrightness: 0.6
+    previewOpacity: 1
+    promotionDuration: 0.2
+    promotionEase: 0
+    inputPadding: 0.035
+    inputDepth: 0.16
+    inputWidthLimit: 0.96
+    inputHeightLimit: 0.9
+  match:
+    duration: 0.34
+    delay: 0
+    easing: 0
+    scale: 0.075
+    offset: 0.14
+    rotation: 1.2
+    alpha: 0.4
+    intensity: 1
+  delivery:
+    duration: 0.38
+    delay: 0
+    easing: 0
+    scale: 0.04
+    offset: 24
+    rotation: 1.2
+    alpha: 0.4
+    intensity: 1
+  star:
+    duration: 0.36
+    delay: 0
+    easing: 0
+    scale: 0.075
+    offset: 26
+    rotation: 1.2
+    alpha: 0.4
+    intensity: 1
+  popup:
+    duration: 0.26
+    delay: 0
+    easing: 0
+    scale: 0.05
+    offset: 0.025
+    rotation: 1.2
+    alpha: 0.4
+    intensity: 1
+  timer:
+    duration: 0.28
+    delay: 0
+    easing: 0
+    scale: 0.025
+    offset: 0.025
+    rotation: 1.2
+    alpha: 0.4
+    intensity: 1
+  ambient:
+    duration: 8
+    delay: 0
+    easing: 0
+    scale: 0.03
+    offset: 0.025
+    rotation: 1.2
+    alpha: 0.4
+    intensity: 1
+  homeEventIdle:
+    restInterval: {x: 2.5, y: 3.5}
+    restIntervalHot: {x: 1.8, y: 2.5}
+    minGapBetweenButtons: 0.4
+    chestBurstDuration: 1.3
+    dailyBurstDuration: 1.25
+    shineEnabled: 1
+    shineWidth: 0.22
+    shineAngle: 20
+    shineIntensity: 0.35
+    shineEveryNth: 2
+    shineEveryNthClaimed: 3
+    glowEnabled: 1
+    glowPeak: 0.22
+    chestBeamWindow: {x: 0.3, y: 1}
+    chestBeamPeak: 0.85
+    chestGlowPeak: 0.7
+    coinStart: 0.35
+    coinStagger: 0.12
+    coinLife: 0.6
+    coinRise: 0.35
+    coinSize: 0.2
+    coinDrift: 0.08
+    sparkleWindow: {x: 0.45, y: 0.85}
+    sparkleScale: 0.9
+    sparkleSpin: 90
+    readyCoinHop: 0.055
+    readyCoinFlash: 0.15
+    readyCoinStart: 0.1
+    readyCoinLife: 0.5
+    readyGlowPulse: 0.12
+    readyGlowBoost: 1.5
+    readySparkleStart: 0.2
+    readySparkleStep: 0.2
+    readySparkleLife: 0.35
+    squashTime: 0.1
+    squashY: 0.9
+    hopHeight: 0.13
+    stretchY: 1.08
+    riseTime: 0.28
+    fallTime: 0.24
+    landTime: 0.1
+    landSquashY: 0.92
+    secondHop: 0.6
+    secondHopTime: 0.22
+    settleTime: 0.14
+    pageFlipWindow: {x: 0.55, y: 0.9}
+    pageFlipAngle: 3
+    checkPopPeak: 1.25
+    checkPopTime: 0.4
+    beamAlpha: 0.85
+    pressScale: 0.92
+    releaseDuration: 0.28
+    stateChangeDuration: 0.3
+    reducedScale: 0.35
+  bottomNav:
+    barWidthRatio: 0.2
+    barScreenRatio: 0.115
+    barMin: 150
+    barMax: 240
+    normalHeightRatio: 0.66
+    normalCenterRatio: 0.47
+    selectedHeightRatio: 0.82
+    selectedBottomRatio: 0.41
+    glowRatio: 0.9
+    glowOpacity: 0.32
+    labelCenterRatio: 0.19
+    labelFontRatio: 0.18
+    labelHeightRatio: 0.23
+    panelBleedExtra: 1
+    dividerWidthRatio: 0.03
+    dividerMinWidth: 4
+    dividerTopInsetRatio: 0.095
+    insetUse: 1
+    tallFrom: 2.1111112
+    tallTo: 2.25
+    tallBarShrink: 0.06
+    tallIconBoost: 0.08
+    playWidthRatio: 0.574
+    playHeightRatio: 0.205
+    playGapHeightRatio: 0.034
+    playGapMin: 44
+    playGapMax: 96
+    playFontMinAt1080: 58
+    playFontMaxAt1080: 105
+    duration: 0.1
+    pressScale: 0.92
+    handoffMaxAge: 2
+  sparkle: {fileID: 21300000, guid: adfc18dcb2fabe14290752f1ce549df4, type: 3}
+  rewardColor: {r: 1, g: 0.87, b: 0.5, a: 1}
+  progressSmoothTime: 0.08
+  warningSeconds: 10
+  criticalSeconds: 5
+  uiSparkleSize: 14
+  worldSparkleScale: 0.025
+  ambientStagger: 1.7
+  worldEffectBudget: 12
+  uiEffectBudget: 8

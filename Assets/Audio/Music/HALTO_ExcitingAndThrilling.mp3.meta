@@ -1,0 +1,24 @@
+fileFormatVersion: 2
+guid: a63ad23f579bf244887350d57f25fa77
+AudioImporter:
+  externalObjects: {}
+  serializedVersion: 8
+  defaultSettings:
+    serializedVersion: 2
+    loadType: 2
+    sampleRateSetting: 0
+    sampleRateOverride: 44100
+    compressionFormat: 1
+    quality: 0.72
+    conversionMode: 0
+    preloadAudioData: 0
+  platformSettingOverrides: {}
+  forceToMono: 0
+  normalize: 1
+  loadInBackground: 1
+  ambisonic: 0
+  3D: 1
+  userData: HALTO - Exciting and Thrilling | https://halto-freesounds.com/en/exciting-and-exciting/
+    | https://halto-freesounds.com/terms/
+  assetBundleName: 
+  assetBundleVariant: 

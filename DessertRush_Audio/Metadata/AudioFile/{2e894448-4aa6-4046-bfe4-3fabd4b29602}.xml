@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{2e894448-4aa6-4046-bfe4-3fabd4b29602}">
+		<property name="assetPath">
+			<value>Pickup.wav</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>32</value>
+		</property>
+		<property name="channelCount">
+			<value>1</value>
+		</property>
+		<property name="length">
+			<value>0.13</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{a0195790-e5b9-4b42-91b6-74f4ecb5fc73}</destination>
+		</relationship>
+	</object>
+</objects>

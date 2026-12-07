@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{15b71048-617c-4130-9cfa-f8d1d251b6aa}">
+		<property name="assetPath">
+			<value>VictoryFirework.wav</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>48</value>
+		</property>
+		<property name="channelCount">
+			<value>1</value>
+		</property>
+		<property name="length">
+			<value>0.68000000000000005</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{a0195790-e5b9-4b42-91b6-74f4ecb5fc73}</destination>
+		</relationship>
+	</object>
+</objects>

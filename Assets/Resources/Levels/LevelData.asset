@@ -1,0 +1,111 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 630e0bf8bf8f57f4eb2ad8d651570386, type: 3}
+  m_Name: LevelData
+  m_EditorClassIdentifier: 
+  shelfData:
+    rows:
+    - cells:
+      - leftStack:
+          items: 00000000
+        midStack:
+          items: 01000000
+        rightStack:
+          items: 
+      - leftStack:
+          items: 
+        midStack:
+          items: 
+        rightStack:
+          items: 
+      - leftStack:
+          items: 
+        midStack:
+          items: 
+        rightStack:
+          items: 
+    - cells:
+      - leftStack:
+          items: 
+        midStack:
+          items: 
+        rightStack:
+          items: 
+      - leftStack:
+          items: 01000000
+        midStack:
+          items: 00000000
+        rightStack:
+          items: 
+      - leftStack:
+          items: 
+        midStack:
+          items: 
+        rightStack:
+          items: 
+    - cells:
+      - leftStack:
+          items: 
+        midStack:
+          items: 
+        rightStack:
+          items: 
+      - leftStack:
+          items: 
+        midStack:
+          items: 
+        rightStack:
+          items: 
+      - leftStack:
+          items: 
+        midStack:
+          items: 
+        rightStack:
+          items: 
+    - cells:
+      - leftStack:
+          items: 
+        midStack:
+          items: 
+        rightStack:
+          items: 
+      - leftStack:
+          items: 00000000
+        midStack:
+          items: 01000000
+        rightStack:
+          items: 
+      - leftStack:
+          items: 
+        midStack:
+          items: 
+        rightStack:
+          items: 
+    - cells:
+      - leftStack:
+          items: 
+        midStack:
+          items: 
+        rightStack:
+          items: 
+      - leftStack:
+          items: 
+        midStack:
+          items: 
+        rightStack:
+          items: 
+      - leftStack:
+          items: 
+        midStack:
+          items: 
+        rightStack:
+          items: 

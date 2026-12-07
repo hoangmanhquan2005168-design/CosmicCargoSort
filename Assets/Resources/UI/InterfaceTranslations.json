@@ -1,0 +1,1029 @@
+{
+  "entries": [
+    {
+      "key": "settings",
+      "en": "SETTINGS",
+      "vi": "CÀI ĐẶT"
+    },
+    {
+      "key": "preferences",
+      "en": "PREFERENCES",
+      "vi": "TÙY CHỌN"
+    },
+    {
+      "key": "sound",
+      "en": "Sound Effects",
+      "vi": "Hiệu ứng âm thanh"
+    },
+    {
+      "key": "music",
+      "en": "Music",
+      "vi": "Nhạc nền"
+    },
+    {
+      "key": "vibration",
+      "en": "Vibration",
+      "vi": "Rung"
+    },
+    {
+      "key": "language",
+      "en": "Language",
+      "vi": "Ngôn ngữ"
+    },
+    {
+      "key": "general",
+      "en": "GENERAL",
+      "vi": "THÔNG TIN"
+    },
+    {
+      "key": "how",
+      "en": "How to Play",
+      "vi": "Cách chơi"
+    },
+    {
+      "key": "privacy",
+      "en": "Privacy Policy",
+      "vi": "Chính sách riêng tư"
+    },
+    {
+      "key": "terms",
+      "en": "Terms of Service",
+      "vi": "Điều khoản dịch vụ"
+    },
+    {
+      "key": "contact",
+      "en": "Contact Us",
+      "vi": "Liên hệ"
+    },
+    {
+      "key": "about",
+      "en": "About / Version",
+      "vi": "Giới thiệu / Phiên bản"
+    },
+    {
+      "key": "unconfigured",
+      "en": "Not configured",
+      "vi": "Chưa thiết lập"
+    },
+    {
+      "key": "back",
+      "en": "BACK",
+      "vi": "QUAY LẠI"
+    },
+    {
+      "key": "on",
+      "en": "ON",
+      "vi": "BẬT"
+    },
+    {
+      "key": "off",
+      "en": "OFF",
+      "vi": "TẮT"
+    },
+    {
+      "key": "version",
+      "en": "Version",
+      "vi": "Phiên bản"
+    },
+    {
+      "key": "languageBody",
+      "en": "Choose your language.\nSaved automatically.",
+      "vi": "Chọn ngôn ngữ.\nLựa chọn được lưu tự động."
+    },
+    {
+      "key": "howBody",
+      "en": "1. Drag a front item to an empty shelf spot.\n\n2. Match three identical items in the same shelf cell to pack one delivery.\n\n3. Complete the current Orders. Cargo for later Orders waits in Storage.\n\n4. Finish before time runs out and avoid overflowing Storage.",
+      "vi": "1. Kéo món hàng phía trước vào vị trí trống trên kệ.\n\n2. Ghép ba món giống nhau trong cùng một ô kệ để đóng một kiện hàng.\n\n3. Hoàn thành các đơn hàng. Hàng cho đơn tiếp theo sẽ chờ trong khay chứa.\n\n4. Hoàn thành trước khi hết giờ và tránh để khay chứa bị tràn."
+    },
+    {
+      "key": "aboutBody",
+      "en": "A bright cosmic sorting puzzle.\n\nSwitch between English and Vietnamese in Settings.",
+      "vi": "Trò chơi sắp xếp hàng hóa trong không gian.\n\nĐổi giữa tiếng Việt và tiếng Anh trong phần Cài đặt."
+    },
+    {
+      "key": "more",
+      "en": "More / About",
+      "vi": "Thông tin thêm"
+    },
+    {
+      "key": "ui_21",
+      "en": "Sound",
+      "vi": "Âm thanh"
+    },
+    {
+      "key": "ui_22",
+      "en": "RESUME",
+      "vi": "TIẾP TỤC"
+    },
+    {
+      "key": "ui_23",
+      "en": "RESTART",
+      "vi": "CHƠI LẠI"
+    },
+    {
+      "key": "ui_24",
+      "en": "QUIT",
+      "vi": "TỪ BỎ"
+    },
+    {
+      "key": "ui_25",
+      "en": "Resume",
+      "vi": "Tiếp tục"
+    },
+    {
+      "key": "ui_26",
+      "en": "Restart",
+      "vi": "Chơi lại"
+    },
+    {
+      "key": "ui_27",
+      "en": "Quit",
+      "vi": "Từ bỏ"
+    },
+    {
+      "key": "ui_28",
+      "en": "Home",
+      "vi": "Trang chủ"
+    },
+    {
+      "key": "ui_29",
+      "en": "Shop",
+      "vi": "Cửa hàng"
+    },
+    {
+      "key": "ui_30",
+      "en": "Achievement",
+      "vi": "Thành tích"
+    },
+    {
+      "key": "ui_31",
+      "en": "Achievements",
+      "vi": "Thành tích"
+    },
+    {
+      "key": "ui_32",
+      "en": "New milestones are on their way.",
+      "vi": "Các cột mốc mới sắp ra mắt."
+    },
+    {
+      "key": "ui_33",
+      "en": "COMING SOON",
+      "vi": "SẮP RA MẮT"
+    },
+    {
+      "key": "ui_34",
+      "en": "Level",
+      "vi": "Màn"
+    },
+    {
+      "key": "ui_35",
+      "en": "Lv.",
+      "vi": "Màn"
+    },
+    {
+      "key": "ui_36",
+      "en": "Daily",
+      "vi": "Hằng ngày"
+    },
+    {
+      "key": "ui_37",
+      "en": "DAILY SUPPLY",
+      "vi": "QUÀ HẰNG NGÀY"
+    },
+    {
+      "key": "ui_38",
+      "en": "CARGO CHEST",
+      "vi": "RƯƠNG HÀNG"
+    },
+    {
+      "key": "ui_39",
+      "en": "Open Chest",
+      "vi": "Mở rương"
+    },
+    {
+      "key": "ui_40",
+      "en": "Opened",
+      "vi": "Đã mở"
+    },
+    {
+      "key": "ui_41",
+      "en": "Level Completed",
+      "vi": "Hoàn thành!"
+    },
+    {
+      "key": "ui_42",
+      "en": "Level Failed",
+      "vi": "Thất bại"
+    },
+    {
+      "key": "ui_43",
+      "en": "Completed",
+      "vi": "Hoàn tất"
+    },
+    {
+      "key": "ui_44",
+      "en": "Claim x2",
+      "vi": "Nhận x2"
+    },
+    {
+      "key": "ui_45",
+      "en": "Retry",
+      "vi": "Thử lại"
+    },
+    {
+      "key": "ui_46",
+      "en": "Continue",
+      "vi": "Tiếp tục"
+    },
+    {
+      "key": "ui_47",
+      "en": "Got it",
+      "vi": "Đã hiểu"
+    },
+    {
+      "key": "ui_48",
+      "en": "Skip",
+      "vi": "Bỏ qua"
+    },
+    {
+      "key": "ui_49",
+      "en": "Loading...",
+      "vi": "Đang tải..."
+    },
+    {
+      "key": "ui_50",
+      "en": "Ready!",
+      "vi": "Sẵn sàng!"
+    },
+    {
+      "key": "ui_51",
+      "en": "Could not initialize the game.",
+      "vi": "Không thể khởi tạo trò chơi."
+    },
+    {
+      "key": "ui_52",
+      "en": "Home is missing from this build.",
+      "vi": "Bản game thiếu màn hình chính."
+    },
+    {
+      "key": "ui_53",
+      "en": "Could not open Home.",
+      "vi": "Không thể mở trang chủ."
+    },
+    {
+      "key": "ui_54",
+      "en": "Could not activate Home.",
+      "vi": "Không thể mở trang chủ."
+    },
+    {
+      "key": "ui_55",
+      "en": "Undo",
+      "vi": "Hoàn tác"
+    },
+    {
+      "key": "ui_56",
+      "en": "Shuffle",
+      "vi": "Xáo trộn"
+    },
+    {
+      "key": "ui_57",
+      "en": "Extra Slot",
+      "vi": "Thêm ô"
+    },
+    {
+      "key": "ui_58",
+      "en": "Gravity Shuffle",
+      "vi": "Xáo trộn"
+    },
+    {
+      "key": "ui_59",
+      "en": "Time Rewind",
+      "vi": "Quay ngược"
+    },
+    {
+      "key": "ui_60",
+      "en": "Tractor Beam",
+      "vi": "Tia hút"
+    },
+    {
+      "key": "ui_61",
+      "en": "Coins",
+      "vi": "Xu"
+    },
+    {
+      "key": "daily_coin_amount",
+      "en": "{0} Coins",
+      "vi": "{0} Xu"
+    },
+    {
+      "key": "ui_62",
+      "en": "Claim",
+      "vi": "Nhận"
+    },
+    {
+      "key": "ui_63",
+      "en": "Claiming",
+      "vi": "Đang nhận"
+    },
+    {
+      "key": "ui_64",
+      "en": "Claimed",
+      "vi": "Đã nhận"
+    },
+    {
+      "key": "ui_65",
+      "en": "Locked",
+      "vi": "Chưa mở"
+    },
+    {
+      "key": "ui_66",
+      "en": "Collected today. Next shipment tomorrow.",
+      "vi": "Đã nhận hôm nay. Quay lại vào ngày mai."
+    },
+    {
+      "key": "ui_67",
+      "en": "All 7 shipments collected!",
+      "vi": "Đã nhận đủ quà 7 ngày!"
+    },
+    {
+      "key": "ui_68",
+      "en": "Check your device date and time",
+      "vi": "Hãy kiểm tra ngày giờ trên thiết bị"
+    },
+    {
+      "key": "ui_69",
+      "en": "Daily rewards are currently unavailable",
+      "vi": "Quà hằng ngày hiện chưa sẵn sàng"
+    },
+    {
+      "key": "ui_70",
+      "en": "Securing your shipment...",
+      "vi": "Đang nhận quà..."
+    },
+    {
+      "key": "ui_71",
+      "en": "Could not save. Please try again.",
+      "vi": "Chưa lưu được. Vui lòng thử lại."
+    },
+    {
+      "key": "ui_72",
+      "en": "Reward is unavailable.",
+      "vi": "Phần thưởng chưa sẵn sàng."
+    },
+    {
+      "key": "ui_73",
+      "en": "Chest target pending",
+      "vi": "Đang cập nhật mốc rương"
+    },
+    {
+      "key": "ui_74",
+      "en": "Chest reward pending",
+      "vi": "Đang cập nhật quà trong rương"
+    },
+    {
+      "key": "ui_75",
+      "en": "Win levels to fill the chest",
+      "vi": "Thắng các màn để mở rương"
+    },
+    {
+      "key": "ui_76",
+      "en": "Could not save. Try again.",
+      "vi": "Chưa lưu được. Hãy thử lại."
+    },
+    {
+      "key": "ui_77",
+      "en": "Reward already claimed",
+      "vi": "Đã nhận thưởng"
+    },
+    {
+      "key": "ui_78",
+      "en": "Tap to retry reward",
+      "vi": "Bấm để nhận lại thưởng"
+    },
+    {
+      "key": "ui_79",
+      "en": "No hearts. Wait for the next heart.",
+      "vi": "Đã hết tim. Hãy chờ tim hồi phục."
+    },
+    {
+      "key": "ui_80",
+      "en": "Save unavailable. Try again.",
+      "vi": "Chưa lưu được. Hãy thử lại."
+    },
+    {
+      "key": "ui_81",
+      "en": "SPACE SHOP",
+      "vi": "CỬA HÀNG"
+    },
+    {
+      "key": "level_catalog_complete",
+      "en": "All available levels completed",
+      "vi": "Đã hoàn thành các màn hiện có"
+    },
+    {
+      "key": "ui_82",
+      "en": "STARTER CARGO PACK",
+      "vi": "GÓI KHỞI ĐẦU"
+    },
+    {
+      "key": "ui_83",
+      "en": "BOOSTERS",
+      "vi": "TRỢ GIÚP"
+    },
+    {
+      "key": "ui_84",
+      "en": "REMOVE ADS",
+      "vi": "XÓA QUẢNG CÁO"
+    },
+    {
+      "key": "ui_85",
+      "en": "CREDIT PACK",
+      "vi": "GÓI TIỀN"
+    },
+    {
+      "key": "ui_86",
+      "en": "ADS",
+      "vi": "QC"
+    },
+    {
+      "key": "ui_87",
+      "en": "No ads\nForever!",
+      "vi": "Không quảng cáo\nVĩnh viễn!"
+    },
+    {
+      "key": "ui_88",
+      "en": "Purchases are not available yet",
+      "vi": "Tính năng mua hàng chưa sẵn sàng"
+    },
+    {
+      "key": "ui_89",
+      "en": "Buy",
+      "vi": "Mua"
+    },
+    {
+      "key": "ui_90",
+      "en": "Buy a booster",
+      "vi": "Mua trợ giúp"
+    },
+    {
+      "key": "ui_91",
+      "en": "Close",
+      "vi": "Đóng"
+    },
+    {
+      "key": "ui_92",
+      "en": "Cancel",
+      "vi": "Hủy"
+    },
+    {
+      "key": "ui_93",
+      "en": "OK",
+      "vi": "Đồng ý"
+    },
+    {
+      "key": "ui_94",
+      "en": "Save unavailable.",
+      "vi": "Chưa lưu được."
+    },
+    {
+      "key": "ui_95",
+      "en": "Not enough coins.",
+      "vi": "Không đủ xu."
+    },
+    {
+      "key": "ui_96",
+      "en": "This booster is still locked.",
+      "vi": "Trợ giúp này chưa được mở."
+    },
+    {
+      "key": "ui_97",
+      "en": "Purchase could not be saved. Try again.",
+      "vi": "Chưa lưu được giao dịch. Hãy thử lại."
+    },
+    {
+      "key": "ui_98",
+      "en": "Purchase unavailable.",
+      "vi": "Chưa thể mua lúc này."
+    },
+    {
+      "key": "ui_99",
+      "en": "Unknown booster",
+      "vi": "Trợ giúp không hợp lệ"
+    },
+    {
+      "key": "ui_100",
+      "en": "Paused",
+      "vi": "Đã tạm dừng"
+    },
+    {
+      "key": "ui_101",
+      "en": "Level unavailable",
+      "vi": "Màn chưa sẵn sàng"
+    },
+    {
+      "key": "ui_102",
+      "en": "Checking shuffle...",
+      "vi": "Đang tìm cách xáo trộn..."
+    },
+    {
+      "key": "ui_103",
+      "en": "No move to undo",
+      "vi": "Chưa có bước để hoàn tác"
+    },
+    {
+      "key": "ui_104",
+      "en": "Extra Slot already active",
+      "vi": "Đã thêm ô trong lượt này"
+    },
+    {
+      "key": "ui_105",
+      "en": "Wait for the board",
+      "vi": "Hãy chờ hàng sắp xếp xong"
+    },
+    {
+      "key": "ui_106",
+      "en": "Save unavailable",
+      "vi": "Chưa lưu được"
+    },
+    {
+      "key": "ui_107",
+      "en": "Out of charges. Visit the Shop",
+      "vi": "Đã hết lượt. Hãy vào cửa hàng"
+    },
+    {
+      "key": "ui_108",
+      "en": "Board unavailable",
+      "vi": "Bảng chơi chưa sẵn sàng"
+    },
+    {
+      "key": "ui_109",
+      "en": "The previous move is unavailable",
+      "vi": "Không thể hoàn tác bước trước"
+    },
+    {
+      "key": "ui_110",
+      "en": "Storage view unavailable",
+      "vi": "Khay chứa chưa sẵn sàng"
+    },
+    {
+      "key": "ui_111",
+      "en": "No shuffle available for this board",
+      "vi": "Chưa thể xáo trộn bảng này"
+    },
+    {
+      "key": "ui_112",
+      "en": "No verified shuffle found",
+      "vi": "Chưa tìm được cách xáo trộn phù hợp"
+    },
+    {
+      "key": "ui_113",
+      "en": "Shuffle cancelled",
+      "vi": "Đã hủy xáo trộn"
+    },
+    {
+      "key": "ui_114",
+      "en": "Make a match",
+      "vi": "Ghép bộ ba"
+    },
+    {
+      "key": "ui_115",
+      "en": "Match three for the Order",
+      "vi": "Ghép ba món để giao hàng"
+    },
+    {
+      "key": "ui_116",
+      "en": "The Order needs a Rocket. Drag the lone Rocket beside the matching pair.",
+      "vi": "Đơn hàng cần tên lửa. Kéo tên lửa đứng riêng đến cạnh hai tên lửa cùng loại."
+    },
+    {
+      "key": "ui_117",
+      "en": "Drag this Rocket beside the pair to match three.",
+      "vi": "Kéo tên lửa này đến cạnh hai tên lửa cùng loại để ghép ba."
+    },
+    {
+      "key": "ui_118",
+      "en": "Your turn: drag the Oxygen tank beside the pair.",
+      "vi": "Đến lượt bạn: kéo bình ôxy đến cạnh hai bình cùng loại."
+    },
+    {
+      "key": "ui_119",
+      "en": "Drag one Rocket to the empty spot.",
+      "vi": "Kéo một tên lửa vào ô trống."
+    },
+    {
+      "key": "ui_120",
+      "en": "Match 3!",
+      "vi": "Ghép đủ ba!"
+    },
+    {
+      "key": "ui_121",
+      "en": "Three Rockets made one delivery. Rocket Order complete! Next: match three Oxygen tanks.",
+      "vi": "Ba tên lửa tạo thành một kiện hàng. Đã giao xong! Tiếp theo, ghép ba bình ôxy."
+    },
+    {
+      "key": "ui_122",
+      "en": "A new layer",
+      "vi": "Lớp hàng mới"
+    },
+    {
+      "key": "ui_123",
+      "en": "Clear all three front spots to reveal the next layer.",
+      "vi": "Dọn hết ba vị trí phía trước để mở lớp hàng tiếp theo."
+    },
+    {
+      "key": "ui_124",
+      "en": "Cargo in Storage",
+      "vi": "Hàng trong khay"
+    },
+    {
+      "key": "ui_125",
+      "en": "Matches for later Orders wait here.",
+      "vi": "Hàng của các đơn tiếp theo sẽ chờ ở đây."
+    },
+    {
+      "key": "ui_126",
+      "en": "Undo restores your last move. This trial is free.",
+      "vi": "Hoàn tác đưa món hàng về vị trí trước. Lần thử này miễn phí."
+    },
+    {
+      "key": "ui_127",
+      "en": "Watch Storage",
+      "vi": "Chú ý khay chứa"
+    },
+    {
+      "key": "ui_128",
+      "en": "Six filled slots are safe. One more stored match overflows.",
+      "vi": "Khay chứa được sáu kiện. Thêm một kiện nữa khi khay đầy sẽ bị thua."
+    },
+    {
+      "key": "ui_129",
+      "en": "Extra Slot adds one bay for this run. This trial is free.",
+      "vi": "Thêm một ô chứa trong lượt chơi này. Lần thử này miễn phí."
+    },
+    {
+      "key": "ui_130",
+      "en": "Shuffle rearranges the shelf while keeping Orders and Storage. This trial is free.",
+      "vi": "Xáo trộn hàng trên kệ, giữ nguyên Đơn hàng và Khay chứa. Lần thử này miễn phí."
+    },
+    {
+      "key": "ui_131",
+      "en": "Watch the timer",
+      "vi": "Chú ý thời gian"
+    },
+    {
+      "key": "ui_132",
+      "en": "Check the current Order first and avoid extra moves.",
+      "vi": "Xem đơn hàng hiện tại trước để chọn bước đi phù hợp."
+    },
+    {
+      "key": "ui_133",
+      "en": "BOOSTER BAY",
+      "vi": "TRỢ GIÚP"
+    },
+    {
+      "key": "ui_134",
+      "en": "MISSION REWARD",
+      "vi": "PHẦN THƯỞNG"
+    },
+    {
+      "key": "ui_135",
+      "en": "MISSION CONTROL",
+      "vi": "THÔNG BÁO"
+    },
+    {
+      "key": "ui_136",
+      "en": "ORBITAL UI LAB",
+      "vi": "PHÒNG GIAO DIỆN"
+    },
+    {
+      "key": "ui_137",
+      "en": "Popup design preview",
+      "vi": "Xem trước bảng thông báo"
+    },
+    {
+      "key": "ui_138",
+      "en": "Demo data only",
+      "vi": "Dữ liệu minh họa"
+    },
+    {
+      "key": "ui_139",
+      "en": "System",
+      "vi": "Hệ thống"
+    },
+    {
+      "key": "ui_140",
+      "en": "Action",
+      "vi": "Hành động"
+    },
+    {
+      "key": "ui_141",
+      "en": "Reward",
+      "vi": "Phần thưởng"
+    },
+    {
+      "key": "ui_142",
+      "en": "Rearrange the cargo on your shelves.",
+      "vi": "Sắp xếp lại hàng trên kệ."
+    },
+    {
+      "key": "ui_143",
+      "en": "Get booster",
+      "vi": "Nhận trợ giúp"
+    },
+    {
+      "key": "ui_144",
+      "en": "Booster confirmed in preview",
+      "vi": "Đã chọn trợ giúp"
+    },
+    {
+      "key": "ui_145",
+      "en": "Booster declined",
+      "vi": "Đã hủy trợ giúp"
+    },
+    {
+      "key": "ui_146",
+      "en": "Cargo secured!",
+      "vi": "Đã nhận hàng!"
+    },
+    {
+      "key": "ui_147",
+      "en": "Your crew delivered the cargo.",
+      "vi": "Đội của bạn đã giao hàng thành công."
+    },
+    {
+      "key": "ui_148",
+      "en": "Claim reward",
+      "vi": "Nhận thưởng"
+    },
+    {
+      "key": "ui_149",
+      "en": "Reward claimed in preview",
+      "vi": "Đã nhận thưởng minh họa"
+    },
+    {
+      "key": "ui_150",
+      "en": "Leave this run?",
+      "vi": "Từ bỏ lượt này?"
+    },
+    {
+      "key": "ui_151",
+      "en": "Unfinished cargo will be lost.",
+      "vi": "Tiến trình của lượt đang chơi sẽ bị mất."
+    },
+    {
+      "key": "ui_152",
+      "en": "Stay",
+      "vi": "Tiếp tục chơi"
+    },
+    {
+      "key": "ui_153",
+      "en": "Leave run",
+      "vi": "Từ bỏ"
+    },
+    {
+      "key": "ui_154",
+      "en": "Stay selected",
+      "vi": "Đã chọn tiếp tục"
+    },
+    {
+      "key": "ui_155",
+      "en": "Leave confirmed in preview",
+      "vi": "Đã xác nhận rời lượt"
+    },
+    {
+      "key": "ui_156",
+      "en": "Your saved progress is safe.",
+      "vi": "Tiến trình đã lưu vẫn được giữ."
+    },
+    {
+      "key": "ui_157",
+      "en": "1 booster charge",
+      "vi": "1 lượt trợ giúp"
+    },
+    {
+      "key": "ui_158",
+      "en": "STORAGE",
+      "vi": "KHAY CHỨA"
+    },
+    {
+      "key": "ui_159",
+      "en": "ORDER",
+      "vi": "ĐƠN HÀNG"
+    },
+    {
+      "key": "ui_160",
+      "en": "more",
+      "vi": "Xem thêm"
+    },
+    {
+      "key": "ui_161",
+      "en": "back",
+      "vi": "Quay lại"
+    },
+    {
+      "key": "ui_162",
+      "en": "1 win",
+      "vi": "1 màn thắng"
+    },
+    {
+      "key": "ui_163",
+      "en": "Level {0}",
+      "vi": "Màn {0}"
+    },
+    {
+      "key": "ui_164",
+      "en": "Lv. {0}",
+      "vi": "Màn {0}"
+    },
+    {
+      "key": "ui_165",
+      "en": "Day {0}",
+      "vi": "Ngày {0}"
+    },
+    {
+      "key": "ui_166",
+      "en": "{0} wins",
+      "vi": "{0} màn thắng"
+    },
+    {
+      "key": "ui_167",
+      "en": "{0} / {1}",
+      "vi": "{0} / {1}"
+    },
+    {
+      "key": "ui_168",
+      "en": "Day {0} shipment ready",
+      "vi": "Quà ngày {0} đã sẵn sàng"
+    },
+    {
+      "key": "daily_seven_day_hint",
+      "en": "Sign in for 7 days to earn the grand reward!",
+      "vi": "Đăng nhập 7 ngày để nhận phần thưởng lớn!"
+    },
+    {
+      "key": "ui_169",
+      "en": "{0} coins base",
+      "vi": "Thưởng gốc: {0} xu"
+    },
+    {
+      "key": "ui_170",
+      "en": "+{0} coins",
+      "vi": "+{0} xu"
+    },
+    {
+      "key": "ui_171",
+      "en": "{0} coins",
+      "vi": "{0} xu"
+    },
+    {
+      "key": "ui_172",
+      "en": "{0} COINS",
+      "vi": "{0} XU"
+    },
+    {
+      "key": "ui_173",
+      "en": "+{0} coins received",
+      "vi": "Đã nhận +{0} xu"
+    },
+    {
+      "key": "ui_174",
+      "en": "Ready to open · {0} coins",
+      "vi": "Sẵn sàng mở · {0} xu"
+    },
+    {
+      "key": "ui_175",
+      "en": "Unlocks at Level {0}.",
+      "vi": "Mở ở màn {0}."
+    },
+    {
+      "key": "ui_176",
+      "en": "Unlocks at Level {0}",
+      "vi": "Mở ở màn {0}"
+    },
+    {
+      "key": "ui_177",
+      "en": "Buy one charge for {0} coins?",
+      "vi": "Mua một lượt với {0} xu?"
+    },
+    {
+      "key": "ui_178",
+      "en": "Not enough coins. You need {0} coins.",
+      "vi": "Chưa đủ xu. Bạn cần {0} xu."
+    },
+    {
+      "key": "ui_179",
+      "en": "{0} added to inventory.",
+      "vi": "Đã thêm {0} vào kho."
+    },
+    {
+      "key": "ui_180",
+      "en": "{0} used",
+      "vi": "Đã dùng {0}"
+    },
+    {
+      "key": "ui_181",
+      "en": "Booster unavailable: {0}",
+      "vi": "Chưa thể dùng trợ giúp: {0}"
+    },
+    {
+      "key": "ui_182",
+      "en": "+{0} {1} collected",
+      "vi": "Đã nhận +{0} {1}"
+    },
+    {
+      "key": "ui_183",
+      "en": "+{0} {1} collected  /  Cycle complete!",
+      "vi": "Đã nhận +{0} {1} / Hoàn tất 7 ngày!"
+    },
+    {
+      "key": "ui_184",
+      "en": "{0}\n{1} coins",
+      "vi": "{0}\n{1} xu"
+    },
+    {
+      "key": "win_star_hint_seconds",
+      "en": "{0} more seconds to {1} stars!",
+      "vi": "Còn {0} giây nữa là đạt {1} sao!"
+    },
+    {
+      "key": "win_star_hint_faster",
+      "en": "Try a bit faster!",
+      "vi": "Thử nhanh hơn nhé!"
+    },
+    {
+      "key": "win_star_perfect",
+      "en": "Perfect!",
+      "vi": "Hoàn hảo!"
+    },
+    {
+      "key": "fail_encourage_1",
+      "en": "Just a little more!",
+      "vi": "Chỉ còn một chút nữa thôi!"
+    },
+    {
+      "key": "fail_encourage_2",
+      "en": "You'll get it next time!",
+      "vi": "Lần sau chắc chắn được!"
+    },
+    {
+      "key": "fail_encourage_3",
+      "en": "Try again!",
+      "vi": "Thử lại nào!"
+    },
+    {
+      "key": "fail_title",
+      "en": "Defeat!",
+      "vi": "Thất bại!"
+    },
+    {
+      "key": "fail_next_heart",
+      "en": "Next heart in {0}",
+      "vi": "Tim hồi sau {0}"
+    },
+    {
+      "key": "fail_back",
+      "en": "Back",
+      "vi": "Trở về"
+    },
+    {
+      "key": "victory_title",
+      "en": "VICTORY",
+      "vi": "CHIẾN THẮNG"
+    },
+    {
+      "key": "revive_title",
+      "en": "CONTINUE?",
+      "vi": "TIẾP TỤC?"
+    },
+    {
+      "key": "revive_body",
+      "en": "Don't give up! Revive to keep playing.",
+      "vi": "Đừng bỏ cuộc! Hồi sinh để chơi tiếp."
+    },
+    {
+      "key": "revive_near_win",
+      "en": "Almost there!",
+      "vi": "Gần thắng rồi!"
+    },
+    {
+      "key": "revive_button",
+      "en": "Revive",
+      "vi": "Hồi sinh"
+    },
+    {
+      "key": "revive_free",
+      "en": "FREE",
+      "vi": "MIỄN PHÍ"
+    },
+    {
+      "key": "revive_watching",
+      "en": "Watching ad...",
+      "vi": "Đang xem quảng cáo..."
+    },
+    {
+      "key": "revive_not_ready",
+      "en": "Ad not ready, try again",
+      "vi": "Quảng cáo chưa sẵn sàng, thử lại"
+    }
+  ]
+}

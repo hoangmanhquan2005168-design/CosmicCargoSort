@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: afa3fdd370c56d74ea324cf7315ade11, type: 3}
+  m_Name: VictorySequenceConfig
+  m_EditorClassIdentifier: 
+  dimColor: {r: 0.29411766, g: 0.18039216, b: 0.7019608, a: 1}
+  dimAlpha: 0.32
+  dimFade: 0.35
+  shells: 7
+  firstShell: 0.15
+  shellSpread: 2.8
+  shellJitter: 0.08
+  shellSize: {x: 0.18, y: 0.28}
+  launchX: {x: -0.02, y: 0.02}
+  launchY: {x: 0.25, y: 0.4}
+  shellX: {x: 0.14, y: 0.32}
+  shellY: {x: 0.74, y: 0.86}
+  burstTopLimit: 0.875
+  trailTime: {x: 0.5, y: 0.7}
+  trailLength: 0.5
+  shellColors:
+  - {r: 1, g: 0.76862746, b: 0.2509804, a: 1}
+  - {r: 1, g: 0.36078432, b: 0.7294118, a: 1}
+  - {r: 0.28235295, g: 0.8235294, b: 1, a: 1}
+  - {r: 0.5176471, g: 0.9019608, b: 0.28235295, a: 1}
+  - {r: 1, g: 0.9254902, b: 0.6666667, a: 1}
+  glowTime: 0.2
+  burstGrow: 0.35
+  burstFade: 0.45
+  burstStartScale: 0.2
+  ringDelay: 0.1
+  ringTime: 0.5
+  sparks: {x: 20, y: 30}
+  sparkSpeed: 1.1
+  sparkGravity: 1.6
+  sparkLife: 0.9
+  sparkSize: 0.1
+  confetti: {x: 3, y: 5}
+  confettiSpeed: 0.7
+  confettiGravity: 0.7
+  confettiLife: 1.3
+  confettiSize: 0.12
+  confettiSpin: 300
+  maxActive: 150
+  ribbonIn: 0.6
+  ribbonPop: 0.35
+  ribbonStartScale: 0.6
+  ribbonOvershoot: 1.08
+  ribbonWidth: 0.94
+  ribbonEdgeGap: 0.03
+  ribbonY: 0.08
+  ribbonOutAt: 4.15
+  ribbonOut: 0.25
+  raysAlpha: 0.6
+  raysSpeed: 18
+  raysScale: 1
+  raysTopLimit: 0.733
+  raysVisibleRadius: 0.85
+  showWinAt: 4.5
+  skipAfter: 0.5
+  seed: 7

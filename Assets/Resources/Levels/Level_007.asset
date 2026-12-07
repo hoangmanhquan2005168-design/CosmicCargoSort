@@ -1,0 +1,114 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 630e0bf8bf8f57f4eb2ad8d651570386, type: 3}
+  m_Name: Level_007
+  m_EditorClassIdentifier: 
+  levelNumber: 7
+  stage: 2
+  purpose: "Nhi\u1EC1u lo\u1EA1i h\xE0ng: ph\xE2n bi\u1EC7t 6 lo\u1EA1i, xoay v\xF2ng
+    lo\u1EA1i c\u0169 v\xE0 1 lo\u1EA1i m\u1EDBi."
+  targetDifficulty: 2
+  timerSeconds: 160
+  shelfData:
+    rows:
+    - cells:
+      - inactive: 0
+        leftStack:
+          items: 
+        midStack:
+          items: 16000000
+        rightStack:
+          items: 1300000016000000
+      - inactive: 0
+        leftStack:
+          items: 
+        midStack:
+          items: 1200000009000000
+        rightStack:
+          items: 0d00000016000000
+      - inactive: 0
+        leftStack:
+          items: 15000000
+        midStack:
+          items: 15000000
+        rightStack:
+          items: 
+    - cells:
+      - inactive: 0
+        leftStack:
+          items: 12000000
+        midStack:
+          items: 13000000
+        rightStack:
+          items: 13000000
+      - inactive: 0
+        leftStack:
+          items: 0d000000
+        midStack:
+          items: 
+        rightStack:
+          items: 0d000000
+      - inactive: 0
+        leftStack:
+          items: 
+        midStack:
+          items: 0d000000
+        rightStack:
+          items: 12000000
+    - cells:
+      - inactive: 0
+        leftStack:
+          items: 1300000012000000
+        midStack:
+          items: 15000000
+        rightStack:
+          items: 130000000d000000
+      - inactive: 0
+        leftStack:
+          items: 12000000
+        midStack:
+          items: 
+        rightStack:
+          items: 12000000
+      - inactive: 0
+        leftStack:
+          items: 09000000
+        midStack:
+          items: 09000000
+        rightStack:
+          items: 0d00000013000000
+  orders:
+  - requirements:
+    - type: 18
+      quantity: 1
+  - requirements:
+    - type: 19
+      quantity: 1
+  - requirements:
+    - type: 13
+      quantity: 1
+  - requirements:
+    - type: 21
+      quantity: 1
+  - requirements:
+    - type: 22
+      quantity: 1
+  - requirements:
+    - type: 18
+      quantity: 1
+    - type: 19
+      quantity: 1
+  - requirements:
+    - type: 9
+      quantity: 1
+    - type: 13
+      quantity: 1

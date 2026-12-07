@@ -1,0 +1,109 @@
+{
+  "entries": [
+    {
+      "key": "settings",
+      "en": "SETTINGS",
+      "vi": "CÀI ĐẶT"
+    },
+    {
+      "key": "preferences",
+      "en": "PREFERENCES",
+      "vi": "TÙY CHỌN"
+    },
+    {
+      "key": "sound",
+      "en": "Sound Effects",
+      "vi": "Hiệu ứng âm thanh"
+    },
+    {
+      "key": "music",
+      "en": "Music",
+      "vi": "Nhạc nền"
+    },
+    {
+      "key": "vibration",
+      "en": "Vibration",
+      "vi": "Rung"
+    },
+    {
+      "key": "language",
+      "en": "Language",
+      "vi": "Ngôn ngữ"
+    },
+    {
+      "key": "general",
+      "en": "GENERAL",
+      "vi": "THÔNG TIN"
+    },
+    {
+      "key": "how",
+      "en": "How to Play",
+      "vi": "Cách chơi"
+    },
+    {
+      "key": "privacy",
+      "en": "Privacy Policy",
+      "vi": "Chính sách riêng tư"
+    },
+    {
+      "key": "terms",
+      "en": "Terms of Service",
+      "vi": "Điều khoản dịch vụ"
+    },
+    {
+      "key": "contact",
+      "en": "Contact Us",
+      "vi": "Liên hệ"
+    },
+    {
+      "key": "about",
+      "en": "About / Version",
+      "vi": "Giới thiệu / Phiên bản"
+    },
+    {
+      "key": "unconfigured",
+      "en": "Not configured",
+      "vi": "Chưa thiết lập"
+    },
+    {
+      "key": "back",
+      "en": "BACK",
+      "vi": "QUAY LẠI"
+    },
+    {
+      "key": "on",
+      "en": "ON",
+      "vi": "BẬT"
+    },
+    {
+      "key": "off",
+      "en": "OFF",
+      "vi": "TẮT"
+    },
+    {
+      "key": "version",
+      "en": "Version",
+      "vi": "Phiên bản"
+    },
+    {
+      "key": "languageBody",
+      "en": "Choose your language.\nSaved automatically.",
+      "vi": "Chọn ngôn ngữ.\nLựa chọn được lưu tự động."
+    },
+    {
+      "key": "howBody",
+      "en": "1. Drag the top item from a stack to another shelf slot.\n\n2. Bring three matching top items together in one cell to send a match to the conveyor.\n\n3. Clear the shelves and conveyor before time runs out.\n\n4. Keep the conveyor below seven items to avoid losing.",
+      "vi": "1. Kéo món đồ trên cùng của chồng sang một vị trí trên kệ.\n\n2. Ghép ba món đồ giống nhau ở trên cùng trong một ô để chuyển một bộ lên băng chuyền.\n\n3. Dọn hết đồ trên kệ và băng chuyền trước khi hết giờ.\n\n4. Giữ băng chuyền dưới bảy món để tránh thua."
+    },
+    {
+      "key": "aboutBody",
+      "en": "A bright cosmic sorting puzzle.\n\nHome Settings: English / Vietnamese.\nGameplay text is not translated by this menu.",
+      "vi": "Trò chơi sắp xếp trong không gian đầy màu sắc.\n\nCài đặt Home hỗ trợ tiếng Anh / tiếng Việt.\nMenu này chưa dịch văn bản trong màn chơi."
+    },
+    {
+      "key": "more",
+      "en": "More / About",
+      "vi": "Thông tin thêm"
+    }
+  ]
+}

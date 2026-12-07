@@ -1,0 +1,85 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 630e0bf8bf8f57f4eb2ad8d651570386, type: 3}
+  m_Name: Level_004
+  m_EditorClassIdentifier: 
+  levelNumber: 4
+  stage: 1
+  purpose: "Ho\xE0n t\xE1c: b\u1ED9 ba l\u1EC7ch \u0111\u01A1n h\u1EA5p d\u1EABn
+    \u1EDF n\u01B0\u1EDBc \u0111\u1EA7u; Undo kh\xF4i ph\u1EE5c \u0111\u1EC3 ch\u1ECDn
+    c\u1EB7p l\xE0m l\u1ED9 h\xE0ng c\u1EE7a \u0111\u01A1n hi\u1EC7n t\u1EA1i."
+  targetDifficulty: 1
+  timerSeconds: 100
+  shelfData:
+    rows:
+    - cells:
+      - inactive: 0
+        leftStack:
+          items: 06000000
+        midStack:
+          items: 1100000005000000
+        rightStack:
+          items: 1100000006000000
+      - inactive: 0
+        leftStack:
+          items: 
+        midStack:
+          items: 
+        rightStack:
+          items: 11000000
+      - inactive: 0
+        leftStack:
+          items: 
+        midStack:
+          items: 16000000
+        rightStack:
+          items: 0400000016000000
+    - cells:
+      - inactive: 0
+        leftStack:
+          items: 05000000
+        midStack:
+          items: 06000000
+        rightStack:
+          items: 05000000
+      - inactive: 0
+        leftStack:
+          items: 16000000
+        midStack:
+          items: 06000000
+        rightStack:
+          items: 06000000
+      - inactive: 0
+        leftStack:
+          items: 06000000
+        midStack:
+          items: 04000000
+        rightStack:
+          items: 04000000
+  orders:
+  - requirements:
+    - type: 6
+      quantity: 1
+  - requirements:
+    - type: 5
+      quantity: 1
+  - requirements:
+    - type: 6
+      quantity: 1
+  - requirements:
+    - type: 17
+      quantity: 1
+  - requirements:
+    - type: 4
+      quantity: 1
+    - type: 22
+      quantity: 1

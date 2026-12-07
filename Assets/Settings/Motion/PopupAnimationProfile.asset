@@ -1,0 +1,97 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a0b7c49779242f34889ac167e4616aff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  dimFadeIn: 0.2
+  bodyFadeIn: 0.1
+  bodyFall: 0.18
+  bodyFallHeight: 160
+  bodyFallStretch: {x: 0.98, y: 1.03}
+  bodyLandSquash: 0.07
+  bodyLandScale: {x: 1.03, y: 0.96}
+  bodyRecover: 0.1
+  bodyRecoverOvershoot: 0.015
+  swingStartAngle: -2.5
+  swingOscillations: 2
+  swingDuration: 0.52
+  sparkleSprite: {fileID: 21300000, guid: adfc18dcb2fabe14290752f1ce549df4, type: 3}
+  sparkleDuration: 0.4
+  sparkleSize: 46
+  sparkleDrift: 22
+  rowsDelay: 0.14
+  rowStagger: 0.03
+  rowDuration: 0.22
+  rowOffset: 16
+  rowStartScale: 0.92
+  rowOvershoot: 0.03
+  maxRows: 6
+  plateDelay: 0.08
+  plateDuration: 0.3
+  plateStartScaleX: 0.55
+  plateOvershoot: 0.06
+  titleDelay: 0.2
+  titleDuration: 0.2
+  titleStartScale: 0.9
+  accentDelay: 0.22
+  accentSideOffset: 0.04
+  accentDuration: 0.3
+  accentStartScale: 0.4
+  accentOvershoot: 0.1
+  gearSpin: 90
+  leafSway: 8
+  rocketTilt: 12
+  coinBounce: 0.22
+  sparklePulse: 0.18
+  tileDelay: 0.28
+  tileDuration: 0.3
+  tileDrop: 12
+  tileOvershoot: 0.1
+  glyphDelay: 0.42
+  glyphDuration: 0.22
+  glyphPeak: 1.18
+  tileGlyphPeak: 1.1
+  glyphWobble: 6
+  interactiveAt: 0.35
+  idleStart: 0.8
+  idleGearSpeed: 10
+  idleLeafSway: 3
+  idleLeafPeriod: 3.2
+  idleCloudDrift: 6
+  idleCloudPeriod: 4
+  idleRocketBob: 4
+  idleRocketPeriod: 2.4
+  idleBreath: 0.02
+  idleBreathPeriod: 2.2
+  closeTileDelay: 0
+  closeTile: 0.12
+  closeTileBack: 1.4
+  closeAccentDelay: 0.04
+  closeAccentSideOffset: 0.04
+  closeAccents: 0.16
+  closeAccentScale: 0.4
+  closeTitleDelay: 0.08
+  closeTitle: 0.1
+  closeRowsDelay: 0.1
+  closeRowStagger: 0.025
+  closeRow: 0.1
+  closePlateDelay: 0.16
+  closePlate: 0.18
+  closePlateBack: 1.2
+  closeBodyDelay: 0.2
+  closeBodyDip: 0.06
+  closeBodyDipOffset: 10
+  closeBody: 0.22
+  closeBodyOffset: 120
+  closeBodyScale: 0.95
+  closeDimDelay: 0.25
+  closeDim: 0.2

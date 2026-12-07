@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{7858e206-2096-42bf-8949-170f666d9f7b}">
+		<property name="assetPath">
+			<value>Fail.wav</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>32</value>
+		</property>
+		<property name="channelCount">
+			<value>1</value>
+		</property>
+		<property name="length">
+			<value>2.2000000000000002</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{a0195790-e5b9-4b42-91b6-74f4ecb5fc73}</destination>
+		</relationship>
+	</object>
+</objects>

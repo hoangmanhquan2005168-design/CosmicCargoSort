@@ -1,0 +1,91 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 630e0bf8bf8f57f4eb2ad8d651570386, type: 3}
+  m_Name: Level_005
+  m_EditorClassIdentifier: 
+  levelNumber: 5
+  stage: 2
+  purpose: "Th\u1EED th\xE1ch \u0111\u1EA7u: k\u1EBFt h\u1EE3p staging, Storage v\xE0
+    l\u1ED9 l\u1EDBp."
+  targetDifficulty: 2
+  timerSeconds: 170
+  shelfData:
+    rows:
+    - cells:
+      - inactive: 0
+        leftStack:
+          items: 0d00000009000000
+        midStack:
+          items: 
+        rightStack:
+          items: 0d00000011000000
+      - inactive: 0
+        leftStack:
+          items: 160000000d000000
+        midStack:
+          items: 1600000015000000
+        rightStack:
+          items: 1100000015000000
+      - inactive: 0
+        leftStack:
+          items: 15000000
+        midStack:
+          items: 
+        rightStack:
+          items: 
+    - cells:
+      - inactive: 0
+        leftStack:
+          items: 0400000015000000
+        midStack:
+          items: 15000000
+        rightStack:
+          items: 1600000004000000
+      - inactive: 0
+        leftStack:
+          items: 1100000016000000
+        midStack:
+          items: 1100000011000000
+        rightStack:
+          items: 16000000
+      - inactive: 0
+        leftStack:
+          items: 0400000009000000
+        midStack:
+          items: 1600000009000000
+        rightStack:
+          items: 1500000011000000
+  orders:
+  - requirements:
+    - type: 22
+      quantity: 1
+  - requirements:
+    - type: 17
+      quantity: 1
+    - type: 21
+      quantity: 1
+  - requirements:
+    - type: 13
+      quantity: 1
+  - requirements:
+    - type: 9
+      quantity: 1
+  - requirements:
+    - type: 4
+      quantity: 1
+    - type: 21
+      quantity: 1
+  - requirements:
+    - type: 17
+      quantity: 1
+    - type: 22
+      quantity: 1

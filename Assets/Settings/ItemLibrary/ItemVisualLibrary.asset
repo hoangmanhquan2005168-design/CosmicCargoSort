@@ -1,0 +1,279 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10722551d03248244a363e65e36e9306, type: 3}
+  m_Name: ItemVisualLibrary
+  m_EditorClassIdentifier: 
+  items:
+  - itemType: 0
+    stableId: legacy.cake
+    displayName: Cake
+    sprite: {fileID: 21300000, guid: 46fc27edac9f2fe48bff3da506d820e0, type: 3}
+    prefab: {fileID: 5218446458699360296, guid: 7cd293bbb74e9694d8825b0cacf0ed5f, type: 3}
+    recognitionGroup: 0
+    silhouette: legacy production item
+    primaryColor: legacy
+    secondaryColor: legacy
+    runtimeRegistered: 1
+    gameplayReady: 1
+  - itemType: 1
+    stableId: legacy.cookie
+    displayName: Cookie
+    sprite: {fileID: 21300000, guid: b2828699d7fb8324b93aa98651d3388e, type: 3}
+    prefab: {fileID: 6589217744075502552, guid: df3ed1ba816960b4fb8c4efe4caf8326, type: 3}
+    recognitionGroup: 0
+    silhouette: legacy production item
+    primaryColor: legacy
+    secondaryColor: legacy
+    runtimeRegistered: 1
+    gameplayReady: 1
+  - itemType: 2
+    stableId: legacy.cupcake
+    displayName: Cupcake
+    sprite: {fileID: 21300000, guid: 5eaed31aec926c44aab0adfd4edaab5c, type: 3}
+    prefab: {fileID: 1730348459539189468, guid: 923fd2fca523fb34181f5ab17a90c735, type: 3}
+    recognitionGroup: 0
+    silhouette: legacy production item
+    primaryColor: legacy
+    secondaryColor: legacy
+    runtimeRegistered: 1
+    gameplayReady: 1
+  - itemType: 3
+    stableId: legacy.donut
+    displayName: Donut
+    sprite: {fileID: 21300000, guid: e54e986b0947c4e47a51643cdc5e10c8, type: 3}
+    prefab: {fileID: 983862087555623078, guid: d5351e80fab8e6c4e91de8e883f5789a, type: 3}
+    recognitionGroup: 0
+    silhouette: legacy production item
+    primaryColor: legacy
+    secondaryColor: legacy
+    runtimeRegistered: 1
+    gameplayReady: 1
+  - itemType: 4
+    stableId: cosmic.robot_happy
+    displayName: Robot Happy
+    sprite: {fileID: 21300000, guid: 5a57fdad7e11df441bc317c0b648f3f2, type: 3}
+    prefab: {fileID: 3231871676596651319, guid: b1062aa09b11bbb4ea55e1df3364330b, type: 3}
+    recognitionGroup: 0
+    silhouette: rounded robot with antenna and visor
+    primaryColor: lavender
+    secondaryColor: cyan
+    runtimeRegistered: 1
+    gameplayReady: 1
+  - itemType: 5
+    stableId: cosmic.rocket_red
+    displayName: Rocket Red
+    sprite: {fileID: 21300000, guid: 2ebb0a4875540a743a8156d47b6a9199, type: 3}
+    prefab: {fileID: 7931357768913578657, guid: 4a9415f826ba4e84eac7b7b42d7301d3, type: 3}
+    recognitionGroup: 0
+    silhouette: tall rocket with fins and circular window
+    primaryColor: red
+    secondaryColor: white
+    runtimeRegistered: 1
+    gameplayReady: 1
+  - itemType: 6
+    stableId: cosmic.astronaut
+    displayName: Astronaut
+    sprite: {fileID: 21300000, guid: 7e2c3d0e31ed1674e934c03933ba6348, type: 3}
+    prefab: {fileID: 241724285997981737, guid: 211489b04f46e684bb7e0a37dfad6708, type: 3}
+    recognitionGroup: 0
+    silhouette: humanoid astronaut helmet and suit
+    primaryColor: white
+    secondaryColor: purple
+    runtimeRegistered: 1
+    gameplayReady: 1
+  - itemType: 7
+    stableId: cosmic.alien_tank
+    displayName: Alien Tank
+    sprite: {fileID: 21300000, guid: 86aa49ec7f443644daf1ed99530d2625, type: 3}
+    prefab: {fileID: 763506812414334368, guid: 39ccaf562c75cde44a51ed87c83271e6, type: 3}
+    recognitionGroup: 0
+    silhouette: transparent tank containing a green alien
+    primaryColor: cyan
+    secondaryColor: lime
+    runtimeRegistered: 1
+    gameplayReady: 1
+  - itemType: 8
+    stableId: cosmic.energy_battery
+    displayName: Energy Battery
+    sprite: {fileID: 21300000, guid: a157bd569d807f3499715a9fd1dc6710, type: 3}
+    prefab: {fileID: 2383520661278630916, guid: b6041c87293717d44aa7bd7f7dc4b4a2, type: 3}
+    recognitionGroup: 0
+    silhouette: tall battery with lightning emblem
+    primaryColor: lime
+    secondaryColor: purple
+    runtimeRegistered: 1
+    gameplayReady: 1
+  - itemType: 9
+    stableId: cosmic.oxygen_canister
+    displayName: Oxygen Canister
+    sprite: {fileID: 21300000, guid: 94c6f59c0bed0d647ab5293139ec0a73, type: 3}
+    prefab: {fileID: 9114985045097241482, guid: 101692db08593d54bb5b710cca83f705, type: 3}
+    recognitionGroup: 0
+    silhouette: purple pressure canister with gauge
+    primaryColor: purple
+    secondaryColor: orange
+    runtimeRegistered: 1
+    gameplayReady: 1
+  - itemType: 10
+    stableId: cosmic.cargo_case
+    displayName: Cargo Case
+    sprite: {fileID: 21300000, guid: a8e272bf6bd8fa843abd0033c9dd50fc, type: 3}
+    prefab: {fileID: 4514004609827011015, guid: f740615fb6992e547b97f352e8c420f8, type: 3}
+    recognitionGroup: 0
+    silhouette: rectangular orange case with handle
+    primaryColor: orange
+    secondaryColor: gold
+    runtimeRegistered: 1
+    gameplayReady: 1
+  - itemType: 11
+    stableId: cosmic.crystal_canister
+    displayName: Crystal Canister
+    sprite: {fileID: 21300000, guid: 4467f14f5415cc144afbac56215c192b, type: 3}
+    prefab: {fileID: 3990179592940755102, guid: 9eb8ee8109d084f41a41d96fe86b9d14, type: 3}
+    recognitionGroup: 1
+    silhouette: glass canister with bright crystal
+    primaryColor: cyan
+    secondaryColor: magenta
+    runtimeRegistered: 1
+    gameplayReady: 1
+  - itemType: 12
+    stableId: cosmic.communicator
+    displayName: Communicator
+    sprite: {fileID: 21300000, guid: 6a21a37a0bd72f9478637f8f524aad78, type: 3}
+    prefab: {fileID: 8768286079366083108, guid: 513d178966bdd6543bf61cacfe66b05d, type: 3}
+    recognitionGroup: 1
+    silhouette: handheld communicator with antenna
+    primaryColor: teal
+    secondaryColor: orange
+    runtimeRegistered: 1
+    gameplayReady: 1
+  - itemType: 13
+    stableId: cosmic.portal_cup
+    displayName: Portal Cup
+    sprite: {fileID: 21300000, guid: 48a027468c4289d439d5d1340f780902, type: 3}
+    prefab: {fileID: 3220013327932822913, guid: 27100fb78850f0742af17657eb2c2cf6, type: 3}
+    recognitionGroup: 0
+    silhouette: wide cup with glowing portal surface
+    primaryColor: blue
+    secondaryColor: gold
+    runtimeRegistered: 1
+    gameplayReady: 1
+  - itemType: 14
+    stableId: cosmic.scanner
+    displayName: Scanner
+    sprite: {fileID: 21300000, guid: 8e2583d4ac1d9fd40a816ae73ff8400e, type: 3}
+    prefab: {fileID: 5748283760973710573, guid: f7ca443a1575b1a45b5f9083b9c3153d, type: 3}
+    recognitionGroup: 0
+    silhouette: short scanner handle with square display
+    primaryColor: orange
+    secondaryColor: cyan
+    runtimeRegistered: 1
+    gameplayReady: 1
+  - itemType: 15
+    stableId: cosmic.navigation_device
+    displayName: Navigation Device
+    sprite: {fileID: 21300000, guid: 5446a45797d24aa4fab3b28931f28e8d, type: 3}
+    prefab: {fileID: 7937951841844574776, guid: eeafb98bff29dc44c8475f957276bc50, type: 3}
+    recognitionGroup: 1
+    silhouette: handheld map device with orbital screen
+    primaryColor: lavender
+    secondaryColor: cyan
+    runtimeRegistered: 1
+    gameplayReady: 1
+  - itemType: 16
+    stableId: cosmic.cargo_backpack
+    displayName: Cargo Backpack
+    sprite: {fileID: 21300000, guid: 00a082317a0cfca428f30c42b3730735, type: 3}
+    prefab: {fileID: 6756158253507767826, guid: 40dc539e3d5e99b4596c374d266d3c4e, type: 3}
+    recognitionGroup: 0
+    silhouette: large backpack with planet emblem
+    primaryColor: gold
+    secondaryColor: purple
+    runtimeRegistered: 1
+    gameplayReady: 1
+  - itemType: 17
+    stableId: cosmic.space_boot
+    displayName: Space Boot
+    sprite: {fileID: 21300000, guid: d58fb2f76ac1bb24984858c1cf8645c5, type: 3}
+    prefab: {fileID: 6886527126287172189, guid: c2d2404c97585654e9d45e5f678f73be, type: 3}
+    recognitionGroup: 0
+    silhouette: single high space boot
+    primaryColor: white
+    secondaryColor: purple
+    runtimeRegistered: 1
+    gameplayReady: 1
+  - itemType: 18
+    stableId: cosmic.glove
+    displayName: Glove
+    sprite: {fileID: 21300000, guid: c63ed0725a4f8de44b9601c1e66be779, type: 3}
+    prefab: {fileID: 249175726224772096, guid: 8f2c751d551ffd440bbc8c1bb5aee341, type: 3}
+    recognitionGroup: 0
+    silhouette: large red and white space glove
+    primaryColor: red
+    secondaryColor: white
+    runtimeRegistered: 1
+    gameplayReady: 1
+  - itemType: 19
+    stableId: cosmic.medkit
+    displayName: Medkit
+    sprite: {fileID: 21300000, guid: c60458447b316244e8ef357d526796dc, type: 3}
+    prefab: {fileID: 7741268167878659445, guid: 125b4c12524979148b00ddc6e5fec2ea, type: 3}
+    recognitionGroup: 0
+    silhouette: red medical case with cross
+    primaryColor: red
+    secondaryColor: white
+    runtimeRegistered: 1
+    gameplayReady: 1
+  - itemType: 20
+    stableId: cosmic.circuit_battery
+    displayName: Circuit Battery
+    sprite: {fileID: 21300000, guid: 6c1f1b3ec9b94e4448ff60a968631440, type: 3}
+    prefab: {fileID: 4206965586813526733, guid: 66fdd91ae5b71964eafe2806764045bf, type: 3}
+    recognitionGroup: 1
+    silhouette: flat teal battery with chip symbol
+    primaryColor: teal
+    secondaryColor: gold
+    runtimeRegistered: 1
+    gameplayReady: 1
+  - itemType: 21
+    stableId: cosmic.satellite
+    displayName: Satellite
+    sprite: {fileID: 21300000, guid: 49b553778264c1a4682a425bbfcf08b7, type: 3}
+    prefab: {fileID: 7351987609966136336, guid: 13b000f5d3d0d6740bd75ac1e8a49b49, type: 3}
+    recognitionGroup: 0
+    silhouette: orbital satellite with two solar panels
+    primaryColor: lavender
+    secondaryColor: blue
+    runtimeRegistered: 1
+    gameplayReady: 1
+  - itemType: 22
+    stableId: cosmic.key
+    displayName: Cargo Key
+    sprite: {fileID: 21300000, guid: eac8994b2def1024c91e72056b8189d8, type: 3}
+    prefab: {fileID: 1752856450159951269, guid: 90e8b6d21746a414ba4f943e2aadf259, type: 3}
+    recognitionGroup: 0
+    silhouette: large purple and gold key
+    primaryColor: purple
+    secondaryColor: gold
+    runtimeRegistered: 1
+    gameplayReady: 1
+  - itemType: 23
+    stableId: cosmic.cargo_crate
+    displayName: Cargo Crate
+    sprite: {fileID: 21300000, guid: 559ad3d18057b2b43adc04be67fc0750, type: 3}
+    prefab: {fileID: 5987229520063583655, guid: 9f36004f833360f4495c0312673954c1, type: 3}
+    recognitionGroup: 0
+    silhouette: compact purple crate with corner guards
+    primaryColor: purple
+    secondaryColor: gold
+    runtimeRegistered: 1
+    gameplayReady: 1

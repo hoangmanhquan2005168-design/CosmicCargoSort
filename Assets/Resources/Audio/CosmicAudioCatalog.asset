@@ -1,0 +1,680 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36b204c5bc66a494fab5e5ef60622101, type: 3}
+  m_Name: CosmicAudioCatalog
+  m_EditorClassIdentifier: 
+  mixer: {fileID: 24100000, guid: bf853b9a5145e3b44a5be219f29b42d7, type: 2}
+  musicGroup: {fileID: -2754460634768724834, guid: bf853b9a5145e3b44a5be219f29b42d7, type: 2}
+  uiGroup: {fileID: -4405510565677127981, guid: bf853b9a5145e3b44a5be219f29b42d7, type: 2}
+  gameplayGroup: {fileID: -8863974691041481535, guid: bf853b9a5145e3b44a5be219f29b42d7, type: 2}
+  rewardsGroup: {fileID: -3958316089555115984, guid: bf853b9a5145e3b44a5be219f29b42d7, type: 2}
+  homeMusic: {fileID: 8300000, guid: a63ad23f579bf244887350d57f25fa77, type: 3}
+  homeEvent:
+    Guid:
+      Data1: 1507659216
+      Data2: 1245310635
+      Data3: 1694020515
+      Data4: 635677068
+    Path: event:/BGM-Home
+  gameplayMusic: {fileID: 8300000, guid: 9d84b170f0ecd03498c86da9da56f16f, type: 3}
+  gameplayEvent:
+    Guid:
+      Data1: -846694492
+      Data2: 1326973300
+      Data3: -567032697
+      Data4: -220253191
+    Path: event:/BGM-Gameplay
+  musicGain: 0.3
+  homeMusicGain: 1
+  gameplayMusicGain: 0.58
+  pauseMusicGain: 0.44
+  resultMusicGain: 0.3
+  rewardMusicGain: 0.52
+  musicDuckFadeSeconds: 0.42
+  orderFeedbackGain: 0.5
+  orderFeedbackFadeSeconds: 0.125
+  timerFeedbackGain: 0.28
+  timerMatchGain: 0.56
+  timerMusicGain: 0.34
+  timerAttackSeconds: 0.06
+  timerReleaseSeconds: 0.26
+  crossfadeSeconds: 0.85
+  musicVolumeFadeSeconds: 1.1
+  suppressClickSeconds: 0.065
+  cancelRecentClickSeconds: 0.035
+  matchChainWindow: 1.4
+  matchChainMaxStep: 2
+  matchChainSemitones: 0.75
+  timerWarningSeconds: 0a00000003000000
+  firstStarPitch: 1
+  secondStarPitch: 1.122462
+  thirdStarPitch: 1.259921
+  cues:
+  - id: 0
+    bus: 0
+    exclusiveFamily: 4
+    enabled: 1
+    variants:
+    - {fileID: 8300000, guid: a874b0861abed45469347c7f90da0d1e, type: 3}
+    fmodVariants:
+    - Guid:
+        Data1: -1413063063
+        Data2: 1113693646
+        Data3: 1761104010
+        Data4: 1830216847
+      Path: event:/UI/Click_1
+    gain: 0.34
+    basePitch: 1
+    pitchVariation: 0.035
+    minimumInterval: 0.1
+    priority: 1
+    maxSimultaneous: 1
+    reduceDuringOrder: 0
+    skipDuringOrder: 0
+    suppressClick: 0
+    duckMusic: 0
+  - id: 1
+    bus: 0
+    exclusiveFamily: 4
+    enabled: 1
+    variants:
+    - {fileID: 8300000, guid: 94868538087a6d446af2bc432c1a8a8b, type: 3}
+    fmodVariants:
+    - Guid:
+        Data1: 147062266
+        Data2: 1155401536
+        Data3: -364118143
+        Data4: 403981968
+      Path: event:/UI/Popup_1
+    gain: 0.4
+    basePitch: 1
+    pitchVariation: 0.025
+    minimumInterval: 0.18
+    priority: 3
+    maxSimultaneous: 1
+    reduceDuringOrder: 0
+    skipDuringOrder: 0
+    suppressClick: 1
+    duckMusic: 0
+  - id: 2
+    bus: 1
+    exclusiveFamily: 3
+    enabled: 0
+    variants:
+    - {fileID: 8300000, guid: 64a264a1aaedbe24bb7e7b349c0351f6, type: 3}
+    fmodVariants:
+    - Guid:
+        Data1: 1698829044
+        Data2: 1177044720
+        Data3: -1991371891
+        Data4: -1751321286
+      Path: event:/Gameplay/Pickup_1
+    gain: 0.29
+    basePitch: 1
+    pitchVariation: 0.055
+    minimumInterval: 0.09
+    priority: 2
+    maxSimultaneous: 1
+    reduceDuringOrder: 1
+    skipDuringOrder: 0
+    suppressClick: 0
+    duckMusic: 0
+  - id: 3
+    bus: 1
+    exclusiveFamily: 3
+    enabled: 1
+    variants:
+    - {fileID: 8300000, guid: c098d6870e03528468986ae5677825ea, type: 3}
+    - {fileID: 8300000, guid: 370f40b854b2eee4ea7da2de3c8c3b1e, type: 3}
+    fmodVariants:
+    - Guid:
+        Data1: -1085154586
+        Data2: 1299700538
+        Data3: -207605316
+        Data4: -572203486
+      Path: event:/Gameplay/Place_1
+    - Guid:
+        Data1: -323748770
+        Data2: 1234823753
+        Data3: 1998268325
+        Data4: -134242468
+      Path: event:/Gameplay/Place_2
+    gain: 0.39
+    basePitch: 1
+    pitchVariation: 0.05
+    minimumInterval: 0.1
+    priority: 3
+    maxSimultaneous: 1
+    reduceDuringOrder: 1
+    skipDuringOrder: 0
+    suppressClick: 0
+    duckMusic: 0
+  - id: 4
+    bus: 1
+    exclusiveFamily: 3
+    enabled: 1
+    variants:
+    - {fileID: 8300000, guid: f725f0b62c79d2143982a22108a87686, type: 3}
+    fmodVariants:
+    - Guid:
+        Data1: -1430560817
+        Data2: 1266031416
+        Data3: 1222720697
+        Data4: 497514656
+      Path: event:/Gameplay/Reject_1
+    gain: 0.25
+    basePitch: 1
+    pitchVariation: 0.035
+    minimumInterval: 0.15
+    priority: 3
+    maxSimultaneous: 1
+    reduceDuringOrder: 1
+    skipDuringOrder: 0
+    suppressClick: 0
+    duckMusic: 0
+  - id: 5
+    bus: 1
+    exclusiveFamily: 3
+    enabled: 1
+    variants:
+    - {fileID: 8300000, guid: 710a8ca905b15f247b452f925d161875, type: 3}
+    - {fileID: 8300000, guid: ef2fcf4e73b9f3644b379d203eac1a6f, type: 3}
+    fmodVariants:
+    - Guid:
+        Data1: -1230037509
+        Data2: 1185540943
+        Data3: 993586585
+        Data4: -1397395192
+      Path: event:/Gameplay/Match_1
+    - Guid:
+        Data1: 279840362
+        Data2: 1265522854
+        Data3: -1386289787
+        Data4: -1389872752
+      Path: event:/Gameplay/Match_2
+    gain: 0.58
+    basePitch: 1
+    pitchVariation: 0.015
+    minimumInterval: 0.18
+    priority: 6
+    maxSimultaneous: 1
+    reduceDuringOrder: 1
+    skipDuringOrder: 0
+    suppressClick: 0
+    duckMusic: 0
+  - id: 6
+    bus: 1
+    exclusiveFamily: 3
+    enabled: 0
+    variants:
+    - {fileID: 8300000, guid: aa5452b3e7d23ce4086a9d8a81202804, type: 3}
+    fmodVariants:
+    - Guid:
+        Data1: 600768806
+        Data2: 1197964503
+        Data3: 693955262
+        Data4: -1722309002
+      Path: event:/Gameplay/Delivery_1
+    gain: 0.26
+    basePitch: 1
+    pitchVariation: 0.03
+    minimumInterval: 0.22
+    priority: 4
+    maxSimultaneous: 1
+    reduceDuringOrder: 1
+    skipDuringOrder: 1
+    suppressClick: 0
+    duckMusic: 0
+  - id: 7
+    bus: 1
+    exclusiveFamily: 0
+    enabled: 1
+    variants:
+    - {fileID: 8300000, guid: b3f7aea0f7ec5244ca1ce5c84ea43f31, type: 3}
+    fmodVariants:
+    - Guid:
+        Data1: -1519550314
+        Data2: 1263193553
+        Data3: -400828516
+        Data4: -270530300
+      Path: event:/Gameplay/OrderComplete_1
+    gain: 0.49
+    basePitch: 1
+    pitchVariation: 0.015
+    minimumInterval: 0.55
+    priority: 7
+    maxSimultaneous: 1
+    reduceDuringOrder: 0
+    skipDuringOrder: 0
+    suppressClick: 0
+    duckMusic: 0
+  - id: 8
+    bus: 1
+    exclusiveFamily: 1
+    enabled: 1
+    variants:
+    - {fileID: 8300000, guid: 5ce9e2eb10acfaf41aa49374c8828064, type: 3}
+    fmodVariants:
+    - Guid:
+        Data1: -1501101012
+        Data2: 1268925289
+        Data3: 1092179330
+        Data4: 917235341
+      Path: event:/Gameplay/Booster_1
+    gain: 0.52
+    basePitch: 1
+    pitchVariation: 0.015
+    minimumInterval: 0.35
+    priority: 7
+    maxSimultaneous: 1
+    reduceDuringOrder: 0
+    skipDuringOrder: 0
+    suppressClick: 1
+    duckMusic: 0
+  - id: 9
+    bus: 1
+    exclusiveFamily: 2
+    enabled: 1
+    variants:
+    - {fileID: 8300000, guid: 77bfa4fd2a62bee4286ed5f5e5d4171f, type: 3}
+    fmodVariants:
+    - Guid:
+        Data1: 1308087012
+        Data2: 1249298198
+        Data3: -986391627
+        Data4: 28272753
+      Path: event:/Gameplay/Alert_1
+    gain: 0.56
+    basePitch: 1
+    pitchVariation: 0
+    minimumInterval: 1.12
+    priority: 10
+    maxSimultaneous: 1
+    reduceDuringOrder: 0
+    skipDuringOrder: 0
+    suppressClick: 0
+    duckMusic: 0
+  - id: 10
+    bus: 2
+    exclusiveFamily: 6
+    enabled: 0
+    variants:
+    - {fileID: 8300000, guid: ed058cbbf440a2d42a05af924907318d, type: 3}
+    fmodVariants:
+    - Guid:
+        Data1: -1163661687
+        Data2: 1243426068
+        Data3: 431821702
+        Data4: 657406607
+      Path: event:/Rewards/Star_1
+    gain: 0.4
+    basePitch: 1
+    pitchVariation: 0
+    minimumInterval: 0.13
+    priority: 7
+    maxSimultaneous: 1
+    reduceDuringOrder: 0
+    skipDuringOrder: 0
+    suppressClick: 0
+    duckMusic: 0
+  - id: 11
+    bus: 2
+    exclusiveFamily: 6
+    enabled: 0
+    variants:
+    - {fileID: 8300000, guid: 8c779793e3f38e54b94dc2fd8cba875d, type: 3}
+    fmodVariants:
+    - Guid:
+        Data1: -400840029
+        Data2: 1107723466
+        Data3: -1335086402
+        Data4: 737466181
+      Path: event:/Rewards/Win_1
+    gain: 0.6
+    basePitch: 1
+    pitchVariation: 0
+    minimumInterval: 1.2
+    priority: 9
+    maxSimultaneous: 1
+    reduceDuringOrder: 0
+    skipDuringOrder: 0
+    suppressClick: 0
+    duckMusic: 0
+  - id: 12
+    bus: 2
+    exclusiveFamily: 6
+    enabled: 0
+    variants:
+    - {fileID: 8300000, guid: fe942ad76c64c2646b3cf6b36f435e97, type: 3}
+    fmodVariants:
+    - Guid:
+        Data1: -1720758427
+        Data2: 1077893326
+        Data3: -934018658
+        Data4: -968940859
+      Path: event:/Rewards/Fail_1
+    gain: 0.56
+    basePitch: 1
+    pitchVariation: 0
+    minimumInterval: 1.2
+    priority: 9
+    maxSimultaneous: 1
+    reduceDuringOrder: 0
+    skipDuringOrder: 0
+    suppressClick: 0
+    duckMusic: 0
+  - id: 13
+    bus: 2
+    exclusiveFamily: 0
+    enabled: 0
+    variants:
+    - {fileID: 8300000, guid: bd81ad1a47cc95f42bd0646511a41029, type: 3}
+    fmodVariants:
+    - Guid:
+        Data1: -2044207284
+        Data2: 1095936670
+        Data3: 582670239
+        Data4: -267126489
+      Path: event:/Rewards/Crack_1
+    gain: 0.48
+    basePitch: 1
+    pitchVariation: 0.025
+    minimumInterval: 0.2
+    priority: 5
+    maxSimultaneous: 1
+    reduceDuringOrder: 0
+    skipDuringOrder: 0
+    suppressClick: 0
+    duckMusic: 0
+  - id: 14
+    bus: 2
+    exclusiveFamily: 5
+    enabled: 0
+    variants:
+    - {fileID: 8300000, guid: 881d3a55f07ec234a9fc30a89f28ef1e, type: 3}
+    fmodVariants:
+    - Guid:
+        Data1: -1088116677
+        Data2: 1177969132
+        Data3: -1029928565
+        Data4: 1267591092
+      Path: event:/Rewards/ReelTick_1
+    gain: 0.26
+    basePitch: 1
+    pitchVariation: 0.025
+    minimumInterval: 0.075
+    priority: 2
+    maxSimultaneous: 1
+    reduceDuringOrder: 0
+    skipDuringOrder: 0
+    suppressClick: 0
+    duckMusic: 0
+  - id: 15
+    bus: 2
+    exclusiveFamily: 5
+    enabled: 1
+    variants:
+    - {fileID: 8300000, guid: e79956437d3a58b44823010a0b840665, type: 3}
+    fmodVariants:
+    - Guid:
+        Data1: 1812845685
+        Data2: 1164657271
+        Data3: 609644955
+        Data4: -236030469
+      Path: event:/Rewards/Reward_1
+    gain: 0.63
+    basePitch: 1
+    pitchVariation: 0
+    minimumInterval: 0.45
+    priority: 8
+    maxSimultaneous: 1
+    reduceDuringOrder: 0
+    skipDuringOrder: 0
+    suppressClick: 1
+    duckMusic: 1
+  - id: 16
+    bus: 1
+    exclusiveFamily: 1
+    enabled: 1
+    variants:
+    - {fileID: 8300000, guid: a1f82736aa531ff45b86929f4d6d2fc0, type: 3}
+    fmodVariants:
+    - Guid:
+        Data1: 1958222359
+        Data2: 1230559576
+        Data3: 860409785
+        Data4: -778507586
+      Path: event:/Gameplay/Undo_1
+    gain: 0.51
+    basePitch: 1
+    pitchVariation: 0.015
+    minimumInterval: 0.35
+    priority: 7
+    maxSimultaneous: 1
+    reduceDuringOrder: 0
+    skipDuringOrder: 0
+    suppressClick: 1
+    duckMusic: 0
+  - id: 17
+    bus: 1
+    exclusiveFamily: 1
+    enabled: 1
+    variants:
+    - {fileID: 8300000, guid: b555e71a3c256c145b26af253b6e3dfe, type: 3}
+    fmodVariants:
+    - Guid:
+        Data1: -486428891
+        Data2: 1128422291
+        Data3: 850109058
+        Data4: 2114425716
+      Path: event:/Gameplay/ExtraSlot_1
+    gain: 0.5
+    basePitch: 1
+    pitchVariation: 0.015
+    minimumInterval: 0.35
+    priority: 7
+    maxSimultaneous: 1
+    reduceDuringOrder: 0
+    skipDuringOrder: 0
+    suppressClick: 1
+    duckMusic: 0
+  - id: 18
+    bus: 1
+    exclusiveFamily: 2
+    enabled: 1
+    variants:
+    - {fileID: 8300000, guid: f725f0b62c79d2143982a22108a87686, type: 3}
+    fmodVariants:
+    - Guid:
+        Data1: 624026619
+        Data2: 1090842745
+        Data3: 2072498594
+        Data4: -790976240
+      Path: event:/Gameplay/StorageWarning_1
+    gain: 0.32
+    basePitch: 0.9
+    pitchVariation: 0.01
+    minimumInterval: 0.65
+    priority: 5
+    maxSimultaneous: 1
+    reduceDuringOrder: 0
+    skipDuringOrder: 0
+    suppressClick: 0
+    duckMusic: 0
+  - id: 19
+    bus: 2
+    exclusiveFamily: 0
+    enabled: 0
+    variants:
+    - {fileID: 8300000, guid: c098d6870e03528468986ae5677825ea, type: 3}
+    - {fileID: 8300000, guid: 370f40b854b2eee4ea7da2de3c8c3b1e, type: 3}
+    fmodVariants:
+    - Guid:
+        Data1: 1362239829
+        Data2: 1156683216
+        Data3: -1104902484
+        Data4: -432720559
+      Path: event:/Rewards/FailChestLand_1
+    - Guid:
+        Data1: 1671326699
+        Data2: 1143122921
+        Data3: -678273381
+        Data4: -1966929149
+      Path: event:/Rewards/FailChestLand_2
+    gain: 0.38
+    basePitch: 0.8
+    pitchVariation: 0.05
+    minimumInterval: 0.08
+    priority: 3
+    maxSimultaneous: 1
+    reduceDuringOrder: 0
+    skipDuringOrder: 0
+    suppressClick: 0
+    duckMusic: 0
+  - id: 20
+    bus: 2
+    exclusiveFamily: 0
+    enabled: 0
+    variants:
+    - {fileID: 8300000, guid: f725f0b62c79d2143982a22108a87686, type: 3}
+    fmodVariants:
+    - Guid:
+        Data1: -1509026255
+        Data2: 1151627382
+        Data3: -1982316136
+        Data4: -1415667592
+      Path: event:/Rewards/FailHeartBreak_1
+    gain: 0.35
+    basePitch: 0.8
+    pitchVariation: 0.035
+    minimumInterval: 0.15
+    priority: 3
+    maxSimultaneous: 1
+    reduceDuringOrder: 0
+    skipDuringOrder: 0
+    suppressClick: 0
+    duckMusic: 0
+  - id: 21
+    bus: 2
+    exclusiveFamily: 5
+    enabled: 0
+    variants:
+    - {fileID: 8300000, guid: ed058cbbf440a2d42a05af924907318d, type: 3}
+    fmodVariants:
+    - Guid:
+        Data1: 1905057065
+        Data2: 1290820641
+        Data3: -2043399773
+        Data4: 176689943
+      Path: event:/Rewards/ReelStop_1
+    gain: 0.49
+    basePitch: 1
+    pitchVariation: 0
+    minimumInterval: 0.13
+    priority: 7
+    maxSimultaneous: 1
+    reduceDuringOrder: 0
+    skipDuringOrder: 0
+    suppressClick: 0
+    duckMusic: 0
+  - id: 22
+    bus: 1
+    exclusiveFamily: 1
+    enabled: 1
+    variants:
+    - {fileID: 8300000, guid: f725f0b62c79d2143982a22108a87686, type: 3}
+    fmodVariants:
+    - Guid:
+        Data1: -388073365
+        Data2: 1205601409
+        Data3: -839169373
+        Data4: 377121659
+      Path: event:/Gameplay/BoosterUnavailable_1
+    gain: 0.46
+    basePitch: 1
+    pitchVariation: 0.035
+    minimumInterval: 0.15
+    priority: 3
+    maxSimultaneous: 1
+    reduceDuringOrder: 0
+    skipDuringOrder: 0
+    suppressClick: 1
+    duckMusic: 0
+  - id: 23
+    bus: 0
+    exclusiveFamily: 4
+    enabled: 1
+    variants:
+    - {fileID: 8300000, guid: a874b0861abed45469347c7f90da0d1e, type: 3}
+    fmodVariants:
+    - Guid:
+        Data1: 1806492241
+        Data2: 1103930625
+        Data3: 1309311160
+        Data4: -2068977044
+      Path: event:/UI/SettingsToggle_1
+    gain: 0.36
+    basePitch: 1
+    pitchVariation: 0.035
+    minimumInterval: 0.12
+    priority: 1
+    maxSimultaneous: 1
+    reduceDuringOrder: 0
+    skipDuringOrder: 0
+    suppressClick: 0
+    duckMusic: 0
+  - id: 24
+    bus: 1
+    exclusiveFamily: 3
+    enabled: 1
+    variants:
+    - {fileID: 8300000, guid: b3895995782e73944bd256565b959c2f, type: 3}
+    fmodVariants:
+    - Guid:
+        Data1: 493152966
+        Data2: 1118408656
+        Data3: -1247329642
+        Data4: 1847845534
+      Path: event:/Gameplay/Slide_1
+    gain: 0.31
+    basePitch: 1
+    pitchVariation: 0.045
+    minimumInterval: 0.13
+    priority: 2
+    maxSimultaneous: 1
+    reduceDuringOrder: 1
+    skipDuringOrder: 0
+    suppressClick: 0
+    duckMusic: 0
+  - id: 25
+    bus: 2
+    exclusiveFamily: 0
+    enabled: 1
+    variants:
+    - {fileID: 8300000, guid: d890e203059b2a0418ed6052c2cdfdc0, type: 3}
+    fmodVariants:
+    - Guid:
+        Data1: 384580046
+        Data2: 1203135616
+        Data3: -1427262055
+        Data4: 1616557144
+      Path: event:/Rewards/VictoryFirework_1
+    gain: 0.68
+    basePitch: 1
+    pitchVariation: 0
+    minimumInterval: 0.08
+    priority: 9
+    maxSimultaneous: 3
+    reduceDuringOrder: 0
+    skipDuringOrder: 0
+    suppressClick: 1
+    duckMusic: 0

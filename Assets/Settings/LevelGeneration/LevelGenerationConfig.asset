@@ -1,0 +1,279 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c064fdea37c3ec64899d18a03887d983, type: 3}
+  m_Name: LevelGenerationConfig
+  m_EditorClassIdentifier: 
+  modelVersion: V1.0
+  generatorVersion: 1.0.0
+  baseSeed: 20261201
+  maxAttempts: 200
+  solverStateBudget: 100000
+  solverTimeBudgetMs: 2000
+  retryStateBudget: 500000
+  retryTimeBudgetMs: 10000
+  difficultyTolerance: 5
+  maxRows: 4
+  maxColumns: 3
+  maxActiveCells: 12
+  lanesPerCell: 3
+  maxActiveLayerCapacity: 36
+  maxDepth: 3
+  maxItemTypes: 4
+  baseStorageCapacity: 6
+  weightMoves: 0.25
+  weightStaging: 0.15
+  weightReveal: 0.15
+  weightStorage: 0.25
+  weightVariety: 0.1
+  weightTime: 0.1
+  moveScale: 60
+  promotionScale: 18
+  typeScale: 3
+  readingSeconds: 8
+  secondsPerMove: 2
+  secondsPerReveal: 1
+  timeLow: 0.35
+  timeSpan: 0.55
+  curveBase: 8
+  curveRise: 62
+  curveExponent: 0.8
+  peakBonus: 8
+  recoveryPenalty: 5
+  curveHorizon: 49
+  minTimerSeconds: 30
+  maxTimerSeconds: 300
+  profiles:
+  - levelNumber: 2
+    levelName: Temporary storage
+    stage: 1
+    targetDifficulty: 1
+    targetScore: 10.755718
+    purpose: Introduce wrong-order cargo, one safe Storage slot and automatic consume.
+    minRows: 2
+    maxRows: 2
+    minColumns: 3
+    maxColumns: 3
+    minActiveCells: 6
+    maxActiveCells: 6
+    minDepth: 1
+    maxDepth: 1
+    minItemTypes: 2
+    maxItemTypes: 2
+    minTotalItems: 9
+    maxTotalItems: 12
+    minCargoGroups: 3
+    maxCargoGroups: 4
+    minPeakStorage: 1
+    maxPeakStorage: 1
+    requiresStorage: 0
+    requiresReveal: 0
+    requiresStaging: 0
+  - levelNumber: 3
+    levelName: Behind the cargo
+    stage: 1
+    targetDifficulty: 1
+    targetScore: 12.797984
+    purpose: Reveal one deeper layer after the active layer is cleared.
+    minRows: 2
+    maxRows: 2
+    minColumns: 3
+    maxColumns: 3
+    minActiveCells: 6
+    maxActiveCells: 6
+    minDepth: 2
+    maxDepth: 2
+    minItemTypes: 2
+    maxItemTypes: 3
+    minTotalItems: 12
+    maxTotalItems: 18
+    minCargoGroups: 4
+    maxCargoGroups: 6
+    minPeakStorage: 1
+    maxPeakStorage: 2
+    requiresStorage: 0
+    requiresReveal: 1
+    requiresStaging: 0
+  - levelNumber: 4
+    levelName: Plan your moves
+    stage: 2
+    targetDifficulty: 1
+    targetScore: 14.636389
+    purpose: Require a staging move while introducing the Undo milestone.
+    minRows: 2
+    maxRows: 2
+    minColumns: 3
+    maxColumns: 3
+    minActiveCells: 6
+    maxActiveCells: 6
+    minDepth: 2
+    maxDepth: 2
+    minItemTypes: 2
+    maxItemTypes: 3
+    minTotalItems: 15
+    maxTotalItems: 21
+    minCargoGroups: 5
+    maxCargoGroups: 7
+    minPeakStorage: 1
+    maxPeakStorage: 2
+    requiresStorage: 0
+    requiresReveal: 1
+    requiresStaging: 1
+  - levelNumber: 5
+    levelName: First cargo challenge
+    stage: 2
+    targetDifficulty: 2
+    targetScore: 24.353775
+    purpose: Combine match, Storage, reveal and staging without requiring a booster.
+    minRows: 3
+    maxRows: 3
+    minColumns: 3
+    maxColumns: 3
+    minActiveCells: 9
+    maxActiveCells: 9
+    minDepth: 2
+    maxDepth: 2
+    minItemTypes: 3
+    maxItemTypes: 3
+    minTotalItems: 21
+    maxTotalItems: 30
+    minCargoGroups: 7
+    maxCargoGroups: 10
+    minPeakStorage: 2
+    maxPeakStorage: 3
+    requiresStorage: 1
+    requiresReveal: 1
+    requiresStaging: 1
+  - levelNumber: 6
+    levelName: More room to breathe
+    stage: 2
+    targetDifficulty: 1
+    targetScore: 12.986443
+    purpose: Recovery level that consolidates Storage with a lower pressure profile.
+    minRows: 3
+    maxRows: 3
+    minColumns: 3
+    maxColumns: 3
+    minActiveCells: 9
+    maxActiveCells: 9
+    minDepth: 2
+    maxDepth: 2
+    minItemTypes: 3
+    maxItemTypes: 4
+    minTotalItems: 18
+    maxTotalItems: 27
+    minCargoGroups: 6
+    maxCargoGroups: 9
+    minPeakStorage: 1
+    maxPeakStorage: 2
+    requiresStorage: 1
+    requiresReveal: 0
+    requiresStaging: 0
+  - levelNumber: 7
+    levelName: Mixed cargo
+    stage: 2
+    targetDifficulty: 2
+    targetScore: 19.554625
+    purpose: Introduce all four supported product identities with readable dispersion.
+    minRows: 3
+    maxRows: 3
+    minColumns: 3
+    maxColumns: 3
+    minActiveCells: 9
+    maxActiveCells: 9
+    minDepth: 2
+    maxDepth: 2
+    minItemTypes: 4
+    maxItemTypes: 4
+    minTotalItems: 24
+    maxTotalItems: 33
+    minCargoGroups: 8
+    maxCargoGroups: 11
+    minPeakStorage: 2
+    maxPeakStorage: 3
+    requiresStorage: 1
+    requiresReveal: 0
+    requiresStaging: 0
+  - levelNumber: 8
+    levelName: Deep storage
+    stage: 2
+    targetDifficulty: 2
+    targetScore: 21.071135
+    purpose: Use depth three and layer planning; Shuffle remains optional.
+    minRows: 3
+    maxRows: 3
+    minColumns: 3
+    maxColumns: 3
+    minActiveCells: 9
+    maxActiveCells: 9
+    minDepth: 3
+    maxDepth: 3
+    minItemTypes: 4
+    maxItemTypes: 4
+    minTotalItems: 27
+    maxTotalItems: 36
+    minCargoGroups: 9
+    maxCargoGroups: 12
+    minPeakStorage: 2
+    maxPeakStorage: 3
+    requiresStorage: 1
+    requiresReveal: 1
+    requiresStaging: 1
+  - levelNumber: 9
+    levelName: Expanded cargo bay
+    stage: 2
+    targetDifficulty: 2
+    targetScore: 22.54477
+    purpose: Use the full 4x3 standard shelf while preserving readable item scale.
+    minRows: 4
+    maxRows: 4
+    minColumns: 3
+    maxColumns: 3
+    minActiveCells: 12
+    maxActiveCells: 12
+    minDepth: 2
+    maxDepth: 2
+    minItemTypes: 4
+    maxItemTypes: 4
+    minTotalItems: 30
+    maxTotalItems: 42
+    minCargoGroups: 10
+    maxCargoGroups: 14
+    minPeakStorage: 2
+    maxPeakStorage: 3
+    requiresStorage: 1
+    requiresReveal: 0
+    requiresStaging: 0
+  - levelNumber: 10
+    levelName: Cargo commander
+    stage: 3
+    targetDifficulty: 3
+    targetScore: 31.981916
+    purpose: Finish onboarding with four types, depth three, Orders and Storage planning.
+    minRows: 4
+    maxRows: 4
+    minColumns: 3
+    maxColumns: 3
+    minActiveCells: 12
+    maxActiveCells: 12
+    minDepth: 3
+    maxDepth: 3
+    minItemTypes: 4
+    maxItemTypes: 4
+    minTotalItems: 36
+    maxTotalItems: 54
+    minCargoGroups: 12
+    maxCargoGroups: 18
+    minPeakStorage: 3
+    maxPeakStorage: 4
+    requiresStorage: 1
+    requiresReveal: 1
+    requiresStaging: 1

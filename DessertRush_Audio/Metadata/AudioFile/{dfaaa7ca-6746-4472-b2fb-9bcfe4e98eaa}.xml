@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{dfaaa7ca-6746-4472-b2fb-9bcfe4e98eaa}">
+		<property name="assetPath">
+			<value>ExtraSlot.wav</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>32</value>
+		</property>
+		<property name="channelCount">
+			<value>1</value>
+		</property>
+		<property name="length">
+			<value>0.54000000000000004</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{a0195790-e5b9-4b42-91b6-74f4ecb5fc73}</destination>
+		</relationship>
+	</object>
+</objects>

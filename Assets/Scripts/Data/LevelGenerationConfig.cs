@@ -1,0 +1,147 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+/// <summary>
+/// Designer-owned contract for the first-ten level generator. The asset is
+/// data only; generation lives in the Editor assembly and never runs in a
+/// player build.
+/// </summary>
+[CreateAssetMenu(fileName = "LevelGenerationConfig", menuName = "Game/Level Generation Config")]
+public sealed class LevelGenerationConfig : ScriptableObject
+{
+    public string modelVersion = "V1.0";
+    public string generatorVersion = "1.0.0";
+    public int baseSeed = 20261201;
+    public int maxAttempts = 200;
+    public int solverStateBudget = 100000;
+    public int solverTimeBudgetMs = 2000;
+    public int retryStateBudget = 500000;
+    public int retryTimeBudgetMs = 10000;
+    public float difficultyTolerance = 5f;
+
+    [Header("Production envelope")]
+    public int maxRows = ShelfLimits.MaxRows;
+    public int maxColumns = ShelfLimits.MaxColumns;
+    public int maxActiveCells = ShelfLimits.MaxActiveCells;
+    public int lanesPerCell = ShelfLimits.LanesPerCell;
+    public int maxActiveLayerCapacity = ShelfLimits.MaxActiveLayerCapacity;
+    public int maxDepth = ShelfLimits.FirstTenMaxDepth;
+    public int maxItemTypes = 4;
+    public int baseStorageCapacity = ShelfLimits.BaseStorageCapacity;
+
+    [Header("Difficulty model V1.0")]
+    [Range(0, 1)] public float weightMoves = .25f;
+    [Range(0, 1)] public float weightStaging = .15f;
+    [Range(0, 1)] public float weightReveal = .15f;
+    [Range(0, 1)] public float weightStorage = .25f;
+    [Range(0, 1)] public float weightVariety = .10f;
+    [Range(0, 1)] public float weightTime = .10f;
+    public float moveScale = 60f;
+    public float promotionScale = 18f;
+    public float typeScale = 3f;
+    public float readingSeconds = 8f;
+    public float secondsPerMove = 2f;
+    public float secondsPerReveal = 1f;
+    public float timeLow = .35f;
+    public float timeSpan = .55f;
+    public float curveBase = 8f;
+    public float curveRise = 62f;
+    public float curveExponent = .8f;
+    public float peakBonus = 8f;
+    public float recoveryPenalty = 5f;
+    public int curveHorizon = 49;
+    public int minTimerSeconds = 30;
+    public int maxTimerSeconds = 300;
+
+    [Header("Difficulty and candidate profiles")]
+    public List<LevelGenerationProfile> profiles = new List<LevelGenerationProfile>();
+
+    public float WeightSum => weightMoves + weightStaging + weightReveal + weightStorage + weightVariety + weightTime;
+
+    public static LevelGenerationConfig CreateDefaults()
+    {
+        var config = CreateInstance<LevelGenerationConfig>();
+        config.profiles = CreateDefaultProfiles();
+        return config;
+    }
+
+    public void EnsureDefaults()
+    {
+        if (profiles == null) profiles = new List<LevelGenerationProfile>();
+        if (profiles.Count == 0) profiles = CreateDefaultProfiles();
+    }
+
+    public LevelGenerationProfile ProfileFor(int levelNumber)
+    {
+        EnsureDefaults();
+        return profiles.Find(p => p != null && p.levelNumber == levelNumber);
+    }
+
+    public static List<LevelGenerationProfile> CreateDefaultProfiles()
+    {
+        // Target scores are copied from the approved workbook curve for L2-L10.
+        // L1 is intentionally absent: the released Level_001 is never overwritten.
+        return new List<LevelGenerationProfile>
+        {
+            Profile(2, "Temporary storage", LevelStage.Introduction, LevelDifficulty.Guided, 10.7557183f,
+                "Introduce wrong-order cargo, one safe Storage slot and automatic consume.", 2, 2, 3, 3, 9, 12, 1, 1, 2, 2, 1, 1, false, false, false),
+            Profile(3, "Behind the cargo", LevelStage.Introduction, LevelDifficulty.Guided, 12.7979843f,
+                "Reveal one deeper layer after the active layer is cleared.", 2, 2, 3, 3, 12, 18, 2, 2, 2, 3, 1, 2, false, true, false),
+            Profile(4, "Plan your moves", LevelStage.Expansion, LevelDifficulty.Guided, 14.6363889f,
+                "Require a staging move while introducing the Undo milestone.", 2, 2, 3, 3, 15, 21, 2, 2, 2, 3, 1, 2, false, true, true),
+            Profile(5, "First cargo challenge", LevelStage.Expansion, LevelDifficulty.Easy, 24.3537759f,
+                "Combine match, Storage, reveal and staging without requiring a booster.", 3, 3, 3, 3, 21, 30, 2, 2, 3, 3, 2, 3, true, true, true),
+            Profile(6, "More room to breathe", LevelStage.Expansion, LevelDifficulty.Guided, 12.9864430f,
+                "Recovery level that consolidates Storage with a lower pressure profile.", 3, 3, 3, 3, 18, 27, 2, 2, 3, 4, 1, 2, true, false, false),
+            Profile(7, "Mixed cargo", LevelStage.Expansion, LevelDifficulty.Easy, 19.5546242f,
+                "Introduce all four supported product identities with readable dispersion.", 3, 3, 3, 3, 24, 33, 2, 2, 4, 4, 2, 3, true, false, false),
+            Profile(8, "Deep storage", LevelStage.Expansion, LevelDifficulty.Easy, 21.0711337f,
+                "Use depth three and layer planning; Shuffle remains optional.", 3, 3, 3, 3, 27, 36, 3, 3, 4, 4, 2, 3, true, true, true),
+            Profile(9, "Expanded cargo bay", LevelStage.Expansion, LevelDifficulty.Easy, 22.5447686f,
+                "Use the full 4x3 standard shelf while preserving readable item scale.", 4, 4, 3, 3, 30, 42, 2, 2, 4, 4, 2, 3, true, false, false),
+            Profile(10, "Cargo commander", LevelStage.Pressure, LevelDifficulty.Standard, 31.9819156f,
+                "Finish onboarding with four types, depth three, Orders and Storage planning.", 4, 4, 3, 3, 36, 54, 3, 3, 4, 4, 3, 4, true, true, true)
+        };
+    }
+
+    private static LevelGenerationProfile Profile(int level, string name, LevelStage stage, LevelDifficulty tier,
+        float target, string purpose, int minRows, int maxRows, int minCols, int maxCols,
+        int minItems, int maxItems, int minDepth, int maxDepth, int minTypes, int maxTypes,
+        int minPeakStorage, int maxPeakStorage, bool storage, bool reveal, bool staging)
+    {
+        return new LevelGenerationProfile
+        {
+            levelNumber = level, levelName = name, stage = stage, targetDifficulty = tier,
+            targetScore = target, purpose = purpose, minRows = minRows, maxRows = maxRows,
+            minColumns = minCols, maxColumns = maxCols, minTotalItems = minItems,
+            maxTotalItems = maxItems, minDepth = minDepth, maxDepth = maxDepth,
+            minItemTypes = minTypes, maxItemTypes = maxTypes,
+            minPeakStorage = minPeakStorage,
+            maxPeakStorage = Math.Min(ShelfLimits.BaseStorageCapacity, maxPeakStorage),
+            requiresStorage = storage, requiresReveal = reveal, requiresStaging = staging,
+            minActiveCells = minRows * minCols, maxActiveCells = maxRows * maxCols,
+            minCargoGroups = Math.Max(2, minItems / 3), maxCargoGroups = Math.Max(2, maxItems / 3)
+        };
+    }
+}
+
+[Serializable]
+public sealed class LevelGenerationProfile
+{
+    public int levelNumber;
+    public string levelName;
+    public LevelStage stage;
+    public LevelDifficulty targetDifficulty;
+    [Range(0, 100)] public float targetScore;
+    [TextArea] public string purpose;
+    public int minRows = 1, maxRows = ShelfLimits.MaxRows;
+    public int minColumns = 1, maxColumns = ShelfLimits.MaxColumns;
+    public int minActiveCells = 1, maxActiveCells = ShelfLimits.MaxActiveCells;
+    public int minDepth = 1, maxDepth = ShelfLimits.FirstTenMaxDepth;
+    public int minItemTypes = 1, maxItemTypes = 4;
+    public int minTotalItems = 3, maxTotalItems = ShelfLimits.MaxActiveLayerCapacity;
+    public int minCargoGroups = 1, maxCargoGroups = 12;
+    public int minPeakStorage, maxPeakStorage = ShelfLimits.BaseStorageCapacity;
+    public bool requiresStorage, requiresReveal, requiresStaging;
+}

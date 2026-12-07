@@ -1,0 +1,1092 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-8647591622339084647
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Music.bank
+  m_EditorClassIdentifier: 
+  Path: DessertRush_Audio/Build/Mobile/Music.bank
+  Name: Music
+  StudioPath: bank:/Music
+  lastModified: 639319185391947382
+  FileSizes:
+  - Name: Desktop
+    Value: 2418528
+  - Name: Mobile
+    Value: 2418528
+  Exists: 1
+--- !u!114 &-8551223408621103953
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Rewards/FailChestLand_2
+  m_EditorClassIdentifier: 
+  Path: event:/Rewards/FailChestLand_2
+  Guid:
+    Data1: 1671326699
+    Data2: 1143122921
+    Data3: -678273381
+    Data4: -1966929149
+  Banks:
+  - {fileID: 8428720285035278314}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &-8446784198937659823
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Gameplay/Undo_1
+  m_EditorClassIdentifier: 
+  Path: event:/Gameplay/Undo_1
+  Guid:
+    Data1: 1958222359
+    Data2: 1230559576
+    Data3: 860409785
+    Data4: -778507586
+  Banks:
+  - {fileID: 414397217938580063}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &-7311918169006920971
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Rewards/Fail_1
+  m_EditorClassIdentifier: 
+  Path: event:/Rewards/Fail_1
+  Guid:
+    Data1: -1720758427
+    Data2: 1077893326
+    Data3: -934018658
+    Data4: -968940859
+  Banks:
+  - {fileID: 8428720285035278314}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &-6885109610051151408
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Gameplay/Alert_1
+  m_EditorClassIdentifier: 
+  Path: event:/Gameplay/Alert_1
+  Guid:
+    Data1: 1308087012
+    Data2: 1249298198
+    Data3: -986391627
+    Data4: 28272753
+  Banks:
+  - {fileID: 414397217938580063}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &-5891020200501345765
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Rewards/Reward_1
+  m_EditorClassIdentifier: 
+  Path: event:/Rewards/Reward_1
+  Guid:
+    Data1: 1812845685
+    Data2: 1164657271
+    Data3: 609644955
+    Data4: -236030469
+  Banks:
+  - {fileID: 8428720285035278314}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &-5749267375029764839
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/BGM-Gameplay
+  m_EditorClassIdentifier: 
+  Path: event:/BGM-Gameplay
+  Guid:
+    Data1: -846694492
+    Data2: 1326973300
+    Data3: -567032697
+    Data4: -220253191
+  Banks:
+  - {fileID: -8647591622339084647}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 74960
+--- !u!114 &-5408090826599340644
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/UI/Popup_1
+  m_EditorClassIdentifier: 
+  Path: event:/UI/Popup_1
+  Guid:
+    Data1: 147062266
+    Data2: 1155401536
+    Data3: -364118143
+    Data4: 403981968
+  Banks:
+  - {fileID: 6978959984322732384}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &-5180602446676192247
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Rewards/Win_1
+  m_EditorClassIdentifier: 
+  Path: event:/Rewards/Win_1
+  Guid:
+    Data1: -400840029
+    Data2: 1107723466
+    Data3: -1335086402
+    Data4: 737466181
+  Banks:
+  - {fileID: 8428720285035278314}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &-2813143695073341587
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Gameplay/Match_1
+  m_EditorClassIdentifier: 
+  Path: event:/Gameplay/Match_1
+  Guid:
+    Data1: -1230037509
+    Data2: 1185540943
+    Data3: 993586585
+    Data4: -1397395192
+  Banks:
+  - {fileID: 414397217938580063}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &-2533136495601283446
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Gameplay/ExtraSlot_1
+  m_EditorClassIdentifier: 
+  Path: event:/Gameplay/ExtraSlot_1
+  Guid:
+    Data1: -486428891
+    Data2: 1128422291
+    Data3: 850109058
+    Data4: 2114425716
+  Banks:
+  - {fileID: 414397217938580063}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &-845844021864608728
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Rewards/Star_1
+  m_EditorClassIdentifier: 
+  Path: event:/Rewards/Star_1
+  Guid:
+    Data1: -1163661687
+    Data2: 1243426068
+    Data3: 431821702
+    Data4: 657406607
+  Banks:
+  - {fileID: 8428720285035278314}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &-470262654577604394
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/BGM-Home
+  m_EditorClassIdentifier: 
+  Path: event:/BGM-Home
+  Guid:
+    Data1: 1507659216
+    Data2: 1245310635
+    Data3: 1694020515
+    Data4: 635677068
+  Banks:
+  - {fileID: -8647591622339084647}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 113528
+--- !u!114 &-380751273354815332
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Rewards/FailHeartBreak_1
+  m_EditorClassIdentifier: 
+  Path: event:/Rewards/FailHeartBreak_1
+  Guid:
+    Data1: -1509026255
+    Data2: 1151627382
+    Data3: -1982316136
+    Data4: -1415667592
+  Banks:
+  - {fileID: 8428720285035278314}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d32cf7c32a3ed8347bac48ef5ed56d82, type: 3}
+  m_Name: FMODStudioCache
+  m_EditorClassIdentifier: 
+  EditorBanks:
+  - {fileID: 319210234161728248}
+  - {fileID: 414397217938580063}
+  - {fileID: 3291528107975957863}
+  - {fileID: -8647591622339084647}
+  - {fileID: 8428720285035278314}
+  - {fileID: 6978959984322732384}
+  EditorEvents:
+  - {fileID: -470262654577604394}
+  - {fileID: -8446784198937659823}
+  - {fileID: -2533136495601283446}
+  - {fileID: 6841676647686473182}
+  - {fileID: 4087354937249374216}
+  - {fileID: 3401565292261102805}
+  - {fileID: 6848824470848443101}
+  - {fileID: 2951082614863529536}
+  - {fileID: 1592767370580202746}
+  - {fileID: 8927322120096719627}
+  - {fileID: 5879800959032964952}
+  - {fileID: -6885109610051151408}
+  - {fileID: 5910745238974467711}
+  - {fileID: 428533452053649097}
+  - {fileID: -2813143695073341587}
+  - {fileID: 2336879767454486433}
+  - {fileID: 5989693109963261297}
+  - {fileID: -380751273354815332}
+  - {fileID: 1810580746981727336}
+  - {fileID: 8737259543864632760}
+  - {fileID: 6947603763676496247}
+  - {fileID: -7311918169006920971}
+  - {fileID: -5891020200501345765}
+  - {fileID: -845844021864608728}
+  - {fileID: -5180602446676192247}
+  - {fileID: -8551223408621103953}
+  - {fileID: 8498678901193253958}
+  - {fileID: 3938453898137945924}
+  - {fileID: -5408090826599340644}
+  - {fileID: 8378367767427291714}
+  - {fileID: -5749267375029764839}
+  EditorParameters: []
+  MasterBanks:
+  - {fileID: 3291528107975957863}
+  StringsBanks:
+  - {fileID: 319210234161728248}
+  cacheVersion: 131861
+  cacheTime: 639319185391947382
+  SerializableEventsDict:
+  - key: event:/BGM-Home
+    index: 0
+  - key: event:/Gameplay/Undo_1
+    index: 1
+  - key: event:/Gameplay/ExtraSlot_1
+    index: 2
+  - key: event:/Gameplay/Delivery_1
+    index: 3
+  - key: event:/Gameplay/Booster_1
+    index: 4
+  - key: event:/Gameplay/Place_2
+    index: 5
+  - key: event:/Gameplay/Match_2
+    index: 6
+  - key: event:/Gameplay/BoosterUnavailable_1
+    index: 7
+  - key: event:/Gameplay/OrderComplete_1
+    index: 8
+  - key: event:/Gameplay/Slide_1
+    index: 9
+  - key: event:/Gameplay/Reject_1
+    index: 10
+  - key: event:/Gameplay/Alert_1
+    index: 11
+  - key: event:/Gameplay/Place_1
+    index: 12
+  - key: event:/Gameplay/Pickup_1
+    index: 13
+  - key: event:/Gameplay/Match_1
+    index: 14
+  - key: event:/Gameplay/StorageWarning_1
+    index: 15
+  - key: event:/Rewards/ReelStop_1
+    index: 16
+  - key: event:/Rewards/FailHeartBreak_1
+    index: 17
+  - key: event:/Rewards/ReelTick_1
+    index: 18
+  - key: event:/Rewards/Crack_1
+    index: 19
+  - key: event:/Rewards/FailChestLand_1
+    index: 20
+  - key: event:/Rewards/Fail_1
+    index: 21
+  - key: event:/Rewards/Reward_1
+    index: 22
+  - key: event:/Rewards/Star_1
+    index: 23
+  - key: event:/Rewards/Win_1
+    index: 24
+  - key: event:/Rewards/FailChestLand_2
+    index: 25
+  - key: event:/UI/SettingsToggle_1
+    index: 26
+  - key: event:/UI/Click_1
+    index: 27
+  - key: event:/UI/Popup_1
+    index: 28
+  - key: event:/Rewards/VictoryFirework_1
+    index: 29
+  - key: event:/BGM-Gameplay
+    index: 30
+--- !u!114 &319210234161728248
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Master.strings.bank
+  m_EditorClassIdentifier: 
+  Path: DessertRush_Audio/Build/Mobile/Master.strings.bank
+  Name: Master.strings
+  StudioPath: bank:/Master.strings
+  lastModified: 639319185378867757
+  FileSizes:
+  - Name: Desktop
+    Value: 2596
+  - Name: Mobile
+    Value: 2596
+  Exists: 1
+--- !u!114 &414397217938580063
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Gameplay.bank
+  m_EditorClassIdentifier: 
+  Path: DessertRush_Audio/Build/Mobile/Gameplay.bank
+  Name: Gameplay
+  StudioPath: bank:/Gameplay
+  lastModified: 639314563731848104
+  FileSizes:
+  - Name: Desktop
+    Value: 40224
+  - Name: Mobile
+    Value: 40224
+  Exists: 1
+--- !u!114 &428533452053649097
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Gameplay/Pickup_1
+  m_EditorClassIdentifier: 
+  Path: event:/Gameplay/Pickup_1
+  Guid:
+    Data1: 1698829044
+    Data2: 1177044720
+    Data3: -1991371891
+    Data4: -1751321286
+  Banks:
+  - {fileID: 414397217938580063}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &1592767370580202746
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Gameplay/OrderComplete_1
+  m_EditorClassIdentifier: 
+  Path: event:/Gameplay/OrderComplete_1
+  Guid:
+    Data1: -1519550314
+    Data2: 1263193553
+    Data3: -400828516
+    Data4: -270530300
+  Banks:
+  - {fileID: 414397217938580063}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &1810580746981727336
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Rewards/ReelTick_1
+  m_EditorClassIdentifier: 
+  Path: event:/Rewards/ReelTick_1
+  Guid:
+    Data1: -1088116677
+    Data2: 1177969132
+    Data3: -1029928565
+    Data4: 1267591092
+  Banks:
+  - {fileID: 8428720285035278314}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &2336879767454486433
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Gameplay/StorageWarning_1
+  m_EditorClassIdentifier: 
+  Path: event:/Gameplay/StorageWarning_1
+  Guid:
+    Data1: 624026619
+    Data2: 1090842745
+    Data3: 2072498594
+    Data4: -790976240
+  Banks:
+  - {fileID: 414397217938580063}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &2951082614863529536
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Gameplay/BoosterUnavailable_1
+  m_EditorClassIdentifier: 
+  Path: event:/Gameplay/BoosterUnavailable_1
+  Guid:
+    Data1: -388073365
+    Data2: 1205601409
+    Data3: -839169373
+    Data4: 377121659
+  Banks:
+  - {fileID: 414397217938580063}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &3291528107975957863
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Master.bank
+  m_EditorClassIdentifier: 
+  Path: DessertRush_Audio/Build/Mobile/Master.bank
+  Name: Master
+  StudioPath: bank:/Master
+  lastModified: 639319185378857735
+  FileSizes:
+  - Name: Desktop
+    Value: 2064
+  - Name: Mobile
+    Value: 2064
+  Exists: 1
+--- !u!114 &3401565292261102805
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Gameplay/Place_2
+  m_EditorClassIdentifier: 
+  Path: event:/Gameplay/Place_2
+  Guid:
+    Data1: -323748770
+    Data2: 1234823753
+    Data3: 1998268325
+    Data4: -134242468
+  Banks:
+  - {fileID: 414397217938580063}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &3938453898137945924
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/UI/Click_1
+  m_EditorClassIdentifier: 
+  Path: event:/UI/Click_1
+  Guid:
+    Data1: -1413063063
+    Data2: 1113693646
+    Data3: 1761104010
+    Data4: 1830216847
+  Banks:
+  - {fileID: 6978959984322732384}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &4087354937249374216
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Gameplay/Booster_1
+  m_EditorClassIdentifier: 
+  Path: event:/Gameplay/Booster_1
+  Guid:
+    Data1: -1501101012
+    Data2: 1268925289
+    Data3: 1092179330
+    Data4: 917235341
+  Banks:
+  - {fileID: 414397217938580063}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &5879800959032964952
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Gameplay/Reject_1
+  m_EditorClassIdentifier: 
+  Path: event:/Gameplay/Reject_1
+  Guid:
+    Data1: -1430560817
+    Data2: 1266031416
+    Data3: 1222720697
+    Data4: 497514656
+  Banks:
+  - {fileID: 414397217938580063}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &5910745238974467711
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Gameplay/Place_1
+  m_EditorClassIdentifier: 
+  Path: event:/Gameplay/Place_1
+  Guid:
+    Data1: -1085154586
+    Data2: 1299700538
+    Data3: -207605316
+    Data4: -572203486
+  Banks:
+  - {fileID: 414397217938580063}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &5989693109963261297
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Rewards/ReelStop_1
+  m_EditorClassIdentifier: 
+  Path: event:/Rewards/ReelStop_1
+  Guid:
+    Data1: 1905057065
+    Data2: 1290820641
+    Data3: -2043399773
+    Data4: 176689943
+  Banks:
+  - {fileID: 8428720285035278314}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &6841676647686473182
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Gameplay/Delivery_1
+  m_EditorClassIdentifier: 
+  Path: event:/Gameplay/Delivery_1
+  Guid:
+    Data1: 600768806
+    Data2: 1197964503
+    Data3: 693955262
+    Data4: -1722309002
+  Banks:
+  - {fileID: 414397217938580063}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &6848824470848443101
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Gameplay/Match_2
+  m_EditorClassIdentifier: 
+  Path: event:/Gameplay/Match_2
+  Guid:
+    Data1: 279840362
+    Data2: 1265522854
+    Data3: -1386289787
+    Data4: -1389872752
+  Banks:
+  - {fileID: 414397217938580063}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &6947603763676496247
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Rewards/FailChestLand_1
+  m_EditorClassIdentifier: 
+  Path: event:/Rewards/FailChestLand_1
+  Guid:
+    Data1: 1362239829
+    Data2: 1156683216
+    Data3: -1104902484
+    Data4: -432720559
+  Banks:
+  - {fileID: 8428720285035278314}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &6978959984322732384
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/UI.bank
+  m_EditorClassIdentifier: 
+  Path: DessertRush_Audio/Build/Mobile/UI.bank
+  Name: UI
+  StudioPath: bank:/UI
+  lastModified: 639314563755745926
+  FileSizes:
+  - Name: Desktop
+    Value: 6848
+  - Name: Mobile
+    Value: 6848
+  Exists: 1
+--- !u!114 &8378367767427291714
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Rewards/VictoryFirework_1
+  m_EditorClassIdentifier: 
+  Path: event:/Rewards/VictoryFirework_1
+  Guid:
+    Data1: 384580046
+    Data2: 1203135616
+    Data3: -1427262055
+    Data4: 1616557144
+  Banks:
+  - {fileID: 8428720285035278314}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &8428720285035278314
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Rewards.bank
+  m_EditorClassIdentifier: 
+  Path: DessertRush_Audio/Build/Mobile/Rewards.bank
+  Name: Rewards
+  StudioPath: bank:/Rewards
+  lastModified: 639319151355080669
+  FileSizes:
+  - Name: Desktop
+    Value: 48000
+  - Name: Mobile
+    Value: 48000
+  Exists: 1
+--- !u!114 &8498678901193253958
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/UI/SettingsToggle_1
+  m_EditorClassIdentifier: 
+  Path: event:/UI/SettingsToggle_1
+  Guid:
+    Data1: 1806492241
+    Data2: 1103930625
+    Data3: 1309311160
+    Data4: -2068977044
+  Banks:
+  - {fileID: 6978959984322732384}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &8737259543864632760
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Rewards/Crack_1
+  m_EditorClassIdentifier: 
+  Path: event:/Rewards/Crack_1
+  Guid:
+    Data1: -2044207284
+    Data2: 1095936670
+    Data3: 582670239
+    Data4: -267126489
+  Banks:
+  - {fileID: 8428720285035278314}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &8927322120096719627
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Gameplay/Slide_1
+  m_EditorClassIdentifier: 
+  Path: event:/Gameplay/Slide_1
+  Guid:
+    Data1: 493152966
+    Data2: 1118408656
+    Data3: -1247329642
+    Data4: 1847845534
+  Banks:
+  - {fileID: 414397217938580063}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
