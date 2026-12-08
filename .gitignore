@@ -22,7 +22,7 @@
 *.pidb
 *.booproj
 *.svd
-/.claude/settings.local.json
+
 
 # OS
 .DS_Store
@@ -43,10 +43,6 @@ sysinfo.txt
 # Rider
 *.sln.iml
 
-# Local tooling and FMOD working data
-.mcp.json
-.claude/
-graphify-out/
 _to_delete/
 DessertRush_Audio/.cache/
 DessertRush_Audio/.user/
