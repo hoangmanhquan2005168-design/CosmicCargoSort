@@ -379,8 +379,14 @@ namespace CosmicCargo.Motion
         {
             var panel = target;
             target = null;
+            // Enable Win first: its OnEnable/BeginResult is the boundary at
+            // which both the victory fireworks and BGM are stopped.
+            if (panel)
+            {
+                panel.SetActive(true);
+                GameAudio.BeginResult();
+            }
             Stop();
-            if (panel) panel.SetActive(true);
         }
 
         private void Stop()

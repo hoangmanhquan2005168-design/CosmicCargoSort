@@ -34,6 +34,7 @@ namespace CosmicCargo.Audio
         private bool soundEnabled, musicEnabled, suspended;
         private bool pendingMusicSelection;
         private bool resultHandled;
+        private bool victoryPresentationActive;
 
         private sealed class Voice
         {
@@ -110,8 +111,13 @@ namespace CosmicCargo.Audio
 
         public static void BeginVictoryFireworks()
         {
-            BeginResult();
             if (!Ensure()) return;
+            // Victory presentation keeps the current BGM alive.  Enter Result
+            // context only so the firework cue is allowed; the actual music
+            // stop happens when the Win panel is enabled and BeginResult runs.
+            instance.context = AudioContext.Result;
+            instance.victoryPresentationActive = true;
+            instance.timerMix = 0;
             StopVictoryFireworks();
             instance.victoryFireworksEnabled = true;
             instance.nextVictoryFireworkAt = Time.unscaledTime;
@@ -151,6 +157,7 @@ namespace CosmicCargo.Audio
         {
             if (!Application.isPlaying || !Ensure() || instance.resultHandled) return;
             instance.resultHandled = true;
+            instance.victoryPresentationActive = false;
             instance.context = AudioContext.Result;
             instance.StopVoices(false);
             instance.timerMix = 0;
@@ -234,6 +241,7 @@ namespace CosmicCargo.Audio
             timerMix = 0;
             suppressClickUntil = 0;
             resultHandled = false;
+            victoryPresentationActive = false;
         }
 
         private void ActiveSceneChanged(Scene before, Scene after) => SelectMusic(after);
@@ -262,7 +270,7 @@ namespace CosmicCargo.Audio
         {
             if (backend == null || music == null) return;
             bool shouldPlay = musicEnabled && musicLocation != MusicLocation.None &&
-                !(IsGameplayMusic && context == AudioContext.Result);
+                (!(IsGameplayMusic && context == AudioContext.Result) || victoryPresentationActive);
             if (!shouldPlay || playingMusicLocation != musicLocation)
             {
                 music.Stop();

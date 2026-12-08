@@ -9583,7 +9583,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -60}
+  m_AnchoredPosition: {x: 0.000030517578, y: -60}
   m_SizeDelta: {x: 440, y: 120}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!114 &572877246
@@ -10894,7 +10894,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 861.90015, y: -60}
+  m_AnchoredPosition: {x: 760.76654, y: -60}
   m_SizeDelta: {x: 112, y: 112}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!114 &625964692
@@ -20397,8 +20397,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 18.00003, y: 0}
-  m_SizeDelta: {x: 973.9001, y: 120}
+  m_AnchoredPosition: {x: 17.999924, y: 0}
+  m_SizeDelta: {x: 872.76654, y: 120}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1167745797
 MonoBehaviour:
@@ -32347,8 +32347,8 @@ RectTransform:
   - {fileID: 2117982037}
   m_Father: {fileID: 1518679322}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMin: {x: 0, y: 0.04028436}
+  m_AnchorMax: {x: 1, y: 0.9443128}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -34877,7 +34877,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 466, y: -60}
+  m_AnchoredPosition: {x: 465.99997, y: -60}
   m_SizeDelta: {x: 288, y: 120}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!114 &1926949070
@@ -35185,7 +35185,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4411050655887543938, guid: cbd3883ff86569a4bbb7a1c385e7ded2, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -18.733288
+      value: -66.57515
       objectReference: {fileID: 0}
     - target: {fileID: 4775261968626595943, guid: cbd3883ff86569a4bbb7a1c385e7ded2, type: 3}
       propertyPath: m_Color.a
