@@ -7,7 +7,6 @@ namespace CosmicCargo.Layout
     /// Căn HUD tài nguyên Home theo cùng mép phải với cột shortcut sự kiện.
     /// Chỉ điều khiển hình học trình bày; không thay đổi Button, dữ liệu hay navigation.
     /// </summary>
-    [ExecuteAlways]
     [DisallowMultipleComponent]
     public sealed class HomeResourceHeaderLayout : MonoBehaviour
     {
@@ -23,6 +22,7 @@ namespace CosmicCargo.Layout
 
         [Header("Khoảng cách responsive")]
         [SerializeField, Min(0f)] private float coinHeartGap = 26f;
+        [SerializeField, Min(0f)] private float minimumCoinHeartGap = 14f;
         [SerializeField, Min(0f)] private float minimumEdgeGap = 18f;
 
         private HorizontalLayoutGroup parentLayout;
@@ -71,6 +71,10 @@ namespace CosmicCargo.Layout
 
             Canvas.ForceUpdateCanvases();
 
+            // Always measure from the authored size. The final scale is applied below,
+            // so a narrow phone cannot make the header grow again on every LateUpdate.
+            content.localScale = Vector3.one;
+
             // TopResourceBar previously used two nested HorizontalLayoutGroups to center a
             // fixed preferred width. Disable only those presentation layout drivers so this
             // controller can keep the existing child widths and move their anchors responsively.
@@ -88,19 +92,30 @@ namespace CosmicCargo.Layout
             float targetCoinLeft = rootRect.xMin + edgeGap;
             float targetSettingsRight = eventBounds.xMax;
 
-            // Preserve the authored artwork inset inside each group. This aligns the visible
-            // coin/settings art, not the transparent RectTransform padding.
-            float coinInset = coinBounds.xMin - coinGroupBounds.xMin;
-            float settingsInset = settingsBounds.xMax - settingsGroupBounds.xMax;
-            float coinLeft = targetCoinLeft - coinInset;
-            float settingsRight = targetSettingsRight - settingsInset;
-
             float coinWidth = coinGroup.rect.width;
             float heartWidth = heartGroup.rect.width;
             float settingsWidth = settingsButton.rect.width;
-            float heartLeft = coinLeft + coinWidth + coinHeartGap;
-            float contentLeft = Mathf.Min(coinLeft, heartLeft, settingsRight - settingsWidth);
-            float contentRight = Mathf.Max(coinLeft + coinWidth, heartLeft + heartWidth, settingsRight);
+            float availableWidth = Mathf.Max(1f, targetSettingsRight - targetCoinLeft);
+            float nativeWidth = coinWidth + heartWidth + settingsWidth + coinHeartGap;
+            float gap = coinHeartGap;
+            if (nativeWidth > availableWidth)
+            {
+                gap = Mathf.Clamp(availableWidth - coinWidth - heartWidth - settingsWidth,
+                    minimumCoinHeartGap, coinHeartGap);
+            }
+            nativeWidth = coinWidth + heartWidth + settingsWidth + gap;
+            float fit = Mathf.Min(1f, availableWidth / Mathf.Max(1f, nativeWidth));
+
+            // Preserve the authored artwork inset inside each group. This aligns the visible
+            // coin/settings art, not the transparent RectTransform padding.
+            float coinInset = (coinBounds.xMin - coinGroupBounds.xMin) * fit;
+            float settingsInset = (settingsBounds.xMax - settingsGroupBounds.xMax) * fit;
+            float coinLeft = targetCoinLeft - coinInset;
+            float settingsRight = targetSettingsRight - settingsInset;
+
+            float heartLeft = coinLeft + coinWidth * fit + gap * fit;
+            float contentLeft = Mathf.Min(coinLeft, heartLeft, settingsRight - settingsWidth * fit);
+            float contentRight = Mathf.Max(coinLeft + coinWidth * fit, heartLeft + heartWidth * fit, settingsRight);
 
             // Convert the desired HomeUI-space bounds into the content parent space so the
             // same formula works with CanvasScaler and Safe Area scaling.
@@ -110,17 +125,17 @@ namespace CosmicCargo.Layout
             Vector3 rightWorld = homeRoot.TransformPoint(new Vector3(contentRight, 0, 0));
             Vector3 leftLocal = parent.InverseTransformPoint(leftWorld);
             Vector3 rightLocal = parent.InverseTransformPoint(rightWorld);
-            float width = Mathf.Abs(rightLocal.x - leftLocal.x);
             float center = (leftLocal.x + rightLocal.x) * .5f;
 
             content.anchorMin = content.anchorMax = new Vector2(.5f, .5f);
             content.pivot = new Vector2(.5f, .5f);
+            content.localScale = new Vector3(fit, fit, 1f);
             content.anchoredPosition = new Vector2(center, content.anchoredPosition.y);
-            content.sizeDelta = new Vector2(width, content.sizeDelta.y);
+            content.sizeDelta = new Vector2(nativeWidth, content.sizeDelta.y);
 
             SetGroupPosition(coinGroup, coinLeft, homeRoot, content);
             SetGroupPosition(heartGroup, heartLeft, homeRoot, content);
-            SetGroupPosition(settingsButton, settingsRight - settingsWidth, homeRoot, content);
+            SetGroupPosition(settingsButton, settingsRight - settingsWidth * fit, homeRoot, content);
         }
 
         private static void SetGroupPosition(RectTransform group, float left, RectTransform root, RectTransform content)
