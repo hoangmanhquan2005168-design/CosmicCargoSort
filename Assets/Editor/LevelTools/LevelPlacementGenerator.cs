@@ -21,6 +21,8 @@ internal static class LevelPlacementGenerator
     private const int VariantSeedStride = 7919, VariantDrawsPerLayout = 4;
     // Option weights: a buried pair anchors the match in its home Cell, which keeps the plan optimal.
     private const int PairWeight = 6, SingleWeight = 3, EmptyCellWeight = 1, BuriedBonus = 2;
+    // Order in which a match keeps products: fixed to its type, free, fixed to another type (never kept).
+    private const int SameTypeRank = 0, FreeRank = 1, OtherTypeRank = 2;
     // A product whose type is not assigned yet: occupied, never part of a pair or match.
     private const char Unknown = '?';
 
@@ -30,6 +32,10 @@ internal static class LevelPlacementGenerator
         public IReadOnlyList<int> Targets;
         public int Tolerance, Seed;
         public int Attempts = 200, ProofStates = 100000, ProofMilliseconds = 2000;
+        // Optional, per active Cell and slot (layer-major, active-first): true keeps the authored product there.
+        public bool[][] Locked;
+        // Optional: called with the number of layouts found so far.
+        public Action<int> Progress;
     }
 
     internal sealed class Layout
@@ -145,7 +151,11 @@ internal static class LevelPlacementGenerator
                 if (layouts.Count == 0) break;
                 continue;
             }
-            if (signatures.Add(LevelSolver.LayoutSignature(result.Layout.Cells))) layouts.Add(result.Layout);
+            if (signatures.Add(LevelSolver.LayoutSignature(result.Layout.Cells)))
+            {
+                layouts.Add(result.Layout);
+                request.Progress?.Invoke(layouts.Count);
+            }
         }
         request.Seed = baseSeed;
         if (layouts.Count > 0) failure = null;
@@ -200,6 +210,13 @@ internal static class LevelPlacementGenerator
             return $"Need one step target per Order ({audit.Orders.Length}), found {targets?.Count ?? 0}.";
         if (request.Tolerance < 0) return "Step tolerance cannot be negative.";
         if (request.Attempts < 1 || request.ProofStates < 1 || request.ProofMilliseconds < 1) return "Generator budgets must be positive.";
+        if (request.Locked != null)
+        {
+            if (request.Locked.Length != audit.Cells.Count) return $"Locks list {request.Locked.Length} Cells for {audit.Cells.Count} active Cells.";
+            for (int c = 0; c < audit.Cells.Count; c++)
+                if (request.Locked[c] != null && request.Locked[c].Length != LevelSolver.Encode(audit.Cells[c].data).Length)
+                    return $"Locks of Cell {c + 1} do not match its shape.";
+        }
         for (int k = 0; k < targets.Count; k++)
         {
             if (targets[k] < 0) return $"Order {k + 1}: target {targets[k]} cannot be negative.";
@@ -210,7 +227,7 @@ internal static class LevelPlacementGenerator
     }
 
     // Loose ceiling: each product of the Order's matches buried under every layer but the last.
-    private static int Ceiling(LevelAudit audit, int order)
+    internal static int Ceiling(LevelAudit audit, int order)
     {
         int matches = 0;
         foreach (int quantity in audit.Orders[order]) matches += quantity;
@@ -283,8 +300,9 @@ internal static class LevelPlacementGenerator
         var audit = request.Audit;
         var board = InitialBoard(audit, out int products);
         var initial = board.Clone();
-        var types = new int[products];
-        for (int i = 0; i < types.Length; i++) types[i] = -1;
+        // Locked products carry their type from the start; a match may only take them for that type.
+        var fixedTypes = LockedTypes(request, initial, products);
+        var types = (int[])fixedTypes.Clone();
         var plan = new List<LevelSolver.Move>();
         var fills = new List<int[]>();
         var matchTypes = new List<int>(2);
@@ -312,8 +330,9 @@ internal static class LevelPlacementGenerator
                     Step step = null;
                     for (int draw = 0; draw < MatchDraws && step == null; draw++)
                     {
-                        step = PlanMatchNear(current, remaining, later, request.Tolerance, fit, random);
+                        step = PlanMatchNear(current, remaining, later, request.Tolerance, fit, random, trialTypes, matchTypes[j]);
                         if (step == null) break;
+                        if (!Accepts(trialTypes, step.Triple, matchTypes[j])) { step = null; continue; }
                         foreach (int product in step.Triple) trialTypes[product] = matchTypes[j];
                         int fillCount = trialFills.Count;
                         trialFills.AddRange(step.Fills);
@@ -327,7 +346,7 @@ internal static class LevelPlacementGenerator
                         }
                         if (rejected)
                         {
-                            foreach (int product in step.Triple) trialTypes[product] = -1;
+                            foreach (int product in step.Triple) trialTypes[product] = fixedTypes[product];
                             trialFills.RemoveRange(fillCount, trialFills.Count - fillCount);
                             step = null;
                         }
@@ -374,15 +393,16 @@ internal static class LevelPlacementGenerator
 
     // A match costing its share of the remaining budget: the last match of an Order takes the rest,
     // within tolerance; fit mode settles for less when nothing that expensive exists.
-    private static Step PlanMatchNear(Board current, int remaining, int later, int tolerance, bool fit, Random random)
+    // `types` holds the products whose type is already fixed (locked ones); `type` is the match's.
+    private static Step PlanMatchNear(Board current, int remaining, int later, int tolerance, bool fit, Random random, int[] types, int type)
     {
         int desired = later == 0 ? remaining : random.Next(remaining + 1);
-        var step = PlanMatch(current, desired, random);
+        var step = PlanMatch(current, desired, random, types, type);
         if (step == null && later == 0)
             for (int delta = 1; delta <= tolerance && step == null; delta++)
-                step = PlanMatch(current, remaining - delta, random) ?? PlanMatch(current, remaining + delta, random);
+                step = PlanMatch(current, remaining - delta, random, types, type) ?? PlanMatch(current, remaining + delta, random, types, type);
         for (int lower = desired - 1; fit && step == null && lower >= 0; lower--)
-            step = PlanMatch(current, lower, random);
+            step = PlanMatch(current, lower, random, types, type);
         return step;
     }
 
@@ -410,6 +430,34 @@ internal static class LevelPlacementGenerator
             if (LevelStepAnalysis.ClearingLowerBound(cells, audit.Orders[k]) < planned[k] - tolerance) return k;
         }
         return -1;
+    }
+
+    private static int[] LockedTypes(Request request, Board initial, int products)
+    {
+        var types = new int[products];
+        for (int i = 0; i < types.Length; i++) types[i] = -1;
+        if (request.Locked == null) return types;
+        for (int c = 0; c < initial.Slots.Length; c++)
+        {
+            if (request.Locked[c] == null) continue;
+            string authored = LevelSolver.Encode(request.Audit.Cells[c].data);
+            for (int i = 0; i < initial.Slots[c].Length; i++)
+                if (request.Locked[c][i] && initial.Slots[c][i] >= 0) types[initial.Slots[c][i]] = ItemTypeCatalog.Decode(authored[i]);
+        }
+        return types;
+    }
+
+    private static bool Fits(int[] types, int product, int type) => types[product] < 0 || types[product] == type;
+
+    private static int Preference(int[] types, int product, int type) =>
+        types[product] == type ? SameTypeRank : types[product] < 0 ? FreeRank : OtherTypeRank;
+
+    // Every product of the triple is still free or already fixed to the match's type.
+    private static bool Accepts(int[] types, int[] triple, int type)
+    {
+        foreach (int product in triple)
+            if (types[product] >= 0 && types[product] != type) return false;
+        return true;
     }
 
     // The authored shelf fixes the shape (lane lengths); product identities are discarded.
@@ -441,7 +489,7 @@ internal static class LevelPlacementGenerator
         return false;
     }
 
-    private static Step PlanMatch(Board board, int desired, Random random)
+    private static Step PlanMatch(Board board, int desired, Random random, int[] types, int type)
     {
         if (desired < 0) return null;
         var options = new List<Option>();
@@ -455,7 +503,9 @@ internal static class LevelPlacementGenerator
                 for (int lane = 0; lane < Width; lane++)
                     if (board.Slots[home][layer * Width + lane] >= 0) onLayer.Add(board.Slots[home][layer * Width + lane]);
                 int above = board.Count(home, active, layer);
-                for (int kept = 0; kept <= Math.Min(2, onLayer.Count); kept++)
+                int keepable = 0;
+                foreach (int product in onLayer) if (Fits(types, product, type)) keepable++;
+                for (int kept = 0; kept <= Math.Min(2, keepable); kept++)
                 {
                     // With nothing kept the layer would empty and reveal the next one, so only an
                     // emptied Cell can host a match without a kept product.
@@ -465,8 +515,17 @@ internal static class LevelPlacementGenerator
                     if (cost > desired) continue;
                     var option = new Option { Home = home, Layer = layer };
                     Shuffle(onLayer, random);
+                    // Products fixed to this type are kept first; products fixed to another type never are.
+                    // (stable, and skipped without fixed products, so unlocked runs draw exactly as before).
+                    if (onLayer.Exists(product => types[product] >= 0))
+                    {
+                        var ordered = new List<int>(onLayer);
+                        onLayer.Clear();
+                        for (int rank = SameTypeRank; rank <= OtherTypeRank; rank++)
+                            foreach (int product in ordered) if (Preference(types, product, type) == rank) onLayer.Add(product);
+                    }
                     option.Kept.AddRange(onLayer.GetRange(0, kept));
-                    int dig = PickIncoming(board, home, Width - kept, desired - cost, random, option.Incoming, out int parkedFromDig);
+                    int dig = PickIncoming(board, home, Width - kept, desired - cost, random, option.Incoming, out int parkedFromDig, types, type);
                     if (dig < 0) continue;
                     option.Cost = cost + dig;
                     if (above + (onLayer.Count - kept) + parkedFromDig > ParkingCapacity(board, home, option.Incoming)) continue;
@@ -488,30 +547,36 @@ internal static class LevelPlacementGenerator
 
     // Chooses products from other Cells whose digging costs exactly `dig` clearing moves; returns -1 if
     // none. `parked` counts the dug products that do not go home.
-    private static int PickIncoming(Board board, int home, int count, int dig, Random random, List<int> chosen, out int parked)
+    private static int PickIncoming(Board board, int home, int count, int dig, Random random, List<int> chosen, out int parked, int[] types, int type)
     {
         parked = 0;
         var reachable = new List<(int product, int cell, int layer, int cost)>();
+        int preferred = 0;
         for (int c = 0; c < board.Slots.Length; c++)
         {
             if (c == home) continue;
             int active = board.Active(c);
             for (int i = active * Width; i < board.Slots[c].Length; i++)
             {
-                if (board.Slots[c][i] < 0) continue;
+                int product = board.Slots[c][i];
+                if (product < 0 || !Fits(types, product, type)) continue;
                 int cost = board.Count(c, active, i / Width);
-                if (cost <= dig) reachable.Add((board.Slots[c][i], c, i / Width, cost));
+                if (cost > dig) continue;
+                // Products fixed to this type go first so the sample always takes them.
+                if (types[product] == type) reachable.Insert(preferred++, (product, c, i / Width, cost));
+                else reachable.Add((product, c, i / Width, cost));
             }
         }
         if (reachable.Count < count) return -1;
         var pick = new List<(int product, int cell, int layer, int cost)>(count);
         for (int draw = 0; draw < IncomingDraws; draw++)
         {
-            // Partial Fisher-Yates: the first `count` entries become a uniform sample without repeats.
+            // Partial Fisher-Yates: the first `count` entries become a uniform sample without repeats,
+            // after the fixed products of this type.
             pick.Clear();
             for (int n = 0; n < count; n++)
             {
-                int j = n + random.Next(reachable.Count - n);
+                int j = n < preferred ? n + random.Next(preferred - n) : n + random.Next(reachable.Count - n);
                 (reachable[n], reachable[j]) = (reachable[j], reachable[n]);
                 pick.Add(reachable[n]);
             }

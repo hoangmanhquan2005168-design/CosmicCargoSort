@@ -109,6 +109,14 @@ internal static class LevelPlacement
         return count;
     }
 
+    /// <summary>One encoded Cell in its stored lane order, or null if it is unreadable.</summary>
+    internal static CellData Decode(string encoded)
+    {
+        var lanes = new int[ShelfLimits.LanesPerCell];
+        for (int lane = 0; lane < lanes.Length; lane++) lanes[lane] = lane;
+        return Decode(encoded, lanes);
+    }
+
     // Layers are active-first, three lanes each; a lane holds no product behind an empty slot.
     private static CellData Decode(string encoded, int[] lanes)
     {
