@@ -28,8 +28,8 @@ internal static class LevelSolver
 
     // Each Cell string contains triples in active-to-back order. Empty leading
     // triples are removed only after a committed mutation of that Cell.
-    private const char Empty = '-';
-    private sealed class State
+    internal const char Empty = '-';
+    internal sealed class State
     {
         public string[] Cells;
         public string Storage = new string(Empty, GameManager.StorageCapacity);
@@ -120,15 +120,17 @@ internal static class LevelSolver
         return Finish(new Result { Outcome = Status.UNSOLVABLE, Reason = "All reachable logical states exhausted." });
     }
 
-    private static State Initial(LevelAudit audit) => new State
+    private static State Initial(LevelAudit audit) => Start(audit.Cells.Select(c => Encode(c.data)).ToArray(), audit.Orders);
+
+    internal static State Start(string[] cells, int[][] orders) => new State
     {
-        Cells = audit.Cells.Select(c => Encode(c.data)).ToArray(),
-        Demand = (int[])audit.Orders[0].Clone(),
-        ProductsLeft = audit.Items,
+        Cells = cells,
+        Demand = (int[])orders[0].Clone(),
+        ProductsLeft = cells.Sum(cell => cell.Count(product => product != Empty)),
         Parent = -1
     };
 
-    private static IEnumerable<Move> LegalMoves(State state, Func<Move, bool> allowsMove)
+    internal static IEnumerable<Move> LegalMoves(State state, Func<Move, bool> allowsMove)
     {
         int slots = state.Cells.Length * 3;
         for (int from = 0; from < slots; from++)
@@ -163,7 +165,7 @@ internal static class LevelSolver
         bucket.Enqueue(index);
     }
 
-    private static string Key(State state, Dictionary<string, string> cache, bool useSymmetry)
+    internal static string Key(State state, Dictionary<string, string> cache, bool useSymmetry)
     {
         // Only the base rules use lane/cell symmetry. Preserve concrete addresses
         // in each state so witnesses can still be replayed in the authored layout.
@@ -226,7 +228,7 @@ internal static class LevelSolver
         return Address(move.From) + " -> " + Address(move.To);
     }
 
-    private static string Encode(CellData cell)
+    internal static string Encode(CellData cell)
     {
         int depth = Math.Max(1, Enumerable.Range(0, 3).Max(lane => cell.GetStack(lane).Count));
         var values = new char[depth * 3];
@@ -257,7 +259,7 @@ internal static class LevelSolver
     internal static string LayoutSignature(string[] cells) =>
         string.Join("/", cells.Select(CanonicalCell).OrderBy(cell => cell, StringComparer.Ordinal));
 
-    private static State Apply(State state, Move move, int[][] orders, int parent)
+    internal static State Apply(State state, Move move, int[][] orders, int parent)
     {
         var cells = (string[])state.Cells.Clone();
         int source = move.From / 3, target = move.To / 3;

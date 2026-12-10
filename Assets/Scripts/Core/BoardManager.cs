@@ -30,13 +30,18 @@ public class BoardManager : MonoBehaviour
     {
         if (shelf && shelf.GetComponentsInChildren<SpawnPoint>(true).Any(point => point.Count > 0)) return;
         if (!ConfigureBoardFromData()) return;
+        // A new seed per run: verified layouts keep their step counts under Cell/lane permutation.
+        var placed = LevelPlacement.Pick(levelData, Random.Range(int.MinValue, int.MaxValue), out string problem);
+        if (problem != null) Debug.LogWarning(problem, levelData);
+        int activeCell = 0;
         foreach (var (cell, data) in LevelBoardLayout.AuthoredCells(shelf, levelData))
         {
             if (data.inactive) continue;
+            var source = placed != null ? placed[activeCell++] : data;
             cell.BeginLayerInitialization();
             var points = cell.GetSpawnPoints();
             for (int lane = 0; lane < points.Length; lane++)
-                SpawnItemsToStack(points[lane], data.GetStack(lane).items);
+                SpawnItemsToStack(points[lane], source.GetStack(lane).items);
             cell.CompleteLayerInitialization();
         }
     }

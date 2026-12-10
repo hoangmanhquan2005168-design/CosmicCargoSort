@@ -19,6 +19,17 @@ public class LevelData : ScriptableObject
     [Tooltip("Optional explicit sequence; empty derives completed-product demand from shelf counts, in product-ID order.")]
     public List<CargoOrder> orders = new List<CargoOrder>();
 
+    [Header("Order step validation")]
+    [Tooltip("Minimum steps to finish each Order, in Order sequence. Empty keeps the legacy fixed layout.")]
+    public List<int> orderStepTargets = new List<int>();
+    [Min(0), Tooltip("Allowed deviation, in steps, around each target.")]
+    public int orderStepTolerance;
+    [Tooltip("Pick a verified layout and permute Cells and lanes on every run. Off uses shelfData as authored.")]
+    public bool randomizePlacement = true;
+    [Tooltip("Layouts verified by the Editor solver (LevelSolver codec, Cells separated by '/'). Regenerate instead of editing.")]
+    public List<string> placementVariants = new List<string>();
+    [HideInInspector] public string placementFingerprint;
+
     public int GetTotalItemCount()
     {
         int total = 0;

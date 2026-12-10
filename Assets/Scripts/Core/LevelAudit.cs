@@ -145,6 +145,36 @@ internal sealed class LevelAudit
                 report.Errors.Add($"{(ItemType)type}: {supply[type]} products and {demand} requested matches cannot clear both board and Orders.");
         }
         report.Orders = orders.ToArray();
+        InspectStepValidation(level, report);
         return report;
+    }
+
+    private static void InspectStepValidation(LevelData level, LevelAudit report)
+    {
+        foreach (var (row, column, cell) in report.Cells)
+        {
+            var top = new int[ShelfLimits.LanesPerCell];
+            for (int lane = 0; lane < top.Length; lane++)
+                top[lane] = cell.GetStack(lane).Count > 0 ? (int)cell.GetStack(lane).GetTop() : -1;
+            if (CargoRules.FormsMatch(top[0], top[1], top[2]))
+                report.Warnings.Add($"Row {row + 1}, column {column + 1} starts with a ready triple; it only matches after two extra moves.");
+        }
+
+        var targets = level.orderStepTargets;
+        bool hasTargets = targets != null && targets.Count > 0;
+        bool hasVariants = level.placementVariants != null && level.placementVariants.Count > 0;
+        if (hasTargets)
+        {
+            if (targets.Count != report.Orders.Length)
+                report.Errors.Add($"Order step targets list {targets.Count} values for {report.Orders.Length} Orders.");
+            for (int i = 0; i < Math.Min(targets.Count, report.Orders.Length); i++)
+                if (targets[i] < 0)
+                    report.Errors.Add($"Order {i + 1} step target {targets[i]} cannot be negative.");
+            if (!hasVariants)
+                report.Warnings.Add("Order step targets have no verified layouts yet; the authored layout is used until layouts are generated.");
+        }
+        // Structural errors (null rows/cells) are reported above and would break the digest.
+        if (hasVariants && report.Errors.Count == 0 && level.placementFingerprint != LevelPlacement.Fingerprint(level))
+            report.Errors.Add("Verified layouts no longer match the shelf, Orders or step targets. Regenerate them.");
     }
 }

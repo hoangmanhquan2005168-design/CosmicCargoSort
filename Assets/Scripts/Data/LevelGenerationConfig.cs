@@ -57,7 +57,56 @@ public sealed class LevelGenerationConfig : ScriptableObject
     [Header("Difficulty and candidate profiles")]
     public List<LevelGenerationProfile> profiles = new List<LevelGenerationProfile>();
 
+    [Header("Order step targets")]
+    [Min(0), Tooltip("Clearing steps per required match at difficulty score 0.")]
+    public float stepsPerMatchBase = 2f;
+    [Min(0), Tooltip("Extra clearing steps per required match for every 100 difficulty points.")]
+    public float stepsPerMatchSpan = 10f;
+    [Range(0, 1), Tooltip("Multiplier for the first Order so a level opens gently.")]
+    public float firstOrderFactor = .6f;
+    [Min(1), Tooltip("Verified layouts the Editor stores per level; each run permutes one of them.")]
+    public int layoutVariantCount = 24;
+
     public float WeightSum => weightMoves + weightStaging + weightReveal + weightStorage + weightVariety + weightTime;
+
+    /// <summary>
+    /// Approved target curve, reconstructed from this asset: it reproduces every profile
+    /// targetScore except the peak (+peakBonus) and recovery (-recoveryPenalty) levels.
+    /// </summary>
+    public float CurveScore(int levelNumber) =>
+        curveBase + curveRise * Mathf.Pow(Mathf.Max(0, levelNumber - 1) / (float)curveHorizon, curveExponent);
+
+    public float TargetScore(int levelNumber) => ProfileFor(levelNumber)?.targetScore ?? CurveScore(levelNumber);
+
+    /// <summary>
+    /// Reconstructed V1.0 score. The original implementation is not in this repository; each
+    /// component is normalised to 0..1 with this asset's scales and combined with its weights.
+    /// </summary>
+    public float Score(int moves, int stagingMoves, int promotions, int peakStorage, int itemTypes, float timerSeconds)
+    {
+        float requiredSeconds = readingSeconds + moves * secondsPerMove + promotions * secondsPerReveal;
+        float time = timerSeconds > 0 && timeSpan > 0 ? Mathf.Clamp01((requiredSeconds / timerSeconds - timeLow) / timeSpan) : 0;
+        float sum = weightMoves * Mathf.Clamp01(moves / moveScale)
+                  + weightStaging * (moves > 0 ? (float)stagingMoves / moves : 0)
+                  + weightReveal * Mathf.Clamp01(promotions / promotionScale)
+                  + weightStorage * Mathf.Clamp01((float)peakStorage / baseStorageCapacity)
+                  + weightVariety * Mathf.Clamp01((itemTypes - 1) / typeScale)
+                  + weightTime * time;
+        return WeightSum > 0 ? 100f * sum / WeightSum : 0;
+    }
+
+    /// <summary>Proposed clearing-step target per Order: harder levels and larger Orders need more.</summary>
+    public List<int> OrderStepTargets(int levelNumber, IReadOnlyList<int> matchesPerOrder)
+    {
+        float perMatch = stepsPerMatchBase + stepsPerMatchSpan * TargetScore(levelNumber) / 100f;
+        var targets = new List<int>(matchesPerOrder.Count);
+        for (int i = 0; i < matchesPerOrder.Count; i++)
+        {
+            float steps = perMatch * matchesPerOrder[i] * (i == 0 ? firstOrderFactor : 1f);
+            targets.Add(Mathf.Max(0, Mathf.RoundToInt(steps)));
+        }
+        return targets;
+    }
 
     public static LevelGenerationConfig CreateDefaults()
     {
