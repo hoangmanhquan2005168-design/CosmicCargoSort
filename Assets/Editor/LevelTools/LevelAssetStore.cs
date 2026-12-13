@@ -58,6 +58,18 @@ internal static class LevelAssetStore
         return level;
     }
 
+    /// <summary>The level with this number, created as an empty asset when the file does not exist yet.</summary>
+    internal static LevelData LoadOrCreate(int number)
+    {
+        var level = AssetDatabase.LoadAssetAtPath<LevelData>(PathOf(number));
+        if (level) return level;
+        level = ScriptableObject.CreateInstance<LevelData>();
+        level.levelNumber = number;
+        AssetDatabase.CreateAsset(level, PathOf(number));
+        AssetDatabase.SaveAssets();
+        return level;
+    }
+
     internal static LevelData Duplicate(LevelData source)
     {
         int number = NextNumber();

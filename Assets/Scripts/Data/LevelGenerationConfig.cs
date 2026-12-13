@@ -67,6 +67,34 @@ public sealed class LevelGenerationConfig : ScriptableObject
     [Min(1), Tooltip("Verified layouts the Editor stores per level; each run permutes one of them.")]
     public int layoutVariantCount = 24;
 
+    [Header("Automatic generation (Editor)")]
+    [Min(1), Tooltip("Levels per batch; memory is collected between batches.")]
+    public int generationBatchSize = 5;
+    [Min(1), Tooltip("Shelf shapes tried per level; the one whose targets stay closest to the formula wins.")]
+    public int generationShapeTries = 4;
+    [Min(1), Tooltip("Generator attempts per try of one step-target vector.")]
+    public int generationAttempts = 30;
+    [Min(1), Tooltip("One-step changes of the targets of one shape, when the closest reachable targets cannot be reproduced.")]
+    public int generationLowerings = 40;
+    [Min(0), Tooltip("Accepted difference, in clearing steps, between an Order's target and its layouts.")]
+    public int generationTolerance;
+    [Min(1), Tooltip("Time limit, in seconds, for generating one level.")]
+    public int generationLevelSeconds = 300;
+    [Min(1), Tooltip("Time limit, in seconds, for one search of distinct layouts; targets that take longer count as too rare.")]
+    public int generationSearchSeconds = 60;
+    [Min(0), Tooltip("Lanes left empty on a generated shelf so blockers have somewhere to go.")]
+    public int generationFreeLanes = 3;
+    [Min(1), Tooltip("Minimum Timer / (solver moves x secondsPerMove).")]
+    public float generationMinTimeSlack = 1.5f;
+    [Range(0, 1), Tooltip("Largest time-pressure share (0..1 of the time component) a Timer may ask for.")]
+    public float generationMaxTimePressure = .6f;
+    [Min(1), Tooltip("Timers are rounded to this many seconds.")]
+    public int generationTimerStep = 5;
+    [Min(0), Tooltip("Largest target-score rise between two consecutive levels before it is reported.")]
+    public float generationMaxScoreJump = 12f;
+    [Tooltip("Item types in the order levels introduce them; a level uses the first maxItemTypes of its profile.")]
+    public List<ItemType> generationItemTypes = new List<ItemType>();
+
     public float WeightSum => weightMoves + weightStaging + weightReveal + weightStorage + weightVariety + weightTime;
 
     /// <summary>
@@ -193,4 +221,6 @@ public sealed class LevelGenerationProfile
     public int minCargoGroups = 1, maxCargoGroups = 12;
     public int minPeakStorage, maxPeakStorage = ShelfLimits.BaseStorageCapacity;
     public bool requiresStorage, requiresReveal, requiresStaging;
+    [Min(0), Tooltip("Orders of a generated level; 0 lets the generator use one per item type.")]
+    public int orderCount;
 }

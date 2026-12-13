@@ -1,0 +1,59 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <!-- Text is set from LevelEditorText in code, so every shown string lives in one place. -->
+    <ui:VisualElement name="shell" focusable="true" class="le-root">
+        <ui:VisualElement name="list-column" class="le-column le-column--list">
+            <ui:Label name="levels-heading" class="le-heading" />
+            <ui:TextField name="level-search" class="le-search" />
+            <ui:ScrollView name="level-list" class="le-list" />
+            <ui:VisualElement class="le-row le-row--wrap le-list-actions">
+                <ui:Button name="level-new" class="le-button" />
+                <ui:Button name="level-duplicate" class="le-button" />
+                <ui:Button name="level-delete" class="le-button le-button--danger" />
+                <ui:Button name="level-up" class="le-button" />
+                <ui:Button name="level-down" class="le-button" />
+            </ui:VisualElement>
+            <ui:Label name="release-note" class="le-note" />
+        </ui:VisualElement>
+        <ui:VisualElement name="board-column" class="le-column le-column--board">
+            <ui:VisualElement name="toolbar" class="le-toolbar">
+                <ui:Button name="save" class="le-button le-button--accent" />
+                <ui:Button name="revert" class="le-button" />
+                <ui:Button name="playtest" class="le-button" />
+                <ui:Button name="solve" class="le-button" />
+                <ui:Button name="restore" class="le-button" />
+                <ui:VisualElement class="le-spacer" />
+                <ui:Button name="shortcuts" class="le-button le-button--round" />
+            </ui:VisualElement>
+            <ui:VisualElement name="progress-row" class="le-progress-row">
+                <ui:ProgressBar name="progress" class="le-progress" />
+                <ui:Button name="cancel" class="le-button le-button--danger" />
+            </ui:VisualElement>
+            <ui:VisualElement class="le-title-row">
+                <ui:Label name="level-title" class="le-title" />
+                <ui:Label name="unsaved" class="le-badge le-badge--warn" />
+            </ui:VisualElement>
+            <ui:VisualElement name="mismatch" class="le-mismatch le-hidden">
+                <ui:Label name="mismatch-text" class="le-mismatch__text" />
+                <ui:Button name="top-up" class="le-button le-button--accent" />
+            </ui:VisualElement>
+            <ui:Label name="empty-hint" class="le-empty le-empty--board" />
+            <ui:VisualElement name="board-area" class="le-board-area">
+                <ui:VisualElement name="palette" class="le-card le-palette" />
+                <ui:VisualElement class="le-row le-board-head">
+                    <ui:VisualElement name="board-tools" class="le-row le-board-tools" />
+                    <ui:Button name="heatmap" class="le-chip" />
+                    <ui:Button name="zoom-out" class="le-chip" />
+                    <ui:Label name="zoom-label" class="le-zoom-label" />
+                    <ui:Button name="zoom-in" class="le-chip" />
+                </ui:VisualElement>
+                <ui:ScrollView name="board" mode="VerticalAndHorizontal" class="le-board" />
+            </ui:VisualElement>
+            <ui:VisualElement name="toast" class="le-toast le-hidden">
+                <ui:Label name="toast-text" class="le-toast__text" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="panel-column" class="le-column le-column--panel">
+            <ui:ScrollView name="panel" class="le-panel" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

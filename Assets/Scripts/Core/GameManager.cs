@@ -25,7 +25,7 @@ public partial class GameManager : MonoBehaviour
     [SerializeField] private TMP_Text winLevelLabel;
     [SerializeField] private TMP_Text failLevelLabel;
     private Coroutine winBonusRoutine;
-    private int rolledWinMultiplier;
+    private int winCoinsBefore;
     [Header("Timer")]
     public float levelTime=300f;
     [SerializeField] private TMP_Text timerText;
@@ -133,7 +133,7 @@ public partial class GameManager : MonoBehaviour
         ResetOrderCombo();
         ResetTutorialState();
         CancelWinBonus();
-        rolledWinMultiplier = 0;
+        winCoinsBefore = 0;
         SetWinBonusDisplay(false, 0);
         PresentationSession=System.Guid.NewGuid().ToString("N");nextReceipt=0;
         reviveHold=false;if(revive)revive.ResetLevel();
@@ -290,6 +290,7 @@ public partial class GameManager : MonoBehaviour
         {
             if (winChestProgress) winChestProgress.Show(PlayerSession.Data);
             double elapsedMs = System.Math.Round(System.Math.Max(0d, (double)levelTime - victoryRemainingTime) * 1000);
+            winCoinsBefore = PlayerSession.Data?.GetLevelCoinAwards(boardManager.ProgressionLevelId) ?? 0;
             PlayerSession.RecordWin(boardManager.ProgressionLevelId, SavedWinStars, (int)System.Math.Min(int.MaxValue, elapsedMs));
             if (winChestProgress) winChestProgress.Show(PlayerSession.Data, true);
         }
@@ -311,7 +312,7 @@ public partial class GameManager : MonoBehaviour
 
     private void SetWinBonusDisplay(bool canClaim, int multiplier, int bonus = 0, bool animate = false, int baseReward = 0)
     {
-        if (claimWinBonusButton) claimWinBonusButton.interactable = canClaim;
+        if (claimWinBonusButton) claimWinBonusButton.interactable = false; // V3 fixed first-clear award only.
         if (winReward) winReward.ResetDisplay(multiplier, bonus, animate, baseReward);
     }
 
@@ -319,58 +320,16 @@ public partial class GameManager : MonoBehaviour
     {
         int level = boardManager ? boardManager.ProgressionLevelId : 0;
         var player = PlayerSession.Data;
-        if (completedCoinAmount) completedCoinAmount.text = $"+{player?.GetLevelCoinAwards(level) ?? 0:N0}";
-        if (player == null || !player.TryGetWinBonus(level, out int baseCoins, out int multiplier))
-        {
-            bool retry = level > 0 && player != null && !player.BestFor(level).HasValue;
-            SetWinBonusDisplay(retry, 0);
-            return;
-        }
-
-        int bonus = animate ? baseCoins * Mathf.Max(0, multiplier - 1) : 0;
-        // Màn đã có bản ghi LevelWinBonus thì hiện như đã nhận: nút khóa, vòng nhân dừng ở ô đã nhận.
-        bool claimed = multiplier != 0;
-        SetWinBonusDisplay(!settled && !claimed, settled || claimed ? multiplier : 0, bonus, animate, baseCoins);
-        if (multiplier != 0 && !animate && winReward) winReward.ShowStatus("Reward already claimed");
+        int earned = System.Math.Max(0, (player?.GetLevelCoinAwards(level) ?? 0) - winCoinsBefore);
+        if (completedCoinAmount) completedCoinAmount.text = $"+{earned:N0}";
+        SetWinBonusDisplay(false, 0, baseReward: earned);
+        if (winReward) winReward.ShowStatus(earned > 0 ? "First-clear reward saved automatically" : "Replay reward: 0 Coin");
     }
 
     public void ClaimWinBonus()
     {
-        if (!HasWon || restarting || winBonusRoutine != null || UiSceneTransition.Busy || !winPanel || !winPanel.activeInHierarchy ||
-            !claimWinBonusButton || !claimWinBonusButton.interactable || !boardManager) return;
-
-        int level = boardManager.ProgressionLevelId;
-        var player = PlayerSession.Data;
-        if (!PlayerSession.FlushWinResult(level) || player == null || !player.TryGetWinBonus(level, out _, out int claimed))
-        {
-            RefreshWinBonus();
-            return;
-        }
-
-        bool spin = rolledWinMultiplier == 0;
-        if (spin) rolledWinMultiplier = claimed != 0 ? claimed : Random.Range(2, 6);
-        claimWinBonusButton.interactable = false;
-        if (completeWinButton) completeWinButton.interactable = false;
-        if (winReward) winReward.FreezePointer();
-        winBonusRoutine = StartCoroutine(SettleWinBonus(player, level, spin, claimed != 0));
-    }
-
-    private IEnumerator SettleWinBonus(PlayerService player, int level, bool spin, bool alreadyClaimed)
-    {
-        yield return null;
-        if (spin && winReward) yield return winReward.Spin(rolledWinMultiplier);
-        var result = alreadyClaimed ? PlayerResult.Unchanged : player.ClaimWinBonus(level, rolledWinMultiplier);
-        winBonusRoutine = null;
-        if (completeWinButton) completeWinButton.interactable = true;
-        if (result == PlayerResult.SaveFailed)
-        {
-            claimWinBonusButton.interactable = true;
-            if (winReward) winReward.ShowStatus("Tap to retry reward");
-            yield break;
-        }
-        RefreshWinBonus(settled: true, animate: result == PlayerResult.Applied);
-        if (result == PlayerResult.Applied)
-            CosmicCargo.Audio.GameAudio.PlayRewardClaim();
+        // Keep the serialized button callback compatible; V3 has no random bonus transaction.
+        if (HasWon) RefreshWinBonus();
     }
 
     private void CancelWinBonus()

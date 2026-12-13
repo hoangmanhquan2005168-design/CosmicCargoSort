@@ -1,43 +1,151 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.UIElements;
+using T = LevelEditorText;
 
 /// <summary>
-/// Shelf grid of the Level Editor (IMGUI). Shows one layer of every Cell (0 is the front, the layer
-/// the player sees first), with product sprites from the item visual library or a colour fallback.
-/// Click paints the brush, right click removes, dragging swaps or moves a product, and Lock mode
-/// marks products that Auto-complete keeps. Lanes stay packed from the front, as the game requires:
-/// a product placed behind an empty slot falls forward, and removing one pulls the deeper ones up.
+/// Item palette and shelf grid of the Level Editor (UI Toolkit). Every Cell shows one layer (0 is
+/// the front, the layer the player sees first) with the deeper items peeking out behind it, item
+/// sprites framed in their type colour, and dashed empty slots. In Select mode a click selects the
+/// Cell; in Paint mode (on as soon as a brush is picked) a click places the brush. In both modes right
+/// click removes and dragging swaps or moves an item. Lanes stay packed from the front, as the game
+/// requires: an item placed behind an empty slot falls forward, and removing one pulls the deeper ones
+/// up. The selected Cell is outlined, Lanes outside the item limits get a red border, and a depth
+/// heatmap is optional.
 /// </summary>
 internal sealed class LevelEditorBoardView
 {
     private const int Width = ShelfLimits.LanesPerCell;
-    private const float SlotSize = 46f, SlotGap = 3f, CellPadding = 6f, CellHeader = 20f, CellFooter = 18f, CellGap = 10f;
-    private const float PaletteSize = 30f, ToolbarHeight = 22f;
-    private const float FallbackSaturation = .55f, FallbackValue = .85f, GoldenRatio = .618034f;
-    private const float LockBorder = 3f, LockAlpha = .9f, HeaderButton = 18f;
-    private static readonly Color CellColor = new Color(.18f, .18f, .2f), InactiveColor = new Color(.12f, .12f, .12f),
-        EmptySlot = new Color(.28f, .28f, .3f), OutOfDepth = new Color(.15f, .15f, .16f), LockColor = new Color(1f, .75f, .1f);
+    // Deeper layers peek out up and to the right; the .le-slot sizes in the style sheet leave room for them.
+    private const int MaxPeek = 2;
+    private const float PeekOffset = 6f, PeekOpacity = .45f;
+    private const float DashLength = 5f, DashGap = 4f, DashWidth = 1.5f;
+    private const float TypeSaturation = .6f, TypeValue = .78f, GoldenRatio = .618034f;
+    // Zoom steps; the style sheet sizes slots per step (.le-zoom-0 .. .le-zoom-2).
+    private static readonly float[] ZoomFactors = { .75f, 1f, 1.25f };
+    internal const int DefaultZoom = 1;
+    internal static int ZoomLevels => ZoomFactors.Length;
+    private const float Percent = 100f;
+    internal static int ZoomPercent(int zoom) => Mathf.RoundToInt(ZoomFactors[zoom] * Percent);
 
-    internal enum Mode { Paint, Lock }
+    internal enum Mode { Select, Paint }
 
     public int Layer;
     public Mode Tool;
     public ItemType Brush;
-    // Locks by (row, column, lane, layer); editor-only, they steer Auto-complete and are not saved.
-    public readonly HashSet<(int row, int column, int lane, int layer)> Locks = new HashSet<(int, int, int, int)>();
-    // Extra empty layers a Cell shows beyond its products, so products can be placed deeper.
+    // Extra empty layers a Cell shows beyond its items, so items can be placed deeper.
     private readonly Dictionary<(int row, int column), int> capacity = new Dictionary<(int, int), int>();
     private (int row, int column, int lane)? dragFrom;
     private readonly ItemVisualLibrary visuals;
+    private readonly VisualElement swatches, catalog, catalogTiles, tools;
+    private readonly ScrollView grid;
+    private readonly Button catalogButton;
+    private readonly Action<string> record, refuse;
+    private readonly Action<ItemType> chosen;
+    private readonly Action<int, int> select;
+    private LevelData level;
+    private bool heatmap;
+    // zoom is the step on screen: the chosen step, lowered while the board would be wider than its view.
+    private int zoom = DefaultZoom, chosenZoom = DefaultZoom;
+    // Per step, the view width at which that step last overflowed; it is tried again only on a wider view.
+    private readonly float[] overflowWidth = new float[ZoomFactors.Length];
+    private IReadOnlyList<ItemType> recent = Array.Empty<ItemType>();
+    private (int row, int column)? selected;
+    private readonly HashSet<(int row, int column, int lane)> outside = new HashSet<(int, int, int)>();
+    private string filter = string.Empty;
+    private bool rebuildQueued, catalogOpen;
 
-    public LevelEditorBoardView(ItemVisualLibrary visuals) { this.visuals = visuals; }
+    /// <summary>
+    /// <paramref name="record"/> runs before every change to the level, <paramref name="chosen"/> after a
+    /// brush pick, <paramref name="select"/> when a Cell is clicked (-1, -1 for the empty board),
+    /// <paramref name="refuse"/> with the reason when an edit would drop or invent items.
+    /// </summary>
+    public LevelEditorBoardView(ItemVisualLibrary visuals, VisualElement palette, VisualElement tools, ScrollView grid,
+        Action<string> record, Action<ItemType> chosen, Action<int, int> select, Action<string> refuse)
+    {
+        this.visuals = visuals;
+        this.tools = tools;
+        this.grid = grid;
+        this.record = record;
+        this.chosen = chosen;
+        this.select = select;
+        this.refuse = refuse;
+        var header = new VisualElement();
+        header.AddToClassList("le-row");
+        header.Add(Text(T.Palette, "le-card__title"));
+        swatches = new VisualElement();
+        swatches.AddToClassList("le-swatches");
+        header.Add(swatches);
+        catalogButton = Button(T.AddItemToPalette, T.AddItemToPaletteTip, () => { catalogOpen = !catalogOpen; RequestRebuild(); }, "le-button");
+        header.Add(catalogButton);
+        palette.Add(header);
+        catalog = new VisualElement();
+        catalog.AddToClassList("le-catalog");
+        var search = new TextField { tooltip = T.SearchItemsTip };
+        search.textEdition.placeholder = T.SearchItems;
+        search.AddToClassList("le-search");
+        search.RegisterValueChangedCallback(change => { filter = change.newValue; BuildPalette(); });
+        catalog.Add(search);
+        catalogTiles = new VisualElement();
+        catalogTiles.AddToClassList("le-swatches");
+        catalogTiles.AddToClassList("le-row--wrap");
+        catalog.Add(catalogTiles);
+        palette.Add(catalog);
+        grid.contentViewport.RegisterCallback<GeometryChangedEvent>(_ => FitWidth());
+        grid.contentContainer.RegisterCallback<GeometryChangedEvent>(_ => FitWidth());
+        // A drag released outside any slot is dropped.
+        grid.RegisterCallback<PointerUpEvent>(_ =>
+        {
+            if (!dragFrom.HasValue) return;
+            dragFrom = null;
+            RequestRebuild();
+        });
+        // A click on the board outside every Cell clears the selection.
+        grid.RegisterCallback<PointerDownEvent>(down => { if (down.button == 0) select(-1, -1); });
+    }
+
+    // ---------------------------------------------------------------- shared helpers
+
+    internal static Label Text(string text, string className)
+    {
+        var label = new Label(text) { pickingMode = PickingMode.Ignore };
+        label.AddToClassList(className);
+        return label;
+    }
+
+    internal static Button Button(string text, string tooltip, Action click, string className)
+    {
+        var button = new Button(click) { text = text, tooltip = tooltip };
+        button.AddToClassList(className);
+        return button;
+    }
+
+    internal static Color TypeColor(ItemType type) => Color.HSVToRGB((int)type * GoldenRatio % 1f, TypeSaturation, TypeValue);
+
+    /// <summary>An item picture framed in its type colour (a lettered colour tile without a sprite).</summary>
+    internal VisualElement Icon(ItemType type)
+    {
+        var product = new VisualElement { pickingMode = PickingMode.Ignore };
+        product.AddToClassList("le-product");
+        var color = TypeColor(type);
+        product.style.borderTopColor = color;
+        product.style.borderRightColor = color;
+        product.style.borderBottomColor = color;
+        product.style.borderLeftColor = color;
+        var sprite = visuals ? visuals.Find(type)?.sprite : null;
+        if (sprite) product.style.backgroundImage = new StyleBackground(sprite);
+        else
+        {
+            product.style.backgroundColor = color;
+            product.Add(Text(ItemTypeCatalog.Encode(type).ToString(), "le-product__code"));
+        }
+        return product;
+    }
 
     // ---------------------------------------------------------------- geometry
-
-    private static float CellWidth => CellPadding * 2 + Width * SlotSize + (Width - 1) * SlotGap;
-    private static float CellHeight => CellHeader + SlotSize + CellFooter + CellPadding;
 
     internal static int Depth(CellData cell)
     {
@@ -49,199 +157,402 @@ internal sealed class LevelEditorBoardView
     private int Capacity(int row, int column, CellData cell) =>
         Math.Max(Math.Max(1, Depth(cell)), capacity.TryGetValue((row, column), out int shown) ? shown : 0);
 
-    internal int MaxCapacity(LevelData level)
+    internal int MaxCapacity(LevelData shown)
     {
         int max = 1;
-        for (int r = 0; r < level.shelfData.rows.Count; r++)
-            for (int c = 0; c < level.shelfData.rows[r].cells.Count; c++)
-                max = Math.Max(max, Capacity(r, c, level.shelfData.rows[r].cells[c]));
+        for (int r = 0; r < shown.shelfData.rows.Count; r++)
+            for (int c = 0; c < shown.shelfData.rows[r].cells.Count; c++)
+                max = Math.Max(max, Capacity(r, c, shown.shelfData.rows[r].cells[c]));
         return max;
     }
 
-    /// <summary>Per active Cell (board order) and slot (layer-major, front first): locked or not.</summary>
-    internal bool[][] LockedSlots(LevelAudit audit)
+    // ---------------------------------------------------------------- building
+
+    /// <summary>
+    /// Shows <paramref name="shown"/> (null clears the view) with the selected Cell outlined and the
+    /// <paramref name="outsideLanes"/> (item count outside the limits) bordered in red.
+    /// </summary>
+    public void Show(LevelData shown, bool depthMap, int zoomStep, IReadOnlyList<ItemType> recentBrushes,
+        (int row, int column)? selectedCell, IReadOnlyList<LevelShelfFiller.LaneIssue> outsideLanes)
     {
-        var locked = new bool[audit.Cells.Count][];
-        for (int i = 0; i < locked.Length; i++)
-        {
-            var (row, column, data) = audit.Cells[i];
-            locked[i] = new bool[Math.Max(1, Depth(data)) * Width];
-            for (int slot = 0; slot < locked[i].Length; slot++)
-                locked[i][slot] = Locks.Contains((row, column, slot % Width, slot / Width));
-        }
-        return locked;
+        level = shown;
+        heatmap = depthMap;
+        int requested = Mathf.Clamp(zoomStep, 0, ZoomLevels - 1);
+        if (requested != chosenZoom) ResetFit(requested);
+        recent = recentBrushes;
+        selected = selectedCell;
+        outside.Clear();
+        if (outsideLanes != null) foreach (var lane in outsideLanes) outside.Add((lane.Row, lane.Column, lane.Lane));
+        Rebuild();
     }
 
-    // ---------------------------------------------------------------- drawing
-
-    /// <summary>Draws toolbar, palette and grid; <paramref name="record"/> runs before every change.</summary>
-    public void Draw(LevelData level, Action<string> record)
+    /// <summary>A newly opened level starts on the front layer, in Select mode.</summary>
+    public void Reset()
     {
-        DrawToolbar(level);
-        DrawPalette();
+        Layer = 0;
+        Tool = Mode.Select;
+        capacity.Clear();
+        dragFrom = null;
+        ResetFit(chosenZoom);
+    }
+
+    /// <summary>After a resize the Cells are new ones: drops their extra empty layers and any drag; zoom and mode stay.</summary>
+    public void ForgetCells()
+    {
+        capacity.Clear();
+        dragFrom = null;
+    }
+
+    /// <summary>The zoom step on screen; below the chosen one while the board would not fit its width.</summary>
+    public int ShownZoom => zoom;
+
+    /// <summary>Raised when the board steps its zoom to fit its view.</summary>
+    public event Action ShownZoomChanged;
+
+    private void ResetFit(int requested)
+    {
+        chosenZoom = zoom = requested;
+        for (int i = 0; i < overflowWidth.Length; i++) overflowWidth[i] = 0f;
+    }
+
+    // Steps the zoom down while the widest row overflows the view, and back up when the view grows.
+    private void FitWidth()
+    {
+        float view = grid.contentViewport.layout.width, needed = 0f;
+        if (!level || grid.childCount == 0 || float.IsNaN(view) || view <= 0f) return;
+        foreach (var row in grid.Children())
+            if (row.childCount > 0)
+            {
+                var last = row[row.childCount - 1];
+                needed = Math.Max(needed, last.layout.xMax + last.resolvedStyle.marginRight + row.resolvedStyle.paddingRight);
+            }
+        int next = zoom;
+        if (needed > view && zoom > 0)
+        {
+            overflowWidth[zoom] = view;
+            next = zoom - 1;
+        }
+        // A wider view tries the next step; if that still overflows it steps back and records the width.
+        else if (zoom < chosenZoom && view > overflowWidth[zoom + 1])
+            next = zoom + 1;
+        if (next == zoom) return;
+        zoom = next;
+        BuildGrid();
+        ShownZoomChanged?.Invoke();
+    }
+
+    /// <summary>Picks a brush; the board switches to Paint mode.</summary>
+    public void Choose(ItemType type)
+    {
+        Brush = type;
+        Tool = Mode.Paint;
+        chosen(type);
+        RequestRebuild();
+    }
+
+    /// <summary>Back to Select mode: clicks select Cells instead of painting.</summary>
+    public void SelectMode()
+    {
+        Tool = Mode.Select;
+        RequestRebuild();
+    }
+
+    private void RequestRebuild()
+    {
+        if (rebuildQueued) return;
+        rebuildQueued = true;
+        grid.schedule.Execute(() => { rebuildQueued = false; Rebuild(); });
+    }
+
+    private void Rebuild()
+    {
+        BuildTools();
+        BuildPalette();
+        BuildGrid();
+    }
+
+    private void BuildTools()
+    {
+        tools.Clear();
+        if (!level) return;
+        int layers = MaxCapacity(level);
+        Layer = Mathf.Clamp(Layer, 0, layers - 1);
+        tools.Add(Text(T.LayerLabel, "le-label"));
+        for (int i = 0; i < layers; i++)
+        {
+            int layer = i;
+            var chip = Button(i == 0 ? T.FrontLayer : (i + 1).ToString(), T.EditLayerTip(i + 1), () => { Layer = layer; RequestRebuild(); }, "le-chip");
+            chip.EnableInClassList("le-chip--on", i == Layer);
+            tools.Add(chip);
+        }
+        var spacer = new VisualElement();
+        spacer.AddToClassList("le-spacer");
+        tools.Add(spacer);
+        var selectMode = Button(T.SelectMode, T.SelectModeTip, SelectMode, "le-chip");
+        selectMode.name = "mode-select";
+        selectMode.EnableInClassList("le-chip--on", Tool == Mode.Select);
+        var paint = Button(T.Paint, T.PaintTip(Brush.ToString()), () => { Tool = Mode.Paint; RequestRebuild(); }, "le-chip");
+        paint.name = "mode-paint";
+        paint.EnableInClassList("le-chip--on", Tool == Mode.Paint);
+        tools.Add(selectMode);
+        tools.Add(paint);
+    }
+
+    private void BuildPalette()
+    {
+        swatches.Clear();
+        catalogTiles.Clear();
+        catalog.EnableInClassList("le-hidden", !catalogOpen);
+        catalogButton.text = catalogOpen ? T.CloseCatalog : T.AddItemToPalette;
+        if (!level) return;
+        int[] supply = LevelItemBalance.OnShelf(level), demand = LevelItemBalance.Needed(level);
+        var used = ItemTypeCatalog.All.Where(type => supply[(int)type] > 0 || demand[(int)type] > 0 || type == Brush).ToList();
+        foreach (var type in used) swatches.Add(Swatch(type, supply, demand, true));
+        if (!catalogOpen) return;
+        foreach (var type in ItemTypeCatalog.All)
+            if (filter.Length == 0 || type.ToString().IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0)
+                catalogTiles.Add(Swatch(type, supply, demand, false));
+    }
+
+    private VisualElement Swatch(ItemType type, int[] supply, int[] demand, bool counted)
+    {
+        int index = (int)type, key = -1;
+        for (int i = 0; i < recent.Count; i++) if (recent[i] == type) { key = i + 1; break; }
+        var swatch = new VisualElement { tooltip = T.SwatchTip(type.ToString(), supply[index], demand[index], key) };
+        swatch.AddToClassList("le-swatch");
+        swatch.EnableInClassList("le-swatch--brush", type == Brush);
+        var icon = Icon(type);
+        icon.AddToClassList("le-swatch__icon");
+        swatch.Add(icon);
+        if (counted)
+        {
+            var count = Text(T.ItemCount(supply[index], demand[index]), "le-swatch__count");
+            count.EnableInClassList("le-count--bad", supply[index] != demand[index]);
+            swatch.Add(count);
+        }
+        else swatch.Add(Text(type.ToString(), "le-swatch__name"));
+        // The catalog stays open after a pick, so several new items can be chosen in a row.
+        swatch.RegisterCallback<ClickEvent>(_ => { if (counted) catalogOpen = false; Choose(type); });
+        return swatch;
+    }
+
+    private void BuildGrid()
+    {
+        grid.Clear();
+        for (int i = 0; i < ZoomLevels; i++) grid.EnableInClassList("le-zoom-" + i, i == zoom);
+        if (!level) return;
         var rows = level.shelfData.rows;
         for (int r = 0; r < rows.Count; r++)
         {
-            GUILayout.BeginHorizontal();
-            GUILayout.FlexibleSpace();
-            for (int c = 0; c < rows[r].cells.Count; c++)
-            {
-                var rect = GUILayoutUtility.GetRect(CellWidth, CellHeight, GUILayout.Width(CellWidth), GUILayout.Height(CellHeight));
-                DrawCell(rect, level, r, c, record);
-                GUILayout.Space(CellGap);
-            }
-            GUILayout.FlexibleSpace();
-            GUILayout.EndHorizontal();
-            GUILayout.Space(CellGap);
+            var line = new VisualElement();
+            line.AddToClassList("le-board-row");
+            for (int c = 0; c < rows[r].cells.Count; c++) line.Add(BuildCell(r, c));
+            grid.Add(line);
         }
-        if (Event.current.type == EventType.MouseUp) dragFrom = null;
     }
 
-    private void DrawToolbar(LevelData level)
-    {
-        int layers = MaxCapacity(level);
-        Layer = Mathf.Clamp(Layer, 0, layers - 1);
-        GUILayout.BeginHorizontal(GUILayout.Height(ToolbarHeight));
-        GUILayout.Label("Layer", GUILayout.ExpandWidth(false));
-        var labels = new string[layers];
-        for (int i = 0; i < layers; i++) labels[i] = i == 0 ? "1 (front)" : (i + 1).ToString();
-        Layer = GUILayout.Toolbar(Layer, labels);
-        GUILayout.FlexibleSpace();
-        Tool = (Mode)GUILayout.Toolbar((int)Tool, new[] { "Paint", "Lock" });
-        if (GUILayout.Button("Clear locks", GUILayout.ExpandWidth(false))) Locks.Clear();
-        GUILayout.EndHorizontal();
-    }
-
-    private void DrawPalette()
-    {
-        GUILayout.BeginHorizontal();
-        foreach (var type in ItemTypeCatalog.All)
-        {
-            var rect = GUILayoutUtility.GetRect(PaletteSize, PaletteSize, GUILayout.Width(PaletteSize), GUILayout.Height(PaletteSize));
-            DrawProduct(rect, type);
-            if (type == Brush) DrawBorder(rect, Color.white, LockBorder);
-            GUI.Label(rect, new GUIContent(string.Empty, type.ToString()));
-            if (Event.current.type == EventType.MouseDown && rect.Contains(Event.current.mousePosition))
-            {
-                Brush = type;
-                Tool = Mode.Paint;
-                Event.current.Use();
-            }
-        }
-        GUILayout.FlexibleSpace();
-        GUILayout.EndHorizontal();
-        GUILayout.Label($"Brush: {Brush}", EditorStyles.miniLabel);
-    }
-
-    private void DrawCell(Rect rect, LevelData level, int row, int column, Action<string> record)
+    private VisualElement BuildCell(int row, int column)
     {
         var cell = level.shelfData.rows[row].cells[column];
-        EditorGUI.DrawRect(rect, cell.inactive ? InactiveColor : CellColor);
-        var header = new Rect(rect.x + CellPadding, rect.y + 1, rect.width - CellPadding * 2, CellHeader - 2);
         int depth = Depth(cell), shown = Capacity(row, column, cell), products = 0;
         for (int lane = 0; lane < Width; lane++) products += cell.GetStack(lane).Count;
-        const float button = HeaderButton;
-        bool active = GUI.Toggle(new Rect(header.x, header.y, button, button), !cell.inactive, new GUIContent(string.Empty, "Active Cell"));
-        bool inactive = !active;
-        if (inactive != cell.inactive)
-        {
-            if (inactive && products > 0)
-                EditorUtility.DisplayDialog("Level Editor", "Empty the Cell before making it inactive.", "OK");
-            else { record("Toggle Cell"); cell.inactive = inactive; }
-        }
-        GUI.Label(new Rect(header.x + button, header.y, header.width - button * 5, button), $"R{row + 1}C{column + 1}", EditorStyles.miniBoldLabel);
-        if (!cell.inactive)
-        {
-            float x = header.xMax - button * 4;
-            if (GUI.Button(new Rect(x, header.y, button, button), new GUIContent("-", "Remove the back layer (its products too)"))) RemoveLayer(row, column, cell, record);
-            if (GUI.Button(new Rect(x + button, header.y, button, button), new GUIContent("+", "Show one more layer"))) capacity[(row, column)] = shown + 1;
-            if (GUI.Button(new Rect(x + button * 2, header.y, button, button), new GUIContent("L", "Fill this layer with the brush"))) FillLayer(cell, record);
-            if (GUI.Button(new Rect(x + button * 3, header.y, button, button), new GUIContent("K", "Lock or unlock every product of this Cell"))) ToggleCellLock(row, column, cell);
-        }
 
+        var card = new VisualElement { name = $"board-cell-{row}-{column}" };
+        card.AddToClassList("le-cell");
+        card.EnableInClassList("le-cell--inactive", cell.inactive);
+        card.EnableInClassList("le-cell--selected", selected == (row, column));
+        card.RegisterCallback<PointerDownEvent>(down =>
+        {
+            if (down.button != 0) return;
+            select(cell.inactive ? -1 : row, cell.inactive ? -1 : column);
+            down.StopPropagation();
+        });
+        var header = new VisualElement();
+        header.AddToClassList("le-cell__header");
+        var active = new Toggle { value = !cell.inactive, tooltip = T.ActiveCellTip };
+        active.RegisterValueChangedCallback(change => SetActive(cell, change.newValue, products));
+        header.Add(active);
+        header.Add(Text(T.CellName(row + 1, column + 1), "le-cell__name"));
+        header.Add(Text(cell.inactive ? T.Inactive : T.CellInfo(depth, products), "le-cell__info"));
+        card.Add(header);
+        if (cell.inactive) return card;
+
+        var actions = new VisualElement();
+        actions.AddToClassList("le-cell__actions");
+        actions.Add(Button(T.LayerMinus, T.LayerMinusTip, () => RemoveLayer(row, column, cell), "le-mini"));
+        actions.Add(Button(T.LayerPlus, T.LayerPlusTip, () => { capacity[(row, column)] = shown + 1; RequestRebuild(); }, "le-mini"));
+        actions.Add(Button(T.FillLayer, T.FillLayerTip, () => FillLayer(cell), "le-mini"));
+        card.Add(actions);
+
+        var lanes = new VisualElement();
+        lanes.AddToClassList("le-lanes");
         for (int lane = 0; lane < Width; lane++)
         {
-            var slot = new Rect(rect.x + CellPadding + lane * (SlotSize + SlotGap), rect.y + CellHeader, SlotSize, SlotSize);
-            DrawSlot(slot, level, row, column, lane, cell, shown, record);
+            int target = lane;
+            var box = new VisualElement();
+            box.AddToClassList("le-lane");
+            box.EnableInClassList("le-lane--bad", outside.Contains((row, column, lane)));
+            box.Add(BuildSlot(row, column, lane, cell, shown));
+            box.Add(Button(T.Fill, T.FillLaneTip(lane + 1), () => FillLane(cell, target, shown), "le-mini"));
+            lanes.Add(box);
         }
-        var footer = new Rect(rect.x + CellPadding, rect.y + CellHeader + SlotSize, rect.width - CellPadding * 2, CellFooter);
-        if (!cell.inactive)
+        card.Add(lanes);
+        return card;
+    }
+
+    private VisualElement BuildSlot(int row, int column, int lane, CellData cell, int shown)
+    {
+        var slot = new VisualElement();
+        slot.AddToClassList("le-slot");
+        var items = cell.GetStack(lane).items;
+        if (heatmap && items.Count > 0) slot.AddToClassList("le-heat-" + Math.Min(items.Count, ShelfLimits.FirstTenMaxDepth));
+        if (Layer >= shown)
         {
-            GUI.Label(new Rect(footer.x, footer.y, footer.width - button * Width, footer.height), $"{depth} layer(s), {products}", EditorStyles.miniLabel);
-            for (int lane = 0; lane < Width; lane++)
-            {
-                var fill = new Rect(footer.xMax - (Width - lane) * button, footer.y, button, button - 2);
-                if (GUI.Button(fill, new GUIContent("v", $"Fill lane {lane + 1} on every shown layer"))) FillLane(cell, lane, shown, record);
-            }
+            slot.AddToClassList("le-slot--out");
+            slot.tooltip = T.OutOfDepthTip;
+            return slot;
+        }
+        bool occupied = Layer < items.Count;
+        // Deepest first, so the edited layer is drawn on top.
+        for (int behind = Math.Min(MaxPeek, items.Count - 1 - Layer); behind >= 1; behind--)
+            slot.Add(Tile(items, Layer + behind, behind));
+        if (occupied)
+        {
+            var type = items[items.Count - 1 - Layer];
+            slot.Add(Tile(items, Layer, 0));
+            slot.tooltip = T.SlotTip(type.ToString(), Layer + 1, items.Count - 1 - Layer, heatmap ? items.Count : -1, Tool == Mode.Paint);
+        }
+        else
+        {
+            slot.Add(EmptyTile());
+            slot.tooltip = Tool == Mode.Paint ? T.EmptySlotTip(Brush.ToString()) : T.EmptySlotSelectTip;
+        }
+        slot.EnableInClassList("le-slot--drag", dragFrom == (row, column, lane));
+        slot.RegisterCallback<PointerDownEvent>(down => PointerDown(down, row, column, lane));
+        slot.RegisterCallback<PointerUpEvent>(up => PointerUp(up, row, column, lane));
+        return slot;
+    }
+
+    private VisualElement Tile(List<ItemType> items, int layer, int behind)
+    {
+        var tile = Icon(items[items.Count - 1 - layer]);
+        tile.AddToClassList("le-tile");
+        if (behind > 0)
+        {
+            float offset = behind * PeekOffset * ZoomFactors[zoom];
+            tile.style.left = offset;
+            tile.style.bottom = offset;
+            tile.style.opacity = Mathf.Pow(PeekOpacity, behind);
+        }
+        tile.Add(Text((layer + 1).ToString(), "le-tile__depth"));
+        return tile;
+    }
+
+    private static VisualElement EmptyTile()
+    {
+        var tile = new VisualElement { pickingMode = PickingMode.Ignore };
+        tile.AddToClassList("le-tile");
+        tile.AddToClassList("le-tile--empty");
+        tile.generateVisualContent += DrawDashes;
+        tile.Add(Text(T.Plus, "le-tile__plus"));
+        return tile;
+    }
+
+    // Dashed outline in the element's text colour.
+    private static void DrawDashes(MeshGenerationContext context)
+    {
+        var element = context.visualElement;
+        float inset = DashWidth / 2, right = element.layout.width - inset, bottom = element.layout.height - inset;
+        var painter = context.painter2D;
+        painter.strokeColor = element.resolvedStyle.color;
+        painter.lineWidth = DashWidth;
+        painter.BeginPath();
+        Dash(painter, new Vector2(inset, inset), new Vector2(right, inset));
+        Dash(painter, new Vector2(right, inset), new Vector2(right, bottom));
+        Dash(painter, new Vector2(right, bottom), new Vector2(inset, bottom));
+        Dash(painter, new Vector2(inset, bottom), new Vector2(inset, inset));
+        painter.Stroke();
+    }
+
+    private static void Dash(Painter2D painter, Vector2 from, Vector2 to)
+    {
+        float length = Vector2.Distance(from, to);
+        if (length <= 0) return;
+        var direction = (to - from) / length;
+        for (float t = 0; t < length; t += DashLength + DashGap)
+        {
+            painter.MoveTo(from + direction * t);
+            painter.LineTo(from + direction * Mathf.Min(t + DashLength, length));
         }
     }
 
-    private void DrawSlot(Rect rect, LevelData level, int row, int column, int lane, CellData cell, int shown, Action<string> record)
-    {
-        if (cell.inactive) return;
-        var items = cell.GetStack(lane).items;
-        bool inDepth = Layer < shown;
-        bool occupied = Layer < items.Count;
-        EditorGUI.DrawRect(rect, inDepth ? EmptySlot : OutOfDepth);
-        if (occupied) DrawProduct(rect, items[items.Count - 1 - Layer]);
-        if (occupied && Locks.Contains((row, column, lane, Layer)))
-            DrawBorder(rect, new Color(LockColor.r, LockColor.g, LockColor.b, LockAlpha), LockBorder);
-        if (occupied) GUI.Label(rect, new GUIContent(string.Empty, items[items.Count - 1 - Layer].ToString()));
-        if (!inDepth) return;
+    // ---------------------------------------------------------------- pointer
 
-        var e = Event.current;
-        if (!rect.Contains(e.mousePosition)) return;
-        if (e.type == EventType.MouseDown && e.button == 0)
+    private void PointerDown(PointerDownEvent down, int row, int column, int lane)
+    {
+        var items = level.shelfData.rows[row].cells[column].GetStack(lane).items;
+        bool occupied = Layer < items.Count;
+        if (down.button == 0)
         {
-            if (Tool == Mode.Lock)
-            {
-                if (occupied && !Locks.Remove((row, column, lane, Layer))) Locks.Add((row, column, lane, Layer));
-            }
-            else if (occupied) dragFrom = (row, column, lane);
-            else Place(level, row, column, lane, Brush, record, "Paint product");
-            e.Use();
+            select(row, column);
+            if (occupied) { dragFrom = (row, column, lane); RequestRebuild(); }
+            else if (Tool == Mode.Paint) Place(row, column, lane, Brush, T.UndoPaint);
         }
-        else if (e.type == EventType.MouseUp && e.button == 0 && Tool == Mode.Paint && occupied && dragFrom == (row, column, lane))
+        else if (down.button == 1 && occupied)
         {
-            // A click without a drag repaints the product.
-            record("Paint product");
-            items[items.Count - 1 - Layer] = Brush;
-            dragFrom = null;
-            e.Use();
-        }
-        else if (e.type == EventType.MouseUp && e.button == 0 && dragFrom.HasValue && dragFrom != (row, column, lane))
-        {
-            Drop(level, dragFrom.Value, (row, column, lane), record);
-            dragFrom = null;
-            e.Use();
-        }
-        else if (e.type == EventType.MouseDown && e.button == 1 && occupied)
-        {
-            record("Remove product");
+            record(T.UndoRemoveItem);
             items.RemoveAt(items.Count - 1 - Layer);
-            ShiftLocks(row, column, lane, Layer);
-            e.Use();
         }
+        down.StopPropagation();
+    }
+
+    private void PointerUp(PointerUpEvent up, int row, int column, int lane)
+    {
+        if (up.button != 0 || !dragFrom.HasValue) return;
+        var from = dragFrom.Value;
+        dragFrom = null;
+        var items = level.shelfData.rows[row].cells[column].GetStack(lane).items;
+        if (from != (row, column, lane)) Drop(from, (row, column, lane));
+        else if (Tool == Mode.Paint && Layer < items.Count)
+        {
+            // A click without a drag repaints the item.
+            record(T.UndoPaint);
+            items[items.Count - 1 - Layer] = Brush;
+        }
+        RequestRebuild();
+        up.StopPropagation();
     }
 
     // ---------------------------------------------------------------- edits
 
-    private void Place(LevelData level, int row, int column, int lane, ItemType type, Action<string> record, string action)
+    private void SetActive(CellData cell, bool active, int products)
+    {
+        if (!active && products > 0)
+        {
+            refuse(T.EmptyCellFirst);
+            RequestRebuild();
+            return;
+        }
+        record(T.UndoToggleCell);
+        cell.inactive = !active;
+    }
+
+    private void Place(int row, int column, int lane, ItemType type, string action)
     {
         var items = level.shelfData.rows[row].cells[column].GetStack(lane).items;
         record(action);
-        // Index 0 is the back of a lane; a product behind an empty slot falls forward to the back.
+        // Index 0 is the back of a lane; an item behind an empty slot falls forward to the back.
         if (Layer < items.Count) items[items.Count - 1 - Layer] = type;
         else items.Insert(0, type);
     }
 
-    private void Drop(LevelData level, (int row, int column, int lane) from, (int row, int column, int lane) to, Action<string> record)
+    private void Drop((int row, int column, int lane) from, (int row, int column, int lane) to)
     {
         var source = level.shelfData.rows[from.row].cells[from.column].GetStack(from.lane).items;
         var target = level.shelfData.rows[to.row].cells[to.column].GetStack(to.lane).items;
         if (Layer >= source.Count) return;
         int sourceIndex = source.Count - 1 - Layer;
-        record("Move product");
+        record(T.UndoMoveItem);
         if (Layer < target.Count)
         {
             int targetIndex = target.Count - 1 - Layer;
@@ -250,95 +561,36 @@ internal sealed class LevelEditorBoardView
         }
         var type = source[sourceIndex];
         source.RemoveAt(sourceIndex);
-        ShiftLocks(from.row, from.column, from.lane, Layer);
         target.Insert(0, type);
     }
 
-    private void RemoveLayer(int row, int column, CellData cell, Action<string> record)
+    private void RemoveLayer(int row, int column, CellData cell)
     {
         int shown = Capacity(row, column, cell);
         if (shown <= 1) return;
-        int keep = shown - 1;
+        int keep = shown - 1, held = 0;
+        for (int lane = 0; lane < Width; lane++) held += Math.Max(0, cell.GetStack(lane).Count - keep);
+        if (held > 0) { refuse(T.LayerHasItems(row + 1, column + 1, shown, held)); return; }
         capacity[(row, column)] = keep;
-        if (Depth(cell) <= keep) return;
-        record("Remove layer");
-        for (int lane = 0; lane < Width; lane++)
-        {
-            var items = cell.GetStack(lane).items;
-            while (items.Count > keep) items.RemoveAt(0);
-            Locks.Remove((row, column, lane, keep));
-        }
+        RequestRebuild();
     }
 
-    private void FillLayer(CellData cell, Action<string> record)
+    private void FillLayer(CellData cell)
     {
-        record("Fill layer");
-        for (int lane = 0; lane < Width; lane++)
-        {
-            var items = cell.GetStack(lane).items;
-            if (Layer < items.Count) items[items.Count - 1 - Layer] = Brush;
-            else while (items.Count <= Layer) items.Insert(0, Brush);
-        }
+        var lanes = new List<List<ItemType>>();
+        for (int lane = 0; lane < Width; lane++) lanes.Add(cell.GetStack(lane).items);
+        Gather(lanes, Layer, Layer, T.UndoFillLayer);
     }
 
-    private void FillLane(CellData cell, int lane, int shown, Action<string> record)
+    private void FillLane(CellData cell, int lane, int shown)
     {
-        record("Fill lane");
-        var items = cell.GetStack(lane).items;
-        items.Clear();
-        for (int i = 0; i < shown; i++) items.Add(Brush);
+        Gather(new List<List<ItemType>> { cell.GetStack(lane).items }, 0, shown - 1, T.UndoFillLane);
     }
 
-    private void ToggleCellLock(int row, int column, CellData cell)
+    // Fills with the brush's items from elsewhere on the shelf, so no count changes.
+    private void Gather(List<List<ItemType>> lanes, int firstLayer, int lastLayer, string action)
     {
-        bool any = false;
-        foreach (var key in Locks) if (key.row == row && key.column == column) { any = true; break; }
-        Locks.RemoveWhere(key => key.row == row && key.column == column);
-        if (any) return;
-        for (int lane = 0; lane < Width; lane++)
-            for (int layer = 0; layer < cell.GetStack(lane).Count; layer++) Locks.Add((row, column, lane, layer));
-    }
-
-    // Removing a product pulls the deeper ones forward; their locks move with them.
-    private void ShiftLocks(int row, int column, int lane, int removedLayer)
-    {
-        Locks.Remove((row, column, lane, removedLayer));
-        var moved = new List<(int, int, int, int)>();
-        Locks.RemoveWhere(key =>
-        {
-            if (key.row != row || key.column != column || key.lane != lane || key.layer <= removedLayer) return false;
-            moved.Add((row, column, lane, key.layer - 1));
-            return true;
-        });
-        foreach (var key in moved) Locks.Add(key);
-    }
-
-    // ---------------------------------------------------------------- products
-
-    private void DrawProduct(Rect rect, ItemType type)
-    {
-        var sprite = visuals ? visuals.Find(type)?.sprite : null;
-        if (sprite && sprite.texture)
-        {
-            var texture = sprite.texture;
-            var source = sprite.textureRect;
-            var uv = new Rect(source.x / texture.width, source.y / texture.height, source.width / texture.width, source.height / texture.height);
-            float aspect = source.width / source.height;
-            var fit = aspect > 1 ? new Rect(rect.x, rect.center.y - rect.width / aspect / 2, rect.width, rect.width / aspect)
-                                 : new Rect(rect.center.x - rect.height * aspect / 2, rect.y, rect.height * aspect, rect.height);
-            GUI.DrawTextureWithTexCoords(fit, texture, uv);
-            return;
-        }
-        var color = Color.HSVToRGB((int)type * GoldenRatio % 1f, FallbackSaturation, FallbackValue);
-        EditorGUI.DrawRect(rect, color);
-        GUI.Label(rect, ItemTypeCatalog.Encode(type).ToString(), EditorStyles.centeredGreyMiniLabel);
-    }
-
-    private static void DrawBorder(Rect rect, Color color, float thickness)
-    {
-        EditorGUI.DrawRect(new Rect(rect.x, rect.y, rect.width, thickness), color);
-        EditorGUI.DrawRect(new Rect(rect.x, rect.yMax - thickness, rect.width, thickness), color);
-        EditorGUI.DrawRect(new Rect(rect.x, rect.y, thickness, rect.height), color);
-        EditorGUI.DrawRect(new Rect(rect.xMax - thickness, rect.y, thickness, rect.height), color);
+        int missing = LevelItemBalance.Gather(level, Brush, lanes, firstLayer, lastLayer, () => record(action));
+        if (missing > 0) refuse(T.GatherShort(Brush.ToString(), missing));
     }
 }

@@ -62,6 +62,17 @@ internal static class LevelStepAnalysis
         return plans.Count == 0 ? Unreachable : plans[0].Bound;
     }
 
+    /// <summary>
+    /// The cheapest dig plan for <paramref name="demand"/>: per Cell the layers it opens (its blockers
+    /// sit above that depth) and its bound. Null when no plan exposes enough products. Read-only view
+    /// of <see cref="ClearingLowerBound"/> for the Level Editor's blocker overlay.
+    /// </summary>
+    internal static (int[] depth, int bound)? CheapestPlan(string[] cells, int[] demand)
+    {
+        var plans = DigPlans(cells, demand, Unreachable, true);
+        return plans.Count == 0 ? ((int[], int)?)null : (plans[0].Depth, plans[0].Bound);
+    }
+
     // Dig plans that expose enough products, sorted by bound, with bound below `limit`. With
     // `cheapestOnly` the search keeps tightening the limit and returns the best plan alone.
     private static List<DigPlan> DigPlans(string[] cells, int[] demand, int limit, bool cheapestOnly)

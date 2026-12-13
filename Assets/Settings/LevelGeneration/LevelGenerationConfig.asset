@@ -52,12 +52,38 @@ MonoBehaviour:
   minTimerSeconds: 30
   maxTimerSeconds: 300
   profiles:
+  - levelNumber: 1
+    levelName: Giao hàng đầu tiên
+    stage: 1
+    targetDifficulty: 1
+    targetScore: 8.0
+    purpose: "Giao hàng đầu tiên: kéo ba món giống nhau vào một Cell để ghép và giao đơn."
+    minRows: 2
+    maxRows: 2
+    minColumns: 2
+    maxColumns: 2
+    minActiveCells: 4
+    maxActiveCells: 4
+    minDepth: 1
+    maxDepth: 1
+    minItemTypes: 3
+    maxItemTypes: 3
+    minTotalItems: 9
+    maxTotalItems: 9
+    minCargoGroups: 3
+    maxCargoGroups: 3
+    minPeakStorage: 0
+    maxPeakStorage: 6
+    requiresStorage: 0
+    requiresReveal: 0
+    requiresStaging: 0
+    orderCount: 3
   - levelNumber: 2
-    levelName: Temporary storage
+    levelName: Kho tạm
     stage: 1
     targetDifficulty: 1
     targetScore: 10.755718
-    purpose: Introduce wrong-order cargo, one safe Storage slot and automatic consume.
+    purpose: "Kho tạm: bộ ba lệch đơn vào Storage và tự giao ở đơn sau."
     minRows: 2
     maxRows: 2
     minColumns: 3
@@ -66,23 +92,24 @@ MonoBehaviour:
     maxActiveCells: 6
     minDepth: 1
     maxDepth: 1
-    minItemTypes: 2
-    maxItemTypes: 2
-    minTotalItems: 9
+    minItemTypes: 4
+    maxItemTypes: 4
+    minTotalItems: 12
     maxTotalItems: 12
-    minCargoGroups: 3
+    minCargoGroups: 4
     maxCargoGroups: 4
-    minPeakStorage: 1
-    maxPeakStorage: 1
-    requiresStorage: 0
+    minPeakStorage: 0
+    maxPeakStorage: 6
+    requiresStorage: 1
     requiresReveal: 0
     requiresStaging: 0
+    orderCount: 4
   - levelNumber: 3
-    levelName: Behind the cargo
+    levelName: Hàng ẩn
     stage: 1
     targetDifficulty: 1
     targetScore: 12.797984
-    purpose: Reveal one deeper layer after the active layer is cleared.
+    purpose: "Hàng ẩn: dọn sạch Layer trước của một Cell để lộ hàng phía sau."
     minRows: 2
     maxRows: 2
     minColumns: 3
@@ -91,23 +118,24 @@ MonoBehaviour:
     maxActiveCells: 6
     minDepth: 2
     maxDepth: 2
-    minItemTypes: 2
-    maxItemTypes: 3
-    minTotalItems: 12
-    maxTotalItems: 18
-    minCargoGroups: 4
-    maxCargoGroups: 6
-    minPeakStorage: 1
-    maxPeakStorage: 2
-    requiresStorage: 0
+    minItemTypes: 4
+    maxItemTypes: 4
+    minTotalItems: 15
+    maxTotalItems: 15
+    minCargoGroups: 5
+    maxCargoGroups: 5
+    minPeakStorage: 0
+    maxPeakStorage: 6
+    requiresStorage: 1
     requiresReveal: 1
     requiresStaging: 0
+    orderCount: 4
   - levelNumber: 4
-    levelName: Plan your moves
+    levelName: Tính trước nước đi
     stage: 2
     targetDifficulty: 1
     targetScore: 14.636389
-    purpose: Require a staging move while introducing the Undo milestone.
+    purpose: "Hoàn tác: thêm một đơn, cần xếp tạm; Undo giúp sửa nước vội."
     minRows: 2
     maxRows: 2
     minColumns: 3
@@ -116,73 +144,76 @@ MonoBehaviour:
     maxActiveCells: 6
     minDepth: 2
     maxDepth: 2
-    minItemTypes: 2
-    maxItemTypes: 3
-    minTotalItems: 15
-    maxTotalItems: 21
-    minCargoGroups: 5
-    maxCargoGroups: 7
-    minPeakStorage: 1
-    maxPeakStorage: 2
-    requiresStorage: 0
+    minItemTypes: 5
+    maxItemTypes: 5
+    minTotalItems: 18
+    maxTotalItems: 18
+    minCargoGroups: 6
+    maxCargoGroups: 6
+    minPeakStorage: 0
+    maxPeakStorage: 6
+    requiresStorage: 1
     requiresReveal: 1
     requiresStaging: 1
+    orderCount: 5
   - levelNumber: 5
-    levelName: First cargo challenge
+    levelName: Thử thách đầu
     stage: 2
     targetDifficulty: 2
     targetScore: 24.353775
-    purpose: Combine match, Storage, reveal and staging without requiring a booster.
-    minRows: 3
-    maxRows: 3
+    purpose: "Thử thách đầu: kệ dày, kết hợp xếp tạm, Storage và lộ Layer."
+    minRows: 2
+    maxRows: 2
     minColumns: 3
     maxColumns: 3
-    minActiveCells: 9
-    maxActiveCells: 9
+    minActiveCells: 6
+    maxActiveCells: 6
     minDepth: 2
     maxDepth: 2
-    minItemTypes: 3
-    maxItemTypes: 3
-    minTotalItems: 21
-    maxTotalItems: 30
-    minCargoGroups: 7
-    maxCargoGroups: 10
-    minPeakStorage: 2
-    maxPeakStorage: 3
+    minItemTypes: 5
+    maxItemTypes: 5
+    minTotalItems: 27
+    maxTotalItems: 27
+    minCargoGroups: 9
+    maxCargoGroups: 9
+    minPeakStorage: 0
+    maxPeakStorage: 6
     requiresStorage: 1
     requiresReveal: 1
     requiresStaging: 1
+    orderCount: 6
   - levelNumber: 6
-    levelName: More room to breathe
+    levelName: Thở một chút
     stage: 2
     targetDifficulty: 1
     targetScore: 12.986443
-    purpose: Recovery level that consolidates Storage with a lower pressure profile.
-    minRows: 3
-    maxRows: 3
+    purpose: "Nghỉ: ít đơn hơn, Storage dư; làm quen Booster thêm ô."
+    minRows: 2
+    maxRows: 2
     minColumns: 3
     maxColumns: 3
-    minActiveCells: 9
-    maxActiveCells: 9
+    minActiveCells: 6
+    maxActiveCells: 6
     minDepth: 2
     maxDepth: 2
-    minItemTypes: 3
-    maxItemTypes: 4
+    minItemTypes: 5
+    maxItemTypes: 5
     minTotalItems: 18
-    maxTotalItems: 27
+    maxTotalItems: 18
     minCargoGroups: 6
-    maxCargoGroups: 9
-    minPeakStorage: 1
-    maxPeakStorage: 2
+    maxCargoGroups: 6
+    minPeakStorage: 0
+    maxPeakStorage: 6
     requiresStorage: 1
-    requiresReveal: 0
-    requiresStaging: 0
+    requiresReveal: 1
+    requiresStaging: 1
+    orderCount: 4
   - levelNumber: 7
-    levelName: Mixed cargo
+    levelName: Kệ ba hàng
     stage: 2
     targetDifficulty: 2
     targetScore: 19.554625
-    purpose: Introduce all four supported product identities with readable dispersion.
+    purpose: "Kệ ba hàng: thêm một hàng Cell, quét rộng hơn."
     minRows: 3
     maxRows: 3
     minColumns: 3
@@ -191,23 +222,24 @@ MonoBehaviour:
     maxActiveCells: 9
     minDepth: 2
     maxDepth: 2
-    minItemTypes: 4
-    maxItemTypes: 4
-    minTotalItems: 24
-    maxTotalItems: 33
-    minCargoGroups: 8
-    maxCargoGroups: 11
-    minPeakStorage: 2
-    maxPeakStorage: 3
+    minItemTypes: 6
+    maxItemTypes: 6
+    minTotalItems: 27
+    maxTotalItems: 27
+    minCargoGroups: 9
+    maxCargoGroups: 9
+    minPeakStorage: 0
+    maxPeakStorage: 6
     requiresStorage: 1
-    requiresReveal: 0
-    requiresStaging: 0
+    requiresReveal: 1
+    requiresStaging: 1
+    orderCount: 6
   - levelNumber: 8
-    levelName: Deep storage
+    levelName: Kho sâu
     stage: 2
     targetDifficulty: 2
     targetScore: 21.071135
-    purpose: Use depth three and layer planning; Shuffle remains optional.
+    purpose: "Kho sâu: Layer thứ ba; Shuffle sắp lại Layer đang chơi."
     minRows: 3
     maxRows: 3
     minColumns: 3
@@ -216,48 +248,24 @@ MonoBehaviour:
     maxActiveCells: 9
     minDepth: 3
     maxDepth: 3
-    minItemTypes: 4
-    maxItemTypes: 4
-    minTotalItems: 27
-    maxTotalItems: 36
-    minCargoGroups: 9
-    maxCargoGroups: 12
-    minPeakStorage: 2
-    maxPeakStorage: 3
+    minItemTypes: 6
+    maxItemTypes: 6
+    minTotalItems: 30
+    maxTotalItems: 30
+    minCargoGroups: 10
+    maxCargoGroups: 10
+    minPeakStorage: 0
+    maxPeakStorage: 6
     requiresStorage: 1
     requiresReveal: 1
     requiresStaging: 1
+    orderCount: 6
   - levelNumber: 9
-    levelName: Expanded cargo bay
+    levelName: Kệ đầy đủ
     stage: 2
     targetDifficulty: 2
     targetScore: 22.54477
-    purpose: Use the full 4x3 standard shelf while preserving readable item scale.
-    minRows: 4
-    maxRows: 4
-    minColumns: 3
-    maxColumns: 3
-    minActiveCells: 12
-    maxActiveCells: 12
-    minDepth: 2
-    maxDepth: 2
-    minItemTypes: 4
-    maxItemTypes: 4
-    minTotalItems: 30
-    maxTotalItems: 42
-    minCargoGroups: 10
-    maxCargoGroups: 14
-    minPeakStorage: 2
-    maxPeakStorage: 3
-    requiresStorage: 1
-    requiresReveal: 0
-    requiresStaging: 0
-  - levelNumber: 10
-    levelName: Cargo commander
-    stage: 3
-    targetDifficulty: 3
-    targetScore: 31.981916
-    purpose: Finish onboarding with four types, depth three, Orders and Storage planning.
+    purpose: "Kệ 4×3: thêm hàng Cell và một loại item; để ý Timer."
     minRows: 4
     maxRows: 4
     minColumns: 3
@@ -266,14 +274,598 @@ MonoBehaviour:
     maxActiveCells: 12
     minDepth: 3
     maxDepth: 3
-    minItemTypes: 4
-    maxItemTypes: 4
-    minTotalItems: 36
-    maxTotalItems: 54
-    minCargoGroups: 12
-    maxCargoGroups: 18
-    minPeakStorage: 3
-    maxPeakStorage: 4
+    minItemTypes: 7
+    maxItemTypes: 7
+    minTotalItems: 33
+    maxTotalItems: 33
+    minCargoGroups: 11
+    maxCargoGroups: 11
+    minPeakStorage: 0
+    maxPeakStorage: 6
     requiresStorage: 1
     requiresReveal: 1
     requiresStaging: 1
+    orderCount: 7
+  - levelNumber: 10
+    levelName: Chỉ huy hàng hóa
+    stage: 3
+    targetDifficulty: 3
+    targetScore: 31.981916
+    purpose: "Đỉnh: tổng hợp đơn, Storage và Layer sâu."
+    minRows: 4
+    maxRows: 4
+    minColumns: 3
+    maxColumns: 3
+    minActiveCells: 12
+    maxActiveCells: 12
+    minDepth: 3
+    maxDepth: 3
+    minItemTypes: 7
+    maxItemTypes: 7
+    minTotalItems: 42
+    maxTotalItems: 42
+    minCargoGroups: 14
+    maxCargoGroups: 14
+    minPeakStorage: 0
+    maxPeakStorage: 6
+    requiresStorage: 1
+    requiresReveal: 1
+    requiresStaging: 1
+    orderCount: 8
+  - levelNumber: 11
+    levelName: Trạm nghỉ
+    stage: 3
+    targetDifficulty: 3
+    targetScore: 20.387407
+    purpose: "Nghỉ: ít item, ít đơn, Timer rộng."
+    minRows: 4
+    maxRows: 4
+    minColumns: 3
+    maxColumns: 3
+    minActiveCells: 12
+    maxActiveCells: 12
+    minDepth: 3
+    maxDepth: 3
+    minItemTypes: 7
+    maxItemTypes: 7
+    minTotalItems: 33
+    maxTotalItems: 33
+    minCargoGroups: 11
+    maxCargoGroups: 11
+    minPeakStorage: 0
+    maxPeakStorage: 6
+    requiresStorage: 1
+    requiresReveal: 1
+    requiresStaging: 1
+    orderCount: 6
+  - levelNumber: 12
+    levelName: Thêm hàng mới
+    stage: 3
+    targetDifficulty: 3
+    targetScore: 26.765017
+    purpose: "Thêm một loại item và một đơn."
+    minRows: 4
+    maxRows: 4
+    minColumns: 3
+    maxColumns: 3
+    minActiveCells: 12
+    maxActiveCells: 12
+    minDepth: 3
+    maxDepth: 3
+    minItemTypes: 8
+    maxItemTypes: 8
+    minTotalItems: 39
+    maxTotalItems: 39
+    minCargoGroups: 13
+    maxCargoGroups: 13
+    minPeakStorage: 0
+    maxPeakStorage: 6
+    requiresStorage: 1
+    requiresReveal: 1
+    requiresStaging: 1
+    orderCount: 7
+  - levelNumber: 13
+    levelName: Dòng đơn dài
+    stage: 3
+    targetDifficulty: 3
+    targetScore: 28.117769
+    purpose: "Thêm một đơn: giữ nhịp giao hàng liên tục."
+    minRows: 4
+    maxRows: 4
+    minColumns: 3
+    maxColumns: 3
+    minActiveCells: 12
+    maxActiveCells: 12
+    minDepth: 3
+    maxDepth: 3
+    minItemTypes: 8
+    maxItemTypes: 8
+    minTotalItems: 42
+    maxTotalItems: 42
+    minCargoGroups: 14
+    maxCargoGroups: 14
+    minPeakStorage: 0
+    maxPeakStorage: 6
+    requiresStorage: 1
+    requiresReveal: 1
+    requiresStaging: 1
+    orderCount: 8
+  - levelNumber: 14
+    levelName: Kệ chật
+    stage: 3
+    targetDifficulty: 3
+    targetScore: 29.448134
+    purpose: "Thêm item: kệ chật hơn, ít chỗ xếp tạm."
+    minRows: 4
+    maxRows: 4
+    minColumns: 3
+    maxColumns: 3
+    minActiveCells: 12
+    maxActiveCells: 12
+    minDepth: 3
+    maxDepth: 3
+    minItemTypes: 8
+    maxItemTypes: 8
+    minTotalItems: 45
+    maxTotalItems: 45
+    minCargoGroups: 15
+    maxCargoGroups: 15
+    minPeakStorage: 0
+    maxPeakStorage: 6
+    requiresStorage: 1
+    requiresReveal: 1
+    requiresStaging: 1
+    orderCount: 8
+  - levelNumber: 15
+    levelName: Cao điểm
+    stage: 3
+    targetDifficulty: 3
+    targetScore: 38.758166
+    purpose: "Đỉnh: nhiều loại item, đơn dài, Storage chịu áp lực."
+    minRows: 4
+    maxRows: 4
+    minColumns: 3
+    maxColumns: 3
+    minActiveCells: 12
+    maxActiveCells: 12
+    minDepth: 3
+    maxDepth: 3
+    minItemTypes: 9
+    maxItemTypes: 9
+    minTotalItems: 51
+    maxTotalItems: 51
+    minCargoGroups: 17
+    maxCargoGroups: 17
+    minPeakStorage: 0
+    maxPeakStorage: 6
+    requiresStorage: 1
+    requiresReveal: 1
+    requiresStaging: 1
+    orderCount: 9
+  - levelNumber: 16
+    levelName: Hít thở
+    stage: 4
+    targetDifficulty: 4
+    targetScore: 27.049599
+    purpose: "Nghỉ: ít đơn hơn, Timer rộng."
+    minRows: 4
+    maxRows: 4
+    minColumns: 3
+    maxColumns: 3
+    minActiveCells: 12
+    maxActiveCells: 12
+    minDepth: 3
+    maxDepth: 3
+    minItemTypes: 8
+    maxItemTypes: 8
+    minTotalItems: 42
+    maxTotalItems: 42
+    minCargoGroups: 14
+    maxCargoGroups: 14
+    minPeakStorage: 0
+    maxPeakStorage: 6
+    requiresStorage: 1
+    requiresReveal: 1
+    requiresStaging: 1
+    orderCount: 7
+  - levelNumber: 17
+    levelName: Quay lại nhịp
+    stage: 4
+    targetDifficulty: 4
+    targetScore: 33.323913
+    purpose: "Thêm item và một loại mới so với Level nghỉ."
+    minRows: 4
+    maxRows: 4
+    minColumns: 3
+    maxColumns: 3
+    minActiveCells: 12
+    maxActiveCells: 12
+    minDepth: 3
+    maxDepth: 3
+    minItemTypes: 9
+    maxItemTypes: 9
+    minTotalItems: 48
+    maxTotalItems: 48
+    minCargoGroups: 16
+    maxCargoGroups: 16
+    minPeakStorage: 0
+    maxPeakStorage: 6
+    requiresStorage: 1
+    requiresReveal: 1
+    requiresStaging: 1
+    orderCount: 8
+  - levelNumber: 18
+    levelName: Chuỗi đơn
+    stage: 4
+    targetDifficulty: 4
+    targetScore: 34.582386
+    purpose: "Thêm một đơn: lập kế hoạch dọn Layer theo thứ tự đơn."
+    minRows: 4
+    maxRows: 4
+    minColumns: 3
+    maxColumns: 3
+    minActiveCells: 12
+    maxActiveCells: 12
+    minDepth: 3
+    maxDepth: 3
+    minItemTypes: 9
+    maxItemTypes: 9
+    minTotalItems: 51
+    maxTotalItems: 51
+    minCargoGroups: 17
+    maxCargoGroups: 17
+    minPeakStorage: 0
+    maxPeakStorage: 6
+    requiresStorage: 1
+    requiresReveal: 1
+    requiresStaging: 1
+    orderCount: 9
+  - levelNumber: 19
+    levelName: Kho đa dạng
+    stage: 4
+    targetDifficulty: 4
+    targetScore: 35.826131
+    purpose: "Thêm một loại item: phân biệt mười loại."
+    minRows: 4
+    maxRows: 4
+    minColumns: 3
+    maxColumns: 3
+    minActiveCells: 12
+    maxActiveCells: 12
+    minDepth: 3
+    maxDepth: 3
+    minItemTypes: 10
+    maxItemTypes: 10
+    minTotalItems: 54
+    maxTotalItems: 54
+    minCargoGroups: 18
+    maxCargoGroups: 18
+    minPeakStorage: 0
+    maxPeakStorage: 6
+    requiresStorage: 1
+    requiresReveal: 1
+    requiresStaging: 1
+    orderCount: 9
+  - levelNumber: 20
+    levelName: Cao điểm lớn
+    stage: 4
+    targetDifficulty: 4
+    targetScore: 45.056126
+    purpose: "Đỉnh: kệ dày, mười đơn, Timer sát."
+    minRows: 4
+    maxRows: 4
+    minColumns: 3
+    maxColumns: 3
+    minActiveCells: 12
+    maxActiveCells: 12
+    minDepth: 3
+    maxDepth: 3
+    minItemTypes: 10
+    maxItemTypes: 10
+    minTotalItems: 60
+    maxTotalItems: 60
+    minCargoGroups: 20
+    maxCargoGroups: 20
+    minPeakStorage: 0
+    maxPeakStorage: 6
+    requiresStorage: 1
+    requiresReveal: 1
+    requiresStaging: 1
+    orderCount: 10
+  - levelNumber: 21
+    levelName: Bến đỗ
+    stage: 4
+    targetDifficulty: 4
+    targetScore: 33.273234
+    purpose: "Nghỉ: giảm item và đơn."
+    minRows: 4
+    maxRows: 4
+    minColumns: 3
+    maxColumns: 3
+    minActiveCells: 12
+    maxActiveCells: 12
+    minDepth: 3
+    maxDepth: 3
+    minItemTypes: 9
+    maxItemTypes: 9
+    minTotalItems: 48
+    maxTotalItems: 48
+    minCargoGroups: 16
+    maxCargoGroups: 16
+    minPeakStorage: 0
+    maxPeakStorage: 6
+    requiresStorage: 1
+    requiresReveal: 1
+    requiresStaging: 1
+    orderCount: 8
+  - levelNumber: 22
+    levelName: Tăng tốc
+    stage: 4
+    targetDifficulty: 4
+    targetScore: 39.478227
+    purpose: "Thêm item và một loại so với Level nghỉ."
+    minRows: 4
+    maxRows: 4
+    minColumns: 3
+    maxColumns: 3
+    minActiveCells: 12
+    maxActiveCells: 12
+    minDepth: 3
+    maxDepth: 3
+    minItemTypes: 10
+    maxItemTypes: 10
+    minTotalItems: 54
+    maxTotalItems: 54
+    minCargoGroups: 18
+    maxCargoGroups: 18
+    minPeakStorage: 0
+    maxPeakStorage: 6
+    requiresStorage: 1
+    requiresReveal: 1
+    requiresStaging: 1
+    orderCount: 9
+  - levelNumber: 23
+    levelName: Mười đơn
+    stage: 4
+    targetDifficulty: 4
+    targetScore: 40.671793
+    purpose: "Thêm một đơn."
+    minRows: 4
+    maxRows: 4
+    minColumns: 3
+    maxColumns: 3
+    minActiveCells: 12
+    maxActiveCells: 12
+    minDepth: 3
+    maxDepth: 3
+    minItemTypes: 10
+    maxItemTypes: 10
+    minTotalItems: 57
+    maxTotalItems: 57
+    minCargoGroups: 19
+    maxCargoGroups: 19
+    minPeakStorage: 0
+    maxPeakStorage: 6
+    requiresStorage: 1
+    requiresReveal: 1
+    requiresStaging: 1
+    orderCount: 10
+  - levelNumber: 24
+    levelName: Mười một loại
+    stage: 4
+    targetDifficulty: 4
+    targetScore: 41.854554
+    purpose: "Thêm một loại item."
+    minRows: 4
+    maxRows: 4
+    minColumns: 3
+    maxColumns: 3
+    minActiveCells: 12
+    maxActiveCells: 12
+    minDepth: 3
+    maxDepth: 3
+    minItemTypes: 11
+    maxItemTypes: 11
+    minTotalItems: 60
+    maxTotalItems: 60
+    minCargoGroups: 20
+    maxCargoGroups: 20
+    minPeakStorage: 0
+    maxPeakStorage: 6
+    requiresStorage: 1
+    requiresReveal: 1
+    requiresStaging: 1
+    orderCount: 10
+  - levelNumber: 25
+    levelName: Đỉnh khó
+    stage: 4
+    targetDifficulty: 4
+    targetScore: 51.027071
+    purpose: "Đỉnh: mười một đơn, kệ gần đầy."
+    minRows: 4
+    maxRows: 4
+    minColumns: 3
+    maxColumns: 3
+    minActiveCells: 12
+    maxActiveCells: 12
+    minDepth: 3
+    maxDepth: 3
+    minItemTypes: 11
+    maxItemTypes: 11
+    minTotalItems: 66
+    maxTotalItems: 66
+    minCargoGroups: 22
+    maxCargoGroups: 22
+    minPeakStorage: 0
+    maxPeakStorage: 6
+    requiresStorage: 1
+    requiresReveal: 1
+    requiresStaging: 1
+    orderCount: 11
+  - levelNumber: 26
+    levelName: Lặng gió
+    stage: 5
+    targetDifficulty: 5
+    targetScore: 39.189854
+    purpose: "Nghỉ: kệ thưa hơn, Timer rộng."
+    minRows: 4
+    maxRows: 4
+    minColumns: 3
+    maxColumns: 3
+    minActiveCells: 12
+    maxActiveCells: 12
+    minDepth: 3
+    maxDepth: 3
+    minItemTypes: 10
+    maxItemTypes: 10
+    minTotalItems: 54
+    maxTotalItems: 54
+    minCargoGroups: 18
+    maxCargoGroups: 18
+    minPeakStorage: 0
+    maxPeakStorage: 6
+    requiresStorage: 1
+    requiresReveal: 1
+    requiresStaging: 1
+    orderCount: 9
+  - levelNumber: 27
+    levelName: Trở lại guồng
+    stage: 5
+    targetDifficulty: 5
+    targetScore: 45.34337
+    purpose: "Thêm item và một loại so với Level nghỉ."
+    minRows: 4
+    maxRows: 4
+    minColumns: 3
+    maxColumns: 3
+    minActiveCells: 12
+    maxActiveCells: 12
+    minDepth: 3
+    maxDepth: 3
+    minItemTypes: 11
+    maxItemTypes: 11
+    minTotalItems: 60
+    maxTotalItems: 60
+    minCargoGroups: 20
+    maxCargoGroups: 20
+    minPeakStorage: 0
+    maxPeakStorage: 6
+    requiresStorage: 1
+    requiresReveal: 1
+    requiresStaging: 1
+    orderCount: 10
+  - levelNumber: 28
+    levelName: Áp lực đơn
+    stage: 5
+    targetDifficulty: 5
+    targetScore: 46.488044
+    purpose: "Thêm một đơn."
+    minRows: 4
+    maxRows: 4
+    minColumns: 3
+    maxColumns: 3
+    minActiveCells: 12
+    maxActiveCells: 12
+    minDepth: 3
+    maxDepth: 3
+    minItemTypes: 11
+    maxItemTypes: 11
+    minTotalItems: 63
+    maxTotalItems: 63
+    minCargoGroups: 21
+    maxCargoGroups: 21
+    minPeakStorage: 0
+    maxPeakStorage: 6
+    requiresStorage: 1
+    requiresReveal: 1
+    requiresStaging: 1
+    orderCount: 11
+  - levelNumber: 29
+    levelName: Mười hai loại
+    stage: 5
+    targetDifficulty: 5
+    targetScore: 47.624268
+    purpose: "Thêm một loại item."
+    minRows: 4
+    maxRows: 4
+    minColumns: 3
+    maxColumns: 3
+    minActiveCells: 12
+    maxActiveCells: 12
+    minDepth: 3
+    maxDepth: 3
+    minItemTypes: 12
+    maxItemTypes: 12
+    minTotalItems: 66
+    maxTotalItems: 66
+    minCargoGroups: 22
+    maxCargoGroups: 22
+    minPeakStorage: 0
+    maxPeakStorage: 6
+    requiresStorage: 1
+    requiresReveal: 1
+    requiresStaging: 1
+    orderCount: 11
+  - levelNumber: 30
+    levelName: Chỉ huy tối cao
+    stage: 5
+    targetDifficulty: 5
+    targetScore: 56.752403
+    purpose: "Đỉnh cuối: kệ dày nhất, mười hai đơn."
+    minRows: 4
+    maxRows: 4
+    minColumns: 3
+    maxColumns: 3
+    minActiveCells: 12
+    maxActiveCells: 12
+    minDepth: 3
+    maxDepth: 3
+    minItemTypes: 12
+    maxItemTypes: 12
+    minTotalItems: 72
+    maxTotalItems: 72
+    minCargoGroups: 24
+    maxCargoGroups: 24
+    minPeakStorage: 0
+    maxPeakStorage: 6
+    requiresStorage: 1
+    requiresReveal: 1
+    requiresStaging: 1
+    orderCount: 12
+  stepsPerMatchBase: 0.5
+  stepsPerMatchSpan: 3
+  firstOrderFactor: 0.6
+  layoutVariantCount: 24
+  generationBatchSize: 5
+  generationShapeTries: 2
+  generationAttempts: 15
+  generationLowerings: 40
+  generationTolerance: 0
+  generationLevelSeconds: 900
+  generationSearchSeconds: 60
+  generationFreeLanes: 6
+  generationMinTimeSlack: 1.5
+  generationMaxTimePressure: 0.6
+  generationTimerStep: 5
+  generationMaxScoreJump: 12
+  generationItemTypes:
+  - 5
+  - 9
+  - 4
+  - 6
+  - 17
+  - 22
+  - 21
+  - 13
+  - 18
+  - 19
+  - 7
+  - 12
+  - 8
+  - 10
+  - 11
+  - 14
+  - 15
+  - 16
+  - 20
+  - 23

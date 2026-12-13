@@ -19,10 +19,10 @@ internal static class LevelPlaytest
     internal static bool Start(LevelData level, out string problem)
     {
         problem = null;
-        if (EditorApplication.isPlayingOrWillChangePlaymode) { problem = "Already in Play Mode."; return false; }
+        if (EditorApplication.isPlayingOrWillChangePlaymode) { problem = LevelEditorText.AlreadyPlaying; return false; }
         if (EditorSceneManager.GetActiveScene().path != GameScenePath)
         {
-            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) { problem = "Playtest cancelled."; return false; }
+            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) { problem = LevelEditorText.PlaytestCancelled; return false; }
             EditorSceneManager.OpenScene(GameScenePath);
         }
         var copy = Object.Instantiate(level);
@@ -44,7 +44,7 @@ internal static class LevelPlaytest
         var board = Object.FindFirstObjectByType<BoardManager>();
         if (!board)
         {
-            Debug.LogError($"Playtest needs a BoardManager in {GameScenePath}.");
+            Debug.LogError(LevelEditorText.PlaytestNeedsBoard(GameScenePath));
             return;
         }
         // A runtime instance: it is released with the Play Mode scene.

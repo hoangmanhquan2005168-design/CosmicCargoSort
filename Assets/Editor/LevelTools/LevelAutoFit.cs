@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
+using T = LevelEditorText;
 
 /// <summary>
 /// Level Editor logic without any UI: fits a level to per-Order step targets with
@@ -70,9 +71,9 @@ internal static class LevelAutoFit
             Audit = audit, Targets = targets, Tolerance = settings.Tolerance, Seed = settings.Seed,
             Attempts = settings.Attempts, ProofStates = settings.ProofStates, ProofMilliseconds = settings.ProofMilliseconds,
             Locked = settings.Locked,
-            Progress = found => settings.Progress?.Invoke($"Layouts {found}/{settings.Variants}", (float)found / settings.Variants)
+            Progress = found => settings.Progress?.Invoke(T.ProgressLayouts(found, settings.Variants), (float)found / settings.Variants)
         };
-        settings.Progress?.Invoke("Generating layouts", 0);
+        settings.Progress?.Invoke(T.ProgressGenerating, 0);
         outcome.Layouts = LevelPlacementGenerator.GenerateVariants(request, settings.Variants, cancellation, out string failure);
         if (outcome.Layouts.Count == settings.Variants && failure == null)
         {
@@ -80,10 +81,10 @@ internal static class LevelAutoFit
             return outcome;
         }
 
-        outcome.Failure = failure ?? $"Only {outcome.Layouts.Count} of {settings.Variants} layouts meet the targets.";
+        outcome.Failure = failure ?? T.TooFewLayouts(outcome.Layouts.Count, settings.Variants);
         outcome.Layouts.Clear();
         if (audit.Errors.Count > 0 || targets == null || targets.Count != audit.Orders.Length) return outcome;
-        settings.Progress?.Invoke("Measuring the closest reachable targets", 0);
+        settings.Progress?.Invoke(T.ProgressClosest, 0);
         outcome.Best = LevelPlacementGenerator.FitTargets(request, settings.Variants, cancellation, out _, out _);
         Explain(audit, outcome);
         return outcome;
@@ -118,35 +119,35 @@ internal static class LevelAutoFit
         {
             int reached = best?[k] ?? -1;
             if (reached >= 0 && targets[k] - reached <= outcome.Tolerance) continue;
-            string label = $"Order {k + 1} (target {targets[k]}, best {(reached >= 0 ? reached.ToString() : "none")})";
+            string label = T.CauseLabel(k + 1, targets[k], reached);
             int ceiling = LevelPlacementGenerator.Ceiling(audit, k);
             int later = Products(audit, k + 1);
             int shared = SharedEarlierOrder(audit, k);
             if (audit.MaximumDepth <= 1)
             {
-                outcome.Causes.Add($"{label}: the shelf has one layer, so no product of any Order is ever covered.");
+                outcome.Causes.Add(T.CauseOneLayer(label));
                 deepen = true;
             }
             else if (targets[k] > ceiling)
             {
-                outcome.Causes.Add($"{label}: above the {audit.MaximumDepth}-layer shelf's ceiling of {ceiling}.");
+                outcome.Causes.Add(T.CauseCeiling(label, audit.MaximumDepth, ceiling));
                 deepen = true;
             }
             else if (later < targets[k])
-                outcome.Causes.Add($"{label}: only {later} products of later Orders are left to bury it, so mostly its own products can cover it.");
+                outcome.Causes.Add(T.CauseFewLater(label, later));
             else if (shared >= 0)
             {
-                outcome.Causes.Add($"{label}: it shares {SharedType(audit, shared, k)} with Order {shared + 1}, so the earlier Order keeps finding shortcuts through its products.");
+                outcome.Causes.Add(T.CauseShared(label, SharedType(audit, shared, k), shared + 1));
                 int a = k - 1;
                 outcome.Suggestions.Add(new Suggestion
                 {
-                    Text = $"Swap Order {a + 1} and Order {a + 2} (with their targets).",
+                    Text = T.SuggestSwap(a + 1, a + 2),
                     Apply = level => SwapOrders(level, a)
                 });
             }
             else
             {
-                outcome.Causes.Add($"{label}: too few products sit deep enough on this shelf at that point of the level.");
+                outcome.Causes.Add(T.CauseShallow(label));
                 deepen = true;
             }
             if (reached >= 0)
@@ -154,7 +155,7 @@ internal static class LevelAutoFit
                 int order = k, value = reached;
                 outcome.Suggestions.Add(new Suggestion
                 {
-                    Text = $"Lower Order {k + 1}'s target from {targets[k]} to {reached}.",
+                    Text = T.SuggestLower(k + 1, targets[k], reached),
                     Apply = level => SetTarget(level, order, value)
                 });
                 widest = Math.Max(widest, targets[k] - reached);
@@ -168,17 +169,16 @@ internal static class LevelAutoFit
                 var (row, column, _) = audit.Cells[cell];
                 outcome.Suggestions.Add(new Suggestion
                 {
-                    Text = $"Add a layer to Cell row {row + 1}, column {column + 1} (moves {Width} back products from the emptiest Cells behind it). " +
-                           $"A full layer opens only after all {Width} of its products are cleared, so it adds steps in groups of up to {Width}.",
+                    Text = T.SuggestLayer(row + 1, column + 1, Width),
                     Apply = level => AddLayer(level, row, column)
                 });
             }
-            else outcome.Suggestions.Add(new Suggestion { Text = $"Every Cell is at the {ShelfLimits.FirstTenMaxDepth}-layer limit: add Cells or products to bury more." });
+            else outcome.Suggestions.Add(new Suggestion { Text = T.SuggestDepthLimit(ShelfLimits.FirstTenMaxDepth) });
         }
         if (widest > outcome.Tolerance)
         {
             int tolerance = widest;
-            outcome.Suggestions.Add(new Suggestion { Text = $"Raise the tolerance to {tolerance}.", Apply = level => level.orderStepTolerance = tolerance });
+            outcome.Suggestions.Add(new Suggestion { Text = T.SuggestTolerance(tolerance), Apply = level => level.orderStepTolerance = tolerance });
         }
     }
 
@@ -299,7 +299,7 @@ internal static class LevelAutoFit
     /// </summary>
     internal static void Apply(LevelData level, Outcome outcome)
     {
-        if (!outcome.Succeeded || outcome.Layouts.Count == 0) throw new InvalidOperationException("Only a successful fit can be applied.");
+        if (!outcome.Succeeded || outcome.Layouts.Count == 0) throw new InvalidOperationException(T.ApplyNeedsSuccess);
         var cells = outcome.Layouts[0].Cells;
         int active = 0;
         foreach (var row in level.shelfData.rows)
@@ -346,34 +346,34 @@ internal static class LevelAutoFit
         {
             string name = ((ItemType)type).ToString();
             int before = list.Count;
-            if (supply[type] % Width != 0) list.Add(new Warning { Text = $"{name}: {supply[type]} products is not a multiple of {Width}." });
-            if (supply[type] > 0 && demand[type] == 0) list.Add(new Warning { Text = $"{name}: {supply[type]} orphan products, no Order asks for them." });
-            else if (demand[type] * Width > supply[type]) list.Add(new Warning { Text = $"{name}: Orders need {demand[type] * Width} products, the shelf has {supply[type]}." });
-            else if (demand[type] * Width < supply[type]) list.Add(new Warning { Text = $"{name}: {supply[type] - demand[type] * Width} products more than the Orders need." });
+            if (supply[type] % Width != 0) list.Add(new Warning { Text = T.WarnNotTriple(name, supply[type], Width) });
+            if (supply[type] > 0 && demand[type] == 0) list.Add(new Warning { Text = T.WarnOrphan(name, supply[type]) });
+            else if (demand[type] * Width > supply[type]) list.Add(new Warning { Text = T.WarnShort(name, demand[type] * Width, supply[type]) });
+            else if (demand[type] * Width < supply[type]) list.Add(new Warning { Text = T.WarnSurplus(name, supply[type] - demand[type] * Width) });
             if (list.Count > before) supplyIssues.Add(name + ":");
         }
         // The audit repeats the supply balance and the step-target checks below; keep its other findings.
         foreach (string finding in audit.Errors.Concat(audit.Warnings))
-            if (!supplyIssues.Any(finding.StartsWith) && !StepFinding(finding)) list.Add(new Warning { Text = finding });
+            if (!supplyIssues.Any(finding.StartsWith) && !StepFinding(finding)) list.Add(new Warning { Text = T.Translate(finding) });
 
         var targets = level.orderStepTargets;
         if (targets.Count > 0 && targets.Count != audit.Orders.Length)
-            list.Add(new Warning { Text = $"{targets.Count} step targets for {audit.Orders.Length} Orders.", Fix = l => Resize(l.orderStepTargets, l.orders.Count) });
+            list.Add(new Warning { Text = T.WarnTargetCount(targets.Count, audit.Orders.Length), Fix = l => Resize(l.orderStepTargets, l.orders.Count) });
         for (int k = 0; k < Math.Min(targets.Count, audit.Orders.Length); k++)
         {
             int order = k, ceiling = LevelPlacementGenerator.Ceiling(audit, k);
             if (targets[k] < 0)
-                list.Add(new Warning { Text = $"Order {k + 1}: negative target {targets[k]}.", Fix = l => SetTarget(l, order, 0) });
+                list.Add(new Warning { Text = T.WarnNegativeTarget(k + 1, targets[k]), Fix = l => SetTarget(l, order, 0) });
             else if (targets[k] > ceiling)
-                list.Add(new Warning { Text = $"Order {k + 1}: target {targets[k]} is above this {audit.MaximumDepth}-layer shelf's ceiling {ceiling}.", Fix = l => SetTarget(l, order, ceiling) });
+                list.Add(new Warning { Text = T.WarnAboveCeiling(k + 1, targets[k], audit.MaximumDepth, ceiling), Fix = l => SetTarget(l, order, ceiling) });
         }
         bool hasVariants = level.placementVariants.Count > 0;
         if (targets.Count > 0 && !hasVariants)
-            list.Add(new Warning { Text = "Step targets have no verified layouts yet: run Auto-fit." });
+            list.Add(new Warning { Text = T.WarnNoLayouts });
         if (hasVariants && audit.Errors.Count == 0 && level.placementFingerprint != LevelPlacement.Fingerprint(level))
             list.Add(new Warning
             {
-                Text = "Verified layouts are stale (shelf, Orders or targets changed): run Auto-fit again.",
+                Text = T.WarnStaleLayouts,
                 Fix = l => { l.placementVariants.Clear(); l.placementFingerprint = string.Empty; }
             });
         return list;
@@ -403,9 +403,9 @@ internal static class LevelAutoFit
     {
         var list = new List<string>();
         if (route != null && route.Outcome == LevelSolver.Status.UNSOLVABLE)
-            list.Add("Dead end: no sequence of moves clears this level. " + route.Reason);
+            list.Add(T.FindingDeadEnd(T.Translate(route.Reason)));
         if (measured != null && measured.Solvable && measured.StorageSlack <= TightStorageSlack)
-            list.Add($"Storage nearly overflows: the reference route peaks at {measured.PeakStorage} of {GameManager.StorageCapacity} slots.");
+            list.Add(T.FindingStorage(measured.PeakStorage, GameManager.StorageCapacity));
         return list;
     }
 }

@@ -52,12 +52,12 @@ namespace CosmicCargo.Player
                     var path = UnityEditor.AssetDatabase.GUIDToAssetPath(guid);
                     if (System.IO.Path.GetDirectoryName(path)?.Replace('\\', '/') != folder) continue;
                     var level = UnityEditor.AssetDatabase.LoadAssetAtPath<LevelData>(path);
-                    if (level && level.levelNumber >= 2 && level.levelNumber <= 10)
+                    if (level && level.levelNumber >= 2 && level.levelNumber <= ReleasedLevelCount)
                         levels.Add((level.levelNumber, level));
                 }
                 levels.Sort((a, b) => a.id.CompareTo(b.id));
-                if (levels.Count != 10)
-                    throw new InvalidOperationException("First 10 playtest requires all ten authored levels.");
+                if (levels.Count != ReleasedLevelCount)
+                    throw new InvalidOperationException($"Editor playtest requires all {ReleasedLevelCount} authored levels.");
                 return new LevelCatalog(levels.ToArray());
             }
 #endif

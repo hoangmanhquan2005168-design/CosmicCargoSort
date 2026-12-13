@@ -80,10 +80,12 @@ public sealed class LevelAutoFitTests
         Assert.IsNotNull(outcome.Best);
         Assert.Less(outcome.Best[last], targets[last]);
         Assert.AreEqual(LevelAutoFit.Status.Missed, outcome.Rows[last].Status);
-        Assert.IsTrue(outcome.Causes.Any(cause => cause.StartsWith($"Order {last + 1} ") && cause.Contains("later Orders")), string.Join("\n", outcome.Causes));
+        // No Order follows the last one, so no later products are left to bury it.
+        string label = LevelEditorText.CauseLabel(last + 1, targets[last], outcome.Best[last]);
+        CollectionAssert.Contains(outcome.Causes, LevelEditorText.CauseFewLater(label, 0), string.Join("\n", outcome.Causes));
 
         level.orderStepTargets = targets;
-        var lower = outcome.Suggestions.Single(s => s.Text.StartsWith($"Lower Order {last + 1}'s target"));
+        var lower = outcome.Suggestions.Single(s => s.Text == LevelEditorText.SuggestLower(last + 1, targets[last], outcome.Best[last]));
         Assert.IsNotNull(lower.Apply);
         lower.Apply(level);
         Assert.AreEqual(outcome.Best[last], level.orderStepTargets[last]);
@@ -99,8 +101,9 @@ public sealed class LevelAutoFitTests
         targets[0] = 1;
         var outcome = LevelAutoFit.Run(audit, targets, Settings(OneLayerLevel, 1), CancellationToken.None);
         Assert.IsFalse(outcome.Succeeded);
-        Assert.IsTrue(outcome.Causes.Any(cause => cause.Contains("one layer")), string.Join("\n", outcome.Causes));
-        var deepen = outcome.Suggestions.Single(s => s.Text.StartsWith("Add a layer"));
+        string label = LevelEditorText.CauseLabel(1, targets[0], outcome.Best?[0] ?? -1);
+        CollectionAssert.Contains(outcome.Causes, LevelEditorText.CauseOneLayer(label), string.Join("\n", outcome.Causes));
+        var deepen = outcome.Suggestions.Single(s => s.Text.Contains(LevelEditorText.LayerOpensNote(Width)));
         var supply = Supply(level);
         deepen.Apply(level);
         var after = LevelAudit.Inspect(level);
@@ -153,9 +156,9 @@ public sealed class LevelAutoFitTests
         level.orderStepTargets = new List<int> { -1, 7 };
 
         var texts = LevelAutoFit.Inspect(level, LevelAudit.Inspect(level)).Select(w => w.Text).ToList();
-        Assert.IsTrue(texts.Any(t => t.StartsWith("Cake: 4 products is not a multiple")), string.Join("\n", texts));
-        Assert.IsTrue(texts.Any(t => t.StartsWith("Cookie: 3 orphan products")), string.Join("\n", texts));
-        Assert.IsTrue(texts.Any(t => t.StartsWith("Cake: Orders need 6 products")), string.Join("\n", texts));
+        CollectionAssert.Contains(texts, LevelEditorText.WarnNotTriple(nameof(ItemType.Cake), 4, Width), string.Join("\n", texts));
+        CollectionAssert.Contains(texts, LevelEditorText.WarnOrphan(nameof(ItemType.Cookie), 3), string.Join("\n", texts));
+        CollectionAssert.Contains(texts, LevelEditorText.WarnShort(nameof(ItemType.Cake), 6, 4), string.Join("\n", texts));
 
         Assert.Greater(LevelAutoFit.FixAll(level), 0);
         CollectionAssert.AreEqual(new[] { 0 }, level.orderStepTargets);
