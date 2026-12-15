@@ -15,6 +15,7 @@ public sealed class OrderComboView : MonoBehaviour
     private float authoredFillAlpha = 1f;
     private Vector3 multiplierBaseScale = Vector3.one;
     private Coroutine multiplierPulse;
+    private Coroutine multiplierAdvance;
     private float lastFraction;
     private bool hasFractionSample;
 
@@ -29,6 +30,13 @@ public sealed class OrderComboView : MonoBehaviour
         displayedMultiplier = -1;
         lastFraction = 0f;
         hasFractionSample = false;
+        if (multiplier) multiplier.gameObject.SetActive(false);
+    }
+
+    private void OnDisable()
+    {
+        if (multiplierAdvance != null) StopCoroutine(multiplierAdvance);
+        multiplierAdvance = null;
     }
 
     private void LateUpdate()
@@ -49,21 +57,43 @@ public sealed class OrderComboView : MonoBehaviour
             fill.color = tint;
         }
         else if (fill) fill.fillAmount = game.OrderComboFraction;
-        if (multiplier && displayedMultiplier != game.OrderComboMultiplier)
+        bool comboActive = game.OrderComboMultiplier > 0 && game.OrderComboRemaining > 0f;
+        if (multiplier && !comboActive)
         {
-            int nextMultiplier = Mathf.Max(1, game.OrderComboMultiplier);
-            bool animate = displayedMultiplier >= 0;
-            displayedMultiplier = nextMultiplier;
-            ApplyMultiplierStyle(nextMultiplier, animate);
+            if (multiplierAdvance != null) StopCoroutine(multiplierAdvance);
+            multiplierAdvance = null;
+            displayedMultiplier = -1;
+            multiplier.gameObject.SetActive(false);
         }
-        else if (multiplier && refilled)
+        else if (multiplier && comboActive)
         {
-            // The first completed Order remains x1, so the multiplier value does not change.
-            // Refill detection still gives the player the same confirmation pulse.
-            StartMultiplierPulse();
+            multiplier.gameObject.SetActive(true);
+            if (displayedMultiplier != game.OrderComboMultiplier && multiplierAdvance == null)
+                multiplierAdvance = StartCoroutine(AdvanceMultiplierDisplay());
+            else if (refilled && multiplierAdvance == null)
+            {
+                // Refill detection still gives the player the same confirmation pulse.
+                StartMultiplierPulse();
+            }
         }
         lastFraction = fraction;
         hasFractionSample = true;
+    }
+
+    private IEnumerator AdvanceMultiplierDisplay()
+    {
+        while (game && game.OrderComboMultiplier > 0 && game.OrderComboRemaining > 0f)
+        {
+            int target = game.OrderComboMultiplier;
+            int next = displayedMultiplier < 1 ? 1 : displayedMultiplier + 1;
+            if (next > target) break;
+            bool animate = displayedMultiplier >= 1;
+            displayedMultiplier = next;
+            ApplyMultiplierStyle(next, animate);
+            if (displayedMultiplier >= target) break;
+            yield return new WaitForSecondsRealtime(.14f);
+        }
+        multiplierAdvance = null;
     }
 
     private void ApplyMultiplierStyle(int value, bool animate)

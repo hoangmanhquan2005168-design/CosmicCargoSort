@@ -219,7 +219,13 @@ public partial class GameManager : MonoBehaviour
         // Synchronous finite transaction: ascending slot index, one quantity per consumed token.
         // Order advancement and Storage consumption never await an animation callback.
         while(!AllOrdersComplete&&!isGameOver){
-            if(OrderSatisfied()){CompleteOrderCombo();orderIndex++;if(AllOrdersComplete)break;LoadOrder();}
+            if(OrderSatisfied()){
+                // Every completed order session advances the combo once, regardless of
+                // whether its final requirement arrived directly or from Storage.
+                // With a live presentation director the combo is committed by
+                // NotifyCargoAcknowledged after the final item reaches the order.
+                if (!Motion) CompleteOrderCombo();
+                orderIndex++;if(AllOrdersComplete)break;LoadOrder();}
             bool consumed=false;
             for(int slot=0;slot<ActiveStorageCapacity;slot++){var cargo=storage[slot];if(cargo==null)continue;int need=Need(cargo.type);if(need<0)continue;
                 var before=GetOrderSnapshot();int previous=remaining[need].quantity;
@@ -229,6 +235,11 @@ public partial class GameManager : MonoBehaviour
             }
             if(!OrderSatisfied()&&!consumed)break;
         }
+    }
+    internal void NotifyCargoAcknowledged(CargoRoute route)
+    {
+        if (route == null || !route.orderComplete || route.session != PresentationSession) return;
+        CompleteOrderCombo();
     }
     private void Update()
     {

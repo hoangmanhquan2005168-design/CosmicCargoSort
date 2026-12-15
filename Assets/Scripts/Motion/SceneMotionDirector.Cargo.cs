@@ -444,6 +444,7 @@ namespace CosmicCargo.Motion
         private void FinishReceipt()
         {
             PresentedCargoRoutes++;
+            if (cargoOwner) cargoOwner.NotifyCargoAcknowledged(activeCargo);
             CargoFeedback?.Invoke(activeCargo,CargoPhase.Acknowledged,presentationTime);
             if(activeCargo.orderComplete&&activeCargo.orderIndex+1<cargoOwner.OrderCount){
                 var next=cargoQueue.Count>0?cargoQueue.Peek():null;

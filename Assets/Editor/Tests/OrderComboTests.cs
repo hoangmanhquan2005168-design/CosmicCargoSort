@@ -47,7 +47,7 @@ public sealed class OrderComboTests
         Assert.AreEqual(1f, game.OrderComboFraction);
         game.AdvanceOrderCombo(3f);
         Call("AdvanceOrdersAndConsume");
-        // No refill: the window only drained by the 3 s above (window is editable, currently 10 s).
+        // No refill: the window only drained by the 3 s above (window is editable, currently 12 s).
         Assert.AreEqual(ComboWindow - 3f, game.OrderComboRemaining, .001f, "same Order must not refill twice");
     }
 
@@ -62,6 +62,26 @@ public sealed class OrderComboTests
         Assert.AreEqual(2, game.OrderComboMultiplier);
         Assert.AreEqual(1f, game.OrderComboFraction);
         Assert.IsNull(game.GetStored(0));
+    }
+
+    [Test] public void SessionWithTwoRequirementsCountsOnlyAfterBothAreComplete()
+    {
+        var order = Order((ItemType)0, 2);
+        order.requirements.Add(new CargoRequirement((ItemType)1, 2));
+        Orders(order);
+        var demand = (CargoRequirement[])typeof(GameManager).GetField("remaining", Any).GetValue(game);
+
+        demand[0].quantity = 1;
+        Call("AdvanceOrdersAndConsume");
+        demand[1].quantity = 1;
+        Call("AdvanceOrdersAndConsume");
+        demand[0].quantity = 0;
+        Call("AdvanceOrdersAndConsume");
+        Assert.AreEqual(0, game.OrderComboMultiplier);
+
+        demand[1].quantity = 0;
+        Call("AdvanceOrdersAndConsume");
+        Assert.AreEqual(1, game.OrderComboMultiplier);
     }
 
     [Test] public void CompletionBeforeExpiryRefillsAndExactExpiryStartsAtOne()
@@ -113,7 +133,7 @@ public sealed class OrderComboTests
         Assert.AreEqual(3, game.OrderComboMultiplier);
         Assert.AreEqual(2f, game.OrderComboRemaining);
         game.AdvanceOrderCombo(2f);
-        Assert.AreEqual(1, game.OrderComboMultiplier);
+        Assert.AreEqual(0, game.OrderComboMultiplier);
     }
 
     [Test] public void NewRunResetClearsComboAndConfiguredWindowControlsDrain()
@@ -123,7 +143,7 @@ public sealed class OrderComboTests
         game.AdvanceOrderCombo(1f);
         Assert.AreEqual(.8f, game.OrderComboFraction, .001f);
         Call("ResetOrderCombo");
-        Assert.AreEqual(1, game.OrderComboMultiplier);
+        Assert.AreEqual(0, game.OrderComboMultiplier);
         Assert.AreEqual(0f, game.OrderComboFraction);
     }
 }
